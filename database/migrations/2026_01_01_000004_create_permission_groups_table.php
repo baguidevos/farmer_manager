@@ -25,7 +25,7 @@ return new class extends Migration
             //   "settings":     { "view": false,"edit": false },
             //   "membres":      { "view": false,"create": false,"edit": false, "delete": false }
             // }
-            $table->json('permissions')->default('{}');
+            $table->json('permissions')->nullable();
             $table->boolean('is_default')->default(false)->comment('Groupe assigné aux nouveaux membres');
             $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();

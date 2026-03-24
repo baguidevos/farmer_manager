@@ -13,7 +13,7 @@ return new class extends Migration {
             $table->uuid('id')->primary()->comment('= jti du JWT');
             $table->foreignUuid('user_id')->index()->constrained('users')->cascadeOnDelete();
             $table->foreignUuid('tenant_id')->nullable()->constrained('tenants')->nullOnDelete();
-            $table->text('refresh_token_hash')->unique();
+            $table->string('refresh_token_hash', 255)->nullable()->unique();
             $table->json('device_info')->nullable()->comment('user-agent, type appareil');
             $table->text('user_agent')->nullable();
             $table->ipAddress('ip_address')->nullable();

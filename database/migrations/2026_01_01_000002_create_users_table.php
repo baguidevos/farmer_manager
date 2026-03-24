@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->text('password_hash')->nullable()->comment('NULL si OAuth uniquement');
-            $table->string('prenom', 100);
             $table->string('nom', 100);
+            $table->string('prenom', 100);
+            $table->string('email')->unique();
             $table->text('avatar_url')->nullable();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->text('password')->nullable()->comment('NULL si OAuth uniquement');
             $table->string('telephone', 20)->nullable();
             $table->string('provider', 20)->default('local')->comment('local | google | apple');
             $table->string('provider_id', 200)->nullable();
@@ -25,6 +25,7 @@ return new class extends Migration
             $table->text('mfa_secret')->nullable()->comment('TOTP secret chiffré AES-256');
             $table->boolean('mfa_enabled')->default(false);
             $table->json('metadata')->nullable()->comment('Champs supplémentaires : must_change_password, notif_prefs…');
+            $table->rememberToken();
             $table->timestamps();
             $table->softDeletes('deleted_at');
 

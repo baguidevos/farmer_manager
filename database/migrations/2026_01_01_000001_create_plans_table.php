@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedInteger('max_exploitations')->default(1);
             $table->boolean('offline_enabled')->default(false);
             $table->boolean('api_enabled')->default(false);
-            $table->json('features')->default('{}');
+            $table->json('features')->nullable();
             $table->boolean('actif')->default(true);
             $table->timestamp('created_at')->useCurrent();
             // Pas d'updated_at : les plans changent rarement et on veut la date de création fixe
