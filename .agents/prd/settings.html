@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager - Paramètres</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">FM</div>
+        <div>
+          <div class="sidebar-title">FarmManager</div>
+          <div class="sidebar-subtitle">Gestion d'Elevage</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <a href="index.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Tableau de Bord</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Gestion</div>
+          <a href="animals.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="14" cy="7" r="1"></circle>
+            </svg>
+            <span>Animaux</span>
+            <span class="nav-badge">284</span>
+          </a>
+          <a href="health.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Sant00e9</span>
+            <span class="nav-badge" style="background:#F44336;">5</span>
+
+          </a>
+          <a href="food.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20"></path>
+              <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+              <path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path>
+              <path d="M12 2v3"></path>
+            </svg>
+            <span>Alimentation</span>
+          </a>
+          <a href="traceability.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Traçabilité</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Configuration</div>
+          <a href="settings.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Paramètres</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">PD</div>
+          <div class="user-details">
+            <div class="user-name">Pierre Dubois</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title">Paramètres</h1>
+          <nav class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>Paramètres</span>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="exploitation">Exploitation</button>
+          <button class="tab" data-tab="especes">Espèces</button>
+          <button class="tab" data-tab="unites">Unités</button>
+          <button class="tab" data-tab="notifications">Notifications</button>
+          <button class="tab" data-tab="compte">Compte</button>
+        </div>
+
+        <!-- Exploitation Tab -->
+        <div id="exploitation" class="tab-content active">
+          <div class="content-grid">
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Informations de l'Exploitation</h3>
+                </div>
+                <div class="card-body">
+                  <form id="exploitationForm">
+                    <div class="form-grid">
+                      <div class="form-group full-width">
+                        <label class="form-label">Nom de l'Exploitation</label>
+                        <input type="text" class="form-input" value="Earl Dubois - Ferme de la Rivière">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Numéro d'Exploitation</label>
+                        <input type="text" class="form-input" value="FR 35 212 005">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">SIRET</label>
+                        <input type="text" class="form-input" value="123 456 789 00012">
+                      </div>
+
+                      <div class="form-group full-width">
+                        <label class="form-label">Adresse</label>
+                        <input type="text" class="form-input" value="La Rivière">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Code Postal</label>
+                        <input type="text" class="form-input" value="35140">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Ville</label>
+                        <input type="text" class="form-input" value="Saint-Aubin-du-P Cormier">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" class="form-input" value="02 99  XX XX XX">
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="contact@ferme-riviere.fr">
+                      </div>
+
+                      <div class="form-group full-width">
+                        <label class="form-label">Certification</label>
+                        <select class="form-select">
+                          <option value="">Aucune</option>
+                          <option value="bio" selected>Agriculture Biologique</option>
+                          <option value="label-rouge">Label Rouge</option>
+                          <option value="igle">IGP</option>
+                        </select>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-primary">Enregistrer</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Préférences</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <label class="form-label">Département</label>
+                    <select class="form-select">
+                      <option value="35" selected>Ille-et-Vilaine (35)</option>
+                      <option value="22">Côtes-d'Armor (22)</option>
+                      <option value="56">Morbihan (56)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Zone Géographique</label>
+                    <select class="form-select">
+                      <option value="bretagne" selected>Bretagne</option>
+                      <option value="normandie">Normandie</option>
+                      <option value="pays-loire">Pays de la Loire</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Mode Offline</label>
+                    <div class="flex items-center gap-md">
+                      <label class="form-check">
+                        <input type="checkbox" checked>
+                        <span class="form-check-label">Activer le mode hors-ligne</span>
+                      </label>
+                    </div>
+                    <span class="form-hint">Permet d'utiliser l'application sans connexion internet</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Devises & Formats</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <label class="form-label">Devise</label>
+                    <select class="form-select">
+                      <option value="EUR" selected>Euro (€)</option>
+                      <option value="XOF">Franc CFA (XOF)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Unité de Poids</label>
+                    <select class="form-select">
+                      <option value="kg" selected>Kilogramme (kg)</option>
+                      <option value="l">Livre (lb)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Format de Date</label>
+                    <select class="form-select">
+                      <option value="dd/mm/yyyy" selected>JJ/MM/AAAA</option>
+                      <option value="mm/dd/yyyy">MM/JJ/AAAA</option>
+                      <option value="yyyy-mm-dd">AAAA-MM-JJ</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Espèces Tab -->
+        <div id="especes" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Espèces Gérées</h3>
+              <button class="btn btn-primary btn-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Ajouter une Espèce
+              </button>
+            </div>
+            <div class="table-container" style="border: none;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Espèce</th>
+                    <th>Race Principale</th>
+                    <th>Effectif</th>
+                    <th>ID Prefix</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="flex items-center gap-md">
+                        <div class="stat-icon primary" style="width: 36px; height: 36px;">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                          </svg>
+                        </div>
+                        <span class="font-medium">Bovins</span>
+                      </div>
+                    </td>
+                    <td>Charolais, Normande</td>
+                    <td>128</td>
+                    <td><code>BOV</code></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <div class="flex gap-sm">
+                        <button class="btn btn-ghost btn-icon" title="Modifier">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex items-center gap-md">
+                        <div class="stat-icon secondary" style="width: 36px; height: 36px;">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                          </svg>
+                        </div>
+                        <span class="font-medium">Caprins</span>
+                      </div>
+                    </td>
+                    <td>Alpine, Saanen</td>
+                    <td>85</td>
+                    <td><code>CAP</code></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <div class="flex gap-sm">
+                        <button class="btn btn-ghost btn-icon" title="Modifier">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex items-center gap-md">
+                        <div class="stat-icon warning" style="width: 36px; height: 36px;">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                          </svg>
+                        </div>
+                        <span class="font-medium">Ovins</span>
+                      </div>
+                    </td>
+                    <td>Mouton Noir, Suffolk</td>
+                    <td>43</td>
+                    <td><code>OVN</code></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <div class="flex gap-sm">
+                        <button class="btn btn-ghost btn-icon" title="Modifier">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex items-center gap-md">
+                        <div class="stat-icon" style="width: 36px; height: 36px; background-color: #F3E5F5; color: #7B1FA2;">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                          </svg>
+                        </div>
+                        <span class="font-medium">Volailles</span>
+                      </div>
+                    </td>
+                    <td>Leghorn, Rhode Island</td>
+                    <td>28</td>
+                    <td><code>VOL</code></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <div class="flex gap-sm">
+                        <button class="btn btn-ghost btn-icon" title="Modifier">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex items-center gap-md">
+                        <div class="stat-icon" style="width: 36px; height: 36px; background-color: #FFCCBC; color: #BF360C;">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                          </svg>
+                        </div>
+                        <span class="font-medium">Porcins</span>
+                      </div>
+                    </td>
+                    <td>Large White</td>
+                    <td>0</td>
+                    <td><code>POR</code></td>
+                    <td><span class="badge badge-secondary">Inactive</span></td>
+                    <td>
+                      <div class="flex gap-sm">
+                        <button class="btn btn-ghost btn-icon" title="Modifier">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unités Tab -->
+        <div id="unites" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Unités de Mesure</h3>
+            </div>
+            <div class="card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Poids Animal</span>
+                  <span class="info-value">Kilogramme (kg)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Volume Aliment</span>
+                  <span class="info-value">Kilogramme (kg)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Surface</span>
+                  <span class="info-value">Hectare (ha)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Température</span>
+                  <span class="info-value">Celsius (°C)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Distance</span>
+                  <span class="info-value">Kilomètre (km)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Monnaie</span>
+                  <span class="info-value">Euro (€)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-lg">
+            <div class="card-header">
+              <h3 class="card-title">Normes par Espèce</h3>
+            </div>
+            <div class="table-container" style="border: none;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Espèce</th>
+                    <th>Poids Mature (kg)</th>
+                    <th>GMQ Normal (kg/j)</th>
+                    <th>Âge Abattage (mois)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge-primary">Bovin</span></td>
+                    <td>600-800</td>
+                    <td>1.0-1.5</td>
+                    <td>18-24</td>
+                    <td><button class="btn btn-ghost btn-sm">Modifier</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-secondary">Caprin</span></td>
+                    <td>50-80</td>
+                    <td>0.1-0.15</td>
+                    <td>10-12</td>
+                    <td><button class="btn btn-ghost btn-sm">Modifier</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-warning">Ovin</span></td>
+                    <td>70-100</td>
+                    <td>0.2-0.3</td>
+                    <td>6-10</td>
+                    <td><button class="btn btn-ghost btn-sm">Modifier</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge" style="background-color: #F3E5F5; color: #7B1FA2;">Volaille</span></td>
+                    <td>2-4</td>
+                    <td>0.02-0.05</td>
+                    <td>2-4</td>
+                    <td><button class="btn btn-ghost btn-sm">Modifier</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications Tab -->
+        <div id="notifications" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Préférences de Notification</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium">Alertes Stock Bas</div>
+                    <div class="text-sm text-secondary">Être notifié quand une matière première atteint le seuil d'alerte</div>
+                  </div>
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium">Rappels de Vaccination</div>
+                    <div class="text-sm text-secondary">Être notifié X jours avant une vaccination programmée</div>
+                  </div>
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium">Temps d'Attente Médicamenteux</div>
+                    <div class="text-sm text-secondary">Être notifié quand le temps d'attente d'un traitement est terminé</div>
+                  </div>
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium">Animaux Malades</div>
+                    <div class="text-sm text-secondary">Être alerté lorsqu'un animal n'a pas été soigné depuis X jours</div>
+                  </div>
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium">Rapports Hebdomadaires</div>
+                    <div class="text-sm text-secondary">Recevoir un résumé de l'exploitation chaque semaine</div>
+                  </div>
+                  <label class="form-check">
+                    <input type="checkbox">
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Méthode de Notification</label>
+                <div class="flex gap-md">
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                    <span class="form-check-label">Dans l'application</span>
+                  </label>
+                  <label class="form-check">
+                    <input type="checkbox" checked>
+                    <span class="form-check-label">Email</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compte Tab -->
+        <div id="compte" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Informations du Compte</h3>
+                </div>
+                <div class="card-body">
+                  <div class="flex items-center gap-lg mb-lg">
+                    <div class="user-avatar" style="width: 80px; height: 80px; font-size: 24px;">PD</div>
+                    <div>
+                      <div class="font-semibold text-lg">Pierre Dubois</div>
+                      <div class="text-secondary">Administrateur</div>
+                      <div class="text-sm text-secondary">Membre depuis Janvier 2024</div>
+                    </div>
+                  </div>
+
+                  <form id="accountForm">
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label">Prénom</label>
+                        <input type="text" class="form-input" value="Pierre">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Nom</label>
+                        <input type="text" class="form-input" value="Dubois">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="pierre.dubois@ferme-riviere.fr">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" class="form-input" value="06 XX XX XX XX">
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-primary">Mettre à Jour</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Sécurité</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <label class="form-label">Mot de Passe Actuel</label>
+                    <input type="password" class="form-input" placeholder="••••••••">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Nouveau Mot de Passe</label>
+                    <input type="password" class="form-input" placeholder="••••••••">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Confirmer le Nouveau Mot de Passe</label>
+                    <input type="password" class="form-input" placeholder="••••••••">
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-outline">Changer le Mot de Passe</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Sessions Actives</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div class="alerts-list">
+                    <div class="alert-item">
+                      <div class="alert-item-icon success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                      </div>
+                      <div class="alert-item-content">
+                        <div class="alert-item-title">Session Actuelle</div>
+                        <div class="alert-item-description">Chrome - Windows - Il y a 2 minutes</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

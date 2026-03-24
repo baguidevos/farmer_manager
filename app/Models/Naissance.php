@@ -1,0 +1,61 @@
+<?php
+// app/Models/Naissance.php
+namespace App\Models;
+
+use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Naissance extends Model
+{
+    use HasUuid, BelongsToTenant;
+
+    protected $table = 'naissances';
+    public $timestamps = false;
+    const CREATED_AT = 'created_at';
+
+    protected $fillable = [
+        'tenant_id',
+        'mere_id',
+        'pere_id',
+        'petit_id',
+        'date_naissance',
+        'poids_naissance_kg',
+        'sexe',
+        'etat_sante_naissance',
+        'type_mise_bas',
+        'assistance_requise',
+        'notes',
+        'enregistre_par',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_naissance'      => 'datetime',
+            'poids_naissance_kg'  => 'decimal:2',
+            'assistance_requise'  => 'boolean',
+            'created_at'          => 'datetime',
+        ];
+    }
+
+    public function mere(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class, 'mere_id');
+    }
+
+    public function pere(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class, 'pere_id');
+    }
+
+    public function petit(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class, 'petit_id');
+    }
+
+    public function enregistrePar(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'enregistre_par');
+    }
+}

@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager - Santé Animale</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       HEALTH PAGE - SPECIFIC STYLES
+       ============================================ */
+    .withdrawal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .withdrawal-active {
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1px solid #FFB74D;
+    }
+    .withdrawal-done {
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #A5D6A7;
+    }
+    .withdrawal-warning {
+      background: #FFF8E1;
+      color: #F57F17;
+      border: 1px solid #FFE082;
+    }
+
+    .health-event-row {
+      transition: background 0.15s;
+    }
+    .health-event-row:hover {
+      background: #F9FBF9;
+    }
+
+    .priority-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .priority-high { background: #F44336; }
+    .priority-medium { background: #FFC107; }
+    .priority-low { background: #4CAF50; }
+
+    .disease-card {
+      background: #fff;
+      border: 1px solid #E0E0E0;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .disease-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-color: #2E7D32;
+    }
+    .disease-card.active-disease {
+      border-left: 4px solid #F44336;
+    }
+    .disease-card.monitoring {
+      border-left: 4px solid #FFC107;
+    }
+    .disease-card.recovered {
+      border-left: 4px solid #4CAF50;
+    }
+
+    .symptom-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      background: #FFEBEE;
+      color: #C62828;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      margin: 2px;
+    }
+
+    .vacc-calendar-cell {
+      min-height: 70px;
+      border: 1px solid #E0E0E0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .vacc-event {
+      display: block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vacc-event.pending { background: #E3F2FD; color: #1565C0; }
+    .vacc-event.done { background: #E8F5E9; color: #2E7D32; }
+    .vacc-event.overdue { background: #FFEBEE; color: #C62828; }
+
+    .treatment-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .treatment-timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #E0E0E0;
+    }
+    .treatment-step {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .treatment-step-dot {
+      position: absolute;
+      left: -28px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #2E7D32;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .treatment-step-dot.completed {
+      background: #2E7D32;
+    }
+    .treatment-step-dot svg {
+      width: 10px;
+      height: 10px;
+      color: white;
+    }
+
+    .wd-countdown {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .wd-countdown.critical { background: #FFEBEE; border: 1px solid #FFCDD2; }
+    .wd-countdown.warning { background: #FFF8E1; border: 1px solid #FFE082; }
+    .wd-countdown.ok { background: #E8F5E9; border: 1px solid #A5D6A7; }
+
+    .days-badge {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .days-badge span { font-size: 9px; font-weight: 500; }
+    .days-badge.critical { background: #F44336; color: white; }
+    .days-badge.warning { background: #FFC107; color: #212121; }
+    .days-badge.ok { background: #4CAF50; color: white; }
+
+    .cost-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0F0F0;
+      font-size: 14px;
+    }
+    .cost-summary-row:last-child { border-bottom: none; }
+
+    /* Stat Ring */
+    .stat-ring-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .stat-ring svg { transform: rotate(-90deg); }
+    .stat-ring-label {
+      font-size: 13px;
+      color: #616161;
+      margin-bottom: 4px;
+    }
+    .stat-ring-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #212121;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">FM</div>
+        <div>
+          <div class="sidebar-title">FarmManager</div>
+          <div class="sidebar-subtitle">Gestion d'Elevage</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <a href="index.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Tableau de Bord</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Gestion</div>
+          <a href="animals.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path><circle cx="10" cy="7" r="1"></circle><circle cx="14" cy="7" r="1"></circle></svg>
+            <span>Animaux</span>
+            <span class="nav-badge">284</span>
+          </a>
+          <a href="health.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Santé</span>
+            <span class="nav-badge" style="background:#F44336;">5</span>
+          </a>
+          <a href="food.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path><path d="M12 2v3"></path></svg>
+            <span>Alimentation</span>
+          </a>
+          <a href="traceability.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Traçabilité</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Configuration</div>
+          <a href="settings.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Paramètres</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">PD</div>
+          <div class="user-details">
+            <div class="user-name">Pierre Dubois</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title">Santé Animale</h1>
+          <nav class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>Santé</span>
+          </nav>
+        </div>
+        <div class="header-right">
+          <div class="header-actions">
+            <button class="btn btn-outline" onclick="openModal('vaccModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9l-7 7-7-7"></path></svg>
+              Programmer Vaccination
+            </button>
+            <button class="btn btn-primary" onclick="openModal('newHealthEventModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Nouvel Événement
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- KPI Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon error">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Animaux Malades</div>
+              <div class="stat-value">8</div>
+              <div class="stat-change negative">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                +2 cette semaine
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Temps d'Attente Actifs</div>
+              <div class="stat-value">3</div>
+              <div class="stat-change negative">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                2 expirent bientôt
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Taux de Morbidité</div>
+              <div class="stat-value">2.8%</div>
+              <div class="stat-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                -0.5% vs mois dernier
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Vaccinations ce Mois</div>
+              <div class="stat-value">42</div>
+              <div class="stat-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                Toutes à jour
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="maladies">Maladies Actives</button>
+          <button class="tab" data-tab="vaccinations">Vaccinations</button>
+          <button class="tab" data-tab="traitements">Traitements</button>
+          <button class="tab" data-tab="delai-attente">Temps d'Attente</button>
+          <button class="tab" data-tab="historique-sante">Historique</button>
+          <button class="tab" data-tab="couts">Coûts Santé</button>
+        </div>
+
+        <!-- ===== MALADIES ACTIVES ===== -->
+        <div id="maladies" class="tab-content active">
+          <div class="action-bar">
+            <div class="action-bar-left">
+              <span class="results-count">8 cas actifs</span>
+            </div>
+            <div class="action-bar-right">
+              <select class="filter-select">
+                <option>Toutes espèces</option>
+                <option>Bovins</option>
+                <option>Caprins</option>
+                <option>Ovins</option>
+              </select>
+              <select class="filter-select">
+                <option>Tous statuts</option>
+                <option>Malade</option>
+                <option>Surveillance</option>
+                <option>Guéri</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <!-- Disease card 1 -->
+            <div class="disease-card active-disease" onclick="openModal('diseaseDetailModal')">
+              <div class="flex justify-between items-center mb-md">
+                <div class="flex items-center gap-md">
+                  <span class="priority-dot priority-high"></span>
+                  <strong style="font-size:15px;">Béatrice</strong>
+                  <span class="badge badge-secondary">CAP-2026-0089</span>
+                </div>
+                <span class="badge badge-error">Malade</span>
+              </div>
+              <div class="text-sm text-secondary mb-sm">🐐 Caprine Alpine — Lot Reproduction</div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Diagnostic</div>
+                <div style="font-size:14px;font-weight:500;">Mammite subclinique</div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Symptômes</div>
+                <div>
+                  <span class="symptom-tag">Mammite</span>
+                  <span class="symptom-tag">Fièvre légère</span>
+                  <span class="symptom-tag">Baisse production lait</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center" style="margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;">
+                <div class="text-xs text-secondary">Depuis 3 jours — Dr. Bernard</div>
+                <span class="withdrawal-badge withdrawal-active">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  Attente: 5j
+                </span>
+              </div>
+            </div>
+
+            <!-- Disease card 2 -->
+            <div class="disease-card active-disease" onclick="openModal('diseaseDetailModal')">
+              <div class="flex justify-between items-center mb-md">
+                <div class="flex items-center gap-md">
+                  <span class="priority-dot priority-high"></span>
+                  <strong style="font-size:15px;">Atlas</strong>
+                  <span class="badge badge-primary">BOV-2025-0078</span>
+                </div>
+                <span class="badge badge-error">Malade</span>
+              </div>
+              <div class="text-sm text-secondary mb-sm">🐄 Bovin Charolais — Lot Engraissement A</div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Diagnostic</div>
+                <div style="font-size:14px;font-weight:500;">Pneumonie bactérienne</div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Symptômes</div>
+                <div>
+                  <span class="symptom-tag">Toux</span>
+                  <span class="symptom-tag">Fièvre 40.2°C</span>
+                  <span class="symptom-tag">Jetage nasal</span>
+                  <span class="symptom-tag">Abattement</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center" style="margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;">
+                <div class="text-xs text-secondary">Depuis 5 jours — Dr. Martin</div>
+                <span class="withdrawal-badge withdrawal-active">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  Attente: 12j
+                </span>
+              </div>
+            </div>
+
+            <!-- Disease card 3 - monitoring -->
+            <div class="disease-card monitoring" onclick="openModal('diseaseDetailModal')">
+              <div class="flex justify-between items-center mb-md">
+                <div class="flex items-center gap-md">
+                  <span class="priority-dot priority-medium"></span>
+                  <strong style="font-size:15px;">Etoile</strong>
+                  <span class="badge badge-primary">BOV-2024-0089</span>
+                </div>
+                <span class="badge badge-warning">Surveillance</span>
+              </div>
+              <div class="text-sm text-secondary mb-sm">🐄 Bovin Normande — Lot Reproduction</div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Diagnostic</div>
+                <div style="font-size:14px;font-weight:500;">Hypocalcémie post-partum (suspicion)</div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Symptômes</div>
+                <div>
+                  <span class="symptom-tag">Faiblesse</span>
+                  <span class="symptom-tag">Tremblements</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center" style="margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;">
+                <div class="text-xs text-secondary">Depuis 1 jour — Pierre Dubois</div>
+                <span class="withdrawal-badge withdrawal-done">Pas d'attente</span>
+              </div>
+            </div>
+
+            <!-- Disease card 4 - recovered -->
+            <div class="disease-card recovered" onclick="openModal('diseaseDetailModal')">
+              <div class="flex justify-between items-center mb-md">
+                <div class="flex items-center gap-md">
+                  <span class="priority-dot priority-low"></span>
+                  <strong style="font-size:15px;">Noisette</strong>
+                  <span class="badge badge-secondary">CAP-2025-0156</span>
+                </div>
+                <span class="badge badge-success">Guéri</span>
+              </div>
+              <div class="text-sm text-secondary mb-sm">🐐 Caprin Saanen — Lot Reproduction</div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Diagnostic</div>
+                <div style="font-size:14px;font-weight:500;">Entérotoxémie</div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <div class="text-xs" style="color:#9E9E9E;margin-bottom:4px;">Symptômes</div>
+                <div>
+                  <span class="symptom-tag" style="background:#E8F5E9;color:#2E7D32;">Diarrhée (résolue)</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center" style="margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;">
+                <div class="text-xs text-secondary">Guéri le 18/03/2026 — Dr. Bernard</div>
+                <span class="withdrawal-badge withdrawal-done">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Terminé
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== VACCINATIONS ===== -->
+        <div id="vaccinations" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Programme de Vaccination</h3>
+                  <button class="btn btn-primary btn-sm" onclick="openModal('vaccModal')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Programmer
+                  </button>
+                </div>
+                <div class="table-container" style="border:none;">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Animal / Lot</th>
+                        <th>Vaccin</th>
+                        <th>Espèce</th>
+                        <th>Date prévue</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Lot Engraissement A</div>
+                          <div class="text-xs text-secondary">42 animaux</div>
+                        </td>
+                        <td>Clostridioses (Carfax)</td>
+                        <td><span class="badge badge-primary">Bovins</span></td>
+                        <td style="color:#C62828;font-weight:500;">22 Mars 2026 <span class="text-xs">(Aujourd'hui)</span></td>
+                        <td><span class="badge" style="background:#FFEBEE;color:#C62828;">En retard</span></td>
+                        <td>
+                          <button class="btn btn-primary btn-sm" onclick="openModal('vaccConfirmModal')">Marquer fait</button>
+                        </td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Lot Reproduction</div>
+                          <div class="text-xs text-secondary">85 animaux</div>
+                        </td>
+                        <td>Pasteurellose</td>
+                        <td><span class="badge badge-secondary">Caprins</span></td>
+                        <td>28 Mars 2026</td>
+                        <td><span class="badge badge-warning">Planifié</span></td>
+                        <td>
+                          <button class="btn btn-outline btn-sm">Modifier</button>
+                        </td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Tous agneaux</div>
+                          <div class="text-xs text-secondary">12 animaux</div>
+                        </td>
+                        <td>Entérotoxémie</td>
+                        <td><span class="badge badge-warning">Ovins</span></td>
+                        <td>25 Mars 2026</td>
+                        <td><span class="badge badge-warning">Planifié</span></td>
+                        <td>
+                          <button class="btn btn-outline btn-sm">Modifier</button>
+                        </td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Rebelle</div>
+                          <div class="text-xs text-secondary">BOV-2025-0142</div>
+                        </td>
+                        <td>Rappel Clostridioses</td>
+                        <td><span class="badge badge-primary">Bovin</span></td>
+                        <td>05 Fév 2026</td>
+                        <td><span class="badge badge-success">Effectué</span></td>
+                        <td>
+                          <button class="btn btn-ghost btn-sm">Voir</button>
+                        </td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Lot Reproduction</div>
+                          <div class="text-xs text-secondary">85 animaux</div>
+                        </td>
+                        <td>Fièvre Q (Coxevac)</td>
+                        <td><span class="badge badge-secondary">Caprins</span></td>
+                        <td>15 Janv 2026</td>
+                        <td><span class="badge badge-success">Effectué</span></td>
+                        <td>
+                          <button class="btn btn-ghost btn-sm">Voir</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Rappels à venir</h3>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="alerts-list" style="padding:16px;">
+                    <div class="alert-item">
+                      <div class="alert-item-icon error">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                      </div>
+                      <div class="alert-item-content">
+                        <div class="alert-item-title">Clostridioses — Lot Engr. A</div>
+                        <div class="alert-item-description">42 bovins — Aujourd'hui</div>
+                      </div>
+                    </div>
+                    <div class="alert-item">
+                      <div class="alert-item-icon warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      </div>
+                      <div class="alert-item-content">
+                        <div class="alert-item-title">Entérotoxémie — Agneaux</div>
+                        <div class="alert-item-description">12 ovins — Dans 3 jours</div>
+                      </div>
+                    </div>
+                    <div class="alert-item">
+                      <div class="alert-item-icon info">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      </div>
+                      <div class="alert-item-content">
+                        <div class="alert-item-title">Pasteurellose — Lot Reprod.</div>
+                        <div class="alert-item-description">85 caprins — Dans 6 jours</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Lots Vaccinaux</h3>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid" style="grid-template-columns:1fr;">
+                    <div class="info-item" style="flex-direction:row;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0;">
+                      <div>
+                        <div class="info-value font-medium">Carfax (Clostridioses)</div>
+                        <div class="info-label">Lot: B2026-042 — Exp: 12/2026</div>
+                      </div>
+                      <span class="badge badge-success">Valide</span>
+                    </div>
+                    <div class="info-item" style="flex-direction:row;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0;">
+                      <div>
+                        <div class="info-value font-medium">Coxevac (Fièvre Q)</div>
+                        <div class="info-label">Lot: C2025-018 — Exp: 06/2026</div>
+                      </div>
+                      <span class="badge badge-warning">Expire bientôt</span>
+                    </div>
+                    <div class="info-item" style="flex-direction:row;justify-content:space-between;padding:10px 0;">
+                      <div>
+                        <div class="info-value font-medium">Ovivac P (Pasteurellose)</div>
+                        <div class="info-label">Lot: P2026-011 — Exp: 09/2026</div>
+                      </div>
+                      <span class="badge badge-success">Valide</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TRAITEMENTS ===== -->
+        <div id="traitements" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Traitements en Cours</h3>
+                  <button class="btn btn-primary btn-sm" onclick="openModal('newHealthEventModal')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Nouveau
+                  </button>
+                </div>
+                <div class="table-container" style="border:none;">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Animal</th>
+                        <th>Médicament</th>
+                        <th>Posologie</th>
+                        <th>Voie</th>
+                        <th>Durée</th>
+                        <th>Progression</th>
+                        <th>Fin Attente</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Béatrice</div>
+                          <div class="text-xs text-secondary">CAP-2026-0089</div>
+                        </td>
+                        <td>Pénicilline G</td>
+                        <td>20 000 UI/kg — 2×/j</td>
+                        <td><span class="badge badge-info">Injectable</span></td>
+                        <td>5 jours (J3/5)</td>
+                        <td>
+                          <div class="progress" style="width:120px;">
+                            <div class="progress-bar" style="width:60%;background:#1565C0;"></div>
+                          </div>
+                        </td>
+                        <td><span class="withdrawal-badge withdrawal-active">27 Mars</span></td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Atlas</div>
+                          <div class="text-xs text-secondary">BOV-2025-0078</div>
+                        </td>
+                        <td>Tulathromycine</td>
+                        <td>2.5 mg/kg — 1 injection</td>
+                        <td><span class="badge badge-info">Injectable</span></td>
+                        <td>1 injection (J5)</td>
+                        <td>
+                          <div class="progress" style="width:120px;">
+                            <div class="progress-bar success" style="width:100%;"></div>
+                          </div>
+                        </td>
+                        <td><span class="withdrawal-badge withdrawal-active">03 Avril</span></td>
+                      </tr>
+                      <tr class="health-event-row">
+                        <td>
+                          <div class="font-medium">Etoile</div>
+                          <div class="text-xs text-secondary">BOV-2024-0089</div>
+                        </td>
+                        <td>Gluconate de Calcium</td>
+                        <td>400ml — Perfusion lente</td>
+                        <td><span class="badge badge-warning">IV</span></td>
+                        <td>1 fois</td>
+                        <td>
+                          <div class="progress" style="width:120px;">
+                            <div class="progress-bar success" style="width:100%;"></div>
+                          </div>
+                        </td>
+                        <td><span class="withdrawal-badge withdrawal-done">Sans attente</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Suivi Béatrice</h3>
+                  <span class="badge badge-error">En cours</span>
+                </div>
+                <div class="card-body">
+                  <div class="treatment-timeline">
+                    <div class="treatment-step">
+                      <div class="treatment-step-dot completed">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </div>
+                      <div style="font-size:13px;font-weight:600;">J1 — 20 Mars 2026</div>
+                      <div style="font-size:12px;color:#616161;">Début traitement. Pénicilline 20 000 UI/kg matin + soir</div>
+                    </div>
+                    <div class="treatment-step">
+                      <div class="treatment-step-dot completed">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </div>
+                      <div style="font-size:13px;font-weight:600;">J2 — 21 Mars 2026</div>
+                      <div style="font-size:12px;color:#616161;">Légère amélioration. Température 39.1°C</div>
+                    </div>
+                    <div class="treatment-step">
+                      <div class="treatment-step-dot" style="border-color:#F57C00;">
+                      </div>
+                      <div style="font-size:13px;font-weight:600;color:#F57C00;">J3 — 22 Mars 2026 (Aujourd'hui)</div>
+                      <div style="font-size:12px;color:#616161;">Contrôle prévu — Peser + prise de température</div>
+                    </div>
+                    <div class="treatment-step">
+                      <div class="treatment-step-dot" style="border-color:#E0E0E0;">
+                      </div>
+                      <div style="font-size:13px;color:#9E9E9E;">J4 — 23 Mars 2026</div>
+                    </div>
+                    <div class="treatment-step">
+                      <div class="treatment-step-dot" style="border-color:#E0E0E0;">
+                      </div>
+                      <div style="font-size:13px;color:#9E9E9E;">J5 — 24 Mars 2026 — Fin traitement</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:16px;padding:12px;background:#FFF8E1;border-radius:8px;font-size:13px;">
+                    <strong>⚠️ Rappel :</strong> Temps d'attente lait : <strong>5 jours</strong> après dernière injection (27/03/2026)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TEMPS D'ATTENTE ===== -->
+        <div id="delai-attente" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Temps d'Attente Actifs</h3>
+                  <span class="badge badge-warning">3 actifs</span>
+                </div>
+                <div class="card-body">
+                  <div class="wd-countdown critical">
+                    <div class="days-badge critical">
+                      <span>5</span>
+                      <span>jours</span>
+                    </div>
+                    <div style="flex:1;">
+                      <div style="font-weight:600;font-size:14px;">Béatrice — CAP-2026-0089</div>
+                      <div style="font-size:12px;color:#C62828;margin:2px 0;">Pénicilline G — Fin attente lait: 27 Mars 2026</div>
+                      <div style="font-size:11px;color:#616161;">Traitement débuté le 20/03/2026 — Dr. Bernard</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-size:11px;color:#C62828;font-weight:600;">⚠️ LAIT INTERDIT</div>
+                    </div>
+                  </div>
+
+                  <div class="wd-countdown warning">
+                    <div class="days-badge warning">
+                      <span>12</span>
+                      <span>jours</span>
+                    </div>
+                    <div style="flex:1;">
+                      <div style="font-weight:600;font-size:14px;">Atlas — BOV-2025-0078</div>
+                      <div style="font-size:12px;color:#F57F17;margin:2px 0;">Tulathromycine — Fin attente viande: 3 Avril 2026</div>
+                      <div style="font-size:11px;color:#616161;">Traitement débuté le 22/03/2026 — Dr. Martin</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-size:11px;color:#E65100;font-weight:600;">⚠️ VENTE INTERDITE</div>
+                    </div>
+                  </div>
+
+                  <div class="wd-countdown ok">
+                    <div class="days-badge ok">
+                      <span>0</span>
+                      <span>jours</span>
+                    </div>
+                    <div style="flex:1;">
+                      <div style="font-weight:600;font-size:14px;">Rebelle — BOV-2025-0142</div>
+                      <div style="font-size:12px;color:#2E7D32;margin:2px 0;">Ivermectine — Temps d'attente terminé</div>
+                      <div style="font-size:11px;color:#616161;">Traitement terminé le 18/03/2026</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-size:11px;color:#2E7D32;font-weight:600;">✅ VENTE AUTORISÉE</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Alertes Temps d'Attente</h3>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="alerts-list" style="padding:16px;">
+                    <div class="alert alert-error" style="margin:0 0 10px 0;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                      <div class="alert-content">
+                        <div class="alert-title">Béatrice — Lait interdit 5 jours</div>
+                        <div class="alert-message">Ne pas vendre le lait avant le 27/03/2026</div>
+                      </div>
+                    </div>
+                    <div class="alert alert-warning" style="margin:0;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                      <div class="alert-content">
+                        <div class="alert-title">Atlas — Vente viande interdite 12 jours</div>
+                        <div class="alert-message">Ne pas abattre avant le 03/04/2026</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Historique récent</h3>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="timeline" style="padding:16px;">
+                    <div class="timeline-item success">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">18 Mars 2026</div>
+                        <div class="timeline-title">Rebelle — Attente terminée</div>
+                        <div class="timeline-description">Ivermectine — Vente autorisée</div>
+                      </div>
+                    </div>
+                    <div class="timeline-item success">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">15 Mars 2026</div>
+                        <div class="timeline-title">Noisette — Attente terminée</div>
+                        <div class="timeline-description">Amoxicilline — Lait autorisé</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== HISTORIQUE SANTE ===== -->
+        <div id="historique-sante" class="tab-content">
+          <div class="filter-bar mb-lg">
+            <div class="filter-group">
+              <label class="filter-label">Espèce:</label>
+              <select class="filter-select">
+                <option>Toutes</option>
+                <option>Bovins</option>
+                <option>Caprins</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">Type:</label>
+              <select class="filter-select">
+                <option>Tous</option>
+                <option>Maladie</option>
+                <option>Vaccination</option>
+                <option>Soin préventif</option>
+                <option>Vermifuge</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">Période:</label>
+              <input type="date" class="filter-select" value="2026-01-01">
+              <span>→</span>
+              <input type="date" class="filter-select" value="2026-03-22">
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Tous les événements santé</h3>
+              <button class="btn btn-outline btn-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Exporter
+              </button>
+            </div>
+            <div class="table-container" style="border:none;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Animal</th>
+                    <th>Type</th>
+                    <th>Détail</th>
+                    <th>Vétérinaire</th>
+                    <th>Coût</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="health-event-row">
+                    <td>22 Mars 2026</td>
+                    <td><div class="font-medium">Béatrice</div><div class="text-xs text-secondary">CAP-2026-0089</div></td>
+                    <td><span class="badge badge-error">Maladie</span></td>
+                    <td>Mammite subclinique — Pénicilline G</td>
+                    <td>Dr. Bernard</td>
+                    <td>28.50 €</td>
+                    <td><span class="badge badge-error">En cours</span></td>
+                  </tr>
+                  <tr class="health-event-row">
+                    <td>22 Mars 2026</td>
+                    <td><div class="font-medium">Atlas</div><div class="text-xs text-secondary">BOV-2025-0078</div></td>
+                    <td><span class="badge badge-error">Maladie</span></td>
+                    <td>Pneumonie — Tulathromycine</td>
+                    <td>Dr. Martin</td>
+                    <td>65.00 €</td>
+                    <td><span class="badge badge-error">En cours</span></td>
+                  </tr>
+                  <tr class="health-event-row">
+                    <td>18 Mars 2026</td>
+                    <td><div class="font-medium">Rebelle</div><div class="text-xs text-secondary">BOV-2025-0142</div></td>
+                    <td><span class="badge badge-secondary">Vermifuge</span></td>
+                    <td>Ivermectine 1ml</td>
+                    <td>Dr. Bernard</td>
+                    <td>8.50 €</td>
+                    <td><span class="badge badge-success">Terminé</span></td>
+                  </tr>
+                  <tr class="health-event-row">
+                    <td>15 Mars 2026</td>
+                    <td><div class="font-medium">Noisette</div><div class="text-xs text-secondary">CAP-2025-0156</div></td>
+                    <td><span class="badge badge-error">Maladie</span></td>
+                    <td>Entérotoxémie — Amoxicilline</td>
+                    <td>Dr. Bernard</td>
+                    <td>35.00 €</td>
+                    <td><span class="badge badge-success">Guéri</span></td>
+                  </tr>
+                  <tr class="health-event-row">
+                    <td>05 Fév 2026</td>
+                    <td><div class="font-medium">Rebelle</div><div class="text-xs text-secondary">BOV-2025-0142</div></td>
+                    <td><span class="badge badge-primary">Vaccination</span></td>
+                    <td>Clostridioses — Carfax</td>
+                    <td>Dr. Bernard</td>
+                    <td>12.00 €</td>
+                    <td><span class="badge badge-success">Effectué</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== COÛTS SANTÉ ===== -->
+        <div id="couts" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Coûts Santé — T1 2026</h3>
+                  <select class="form-select" style="width:auto;font-size:13px;">
+                    <option>T1 2026</option>
+                    <option>T4 2025</option>
+                    <option>Annuel 2025</option>
+                  </select>
+                </div>
+                <div class="card-body">
+                  <div style="font-size:32px;font-weight:700;color:#212121;margin-bottom:4px;">2 847 €</div>
+                  <div style="font-size:14px;color:#616161;">Total coûts santé trimestre</div>
+                  <div style="margin-top:20px;">
+                    <div class="cost-summary-row">
+                      <span>Médicaments</span>
+                      <strong>1 420 €</strong>
+                    </div>
+                    <div class="cost-summary-row">
+                      <span>Honoraires vétérinaires</span>
+                      <strong>820 €</strong>
+                    </div>
+                    <div class="cost-summary-row">
+                      <span>Vaccins</span>
+                      <strong>380 €</strong>
+                    </div>
+                    <div class="cost-summary-row">
+                      <span>Analyses laboratoire</span>
+                      <strong>165 €</strong>
+                    </div>
+                    <div class="cost-summary-row">
+                      <span>Soins préventifs</span>
+                      <strong>62 €</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Coût moyen par animal</h3>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Bovins</span>
+                      <span class="info-value font-semibold">18.2 €/animal</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Caprins</span>
+                      <span class="info-value font-semibold">8.5 €/animal</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Ovins</span>
+                      <span class="info-value font-semibold">6.1 €/animal</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Volailles</span>
+                      <span class="info-value font-semibold">1.2 €/animal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Maladies les plus fréquentes</h3>
+                </div>
+                <div class="card-body">
+                  <div style="margin-bottom:12px;">
+                    <div class="flex justify-between mb-sm text-sm">
+                      <span>Mammite</span>
+                      <span class="font-medium">8 cas (32%)</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:32%;background:#F44336;"></div></div>
+                  </div>
+                  <div style="margin-bottom:12px;">
+                    <div class="flex justify-between mb-sm text-sm">
+                      <span>Pneumonie</span>
+                      <span class="font-medium">6 cas (24%)</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:24%;background:#FF8F00;"></div></div>
+                  </div>
+                  <div style="margin-bottom:12px;">
+                    <div class="flex justify-between mb-sm text-sm">
+                      <span>Troubles digestifs</span>
+                      <span class="font-medium">5 cas (20%)</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:20%;background:#FFC107;"></div></div>
+                  </div>
+                  <div style="margin-bottom:12px;">
+                    <div class="flex justify-between mb-sm text-sm">
+                      <span>Parasitose</span>
+                      <span class="font-medium">4 cas (16%)</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:16%;background:#2196F3;"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-sm text-sm">
+                      <span>Autres</span>
+                      <span class="font-medium">2 cas (8%)</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:8%;background:#9E9E9E;"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Top animaux coûteux</h3>
+                </div>
+                <div class="table-container" style="border:none;">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Animal</th><th>Espèce</th><th>Coût T1</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><div class="font-medium">Atlas</div><div class="text-xs text-secondary">BOV-2025-0078</div></td><td><span class="badge badge-primary">Bovin</span></td><td><strong>245 €</strong></td></tr>
+                      <tr><td><div class="font-medium">Béatrice</div><div class="text-xs text-secondary">CAP-2026-0089</div></td><td><span class="badge badge-secondary">Caprin</span></td><td><strong>180 €</strong></td></tr>
+                      <tr><td><div class="font-medium">Noisette</div><div class="text-xs text-secondary">CAP-2025-0156</div></td><td><span class="badge badge-secondary">Caprin</span></td><td><strong>95 €</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== MODAL: Nouveau Événement Santé ===== -->
+  <div class="modal-overlay" id="newHealthEventModal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Nouvel Événement de Santé</h3>
+        <button class="modal-close" onclick="closeModal('newHealthEventModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="healthEventForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Type d'Événement</label>
+              <select class="form-select" required id="eventTypeSelect" onchange="toggleEventFields()">
+                <option value="">Sélectionner...</option>
+                <option value="maladie">Maladie</option>
+                <option value="vaccination">Vaccination</option>
+                <option value="vermifuge">Vermifuge</option>
+                <option value="soin-preventif">Soin préventif</option>
+                <option value="soin-curatif">Soin curatif</option>
+                <option value="chirurgie">Chirurgie</option>
+                <option value="controle">Contrôle de routine</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label required">Animal(s)</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner un animal ou lot...</option>
+                <option value="CAP-2026-0089">Béatrice (CAP-2026-0089)</option>
+                <option value="BOV-2025-0142">Rebelle (BOV-2025-0142)</option>
+                <option value="BOV-2024-0089">Etoile (BOV-2024-0089)</option>
+                <option value="lot-1">Lot Engraissement A (42 bovins)</option>
+                <option value="lot-2">Lot Reproduction (85 animaux)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Date</label>
+              <input type="date" class="form-input" value="2026-03-22" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label required">Heure</label>
+              <input type="time" class="form-input" required>
+            </div>
+
+            <!-- Champs spécifiques maladie -->
+            <div class="form-group full-width" id="symptomsField">
+              <label class="form-label">Symptômes observés</label>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Fièvre</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Toux</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Diarrhée</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Abattement</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Boiterie</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Jetage nasal</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Anorexie</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Mammite</span></label>
+                <label class="form-check"><input type="checkbox"><span class="form-check-label">Tremblement</span></label>
+              </div>
+              <input type="text" class="form-input" placeholder="Autres symptômes...">
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Diagnostic</label>
+              <input type="text" class="form-input" placeholder="Ex: Pneumonie bactérienne, Mammite subclinique...">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Médicament / Vaccin</label>
+              <input type="text" class="form-input" placeholder="Nom du produit">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dosage</label>
+              <input type="text" class="form-input" placeholder="Ex: 20 000 UI/kg">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Voie d'administration</label>
+              <select class="form-select">
+                <option>Orale</option>
+                <option>Injectable SC</option>
+                <option>Injectable IM</option>
+                <option>Injectable IV</option>
+                <option>Locale</option>
+                <option>Intramammaire</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Durée traitement</label>
+              <input type="number" class="form-input" placeholder="Nb de jours">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Temps d'attente viande (jours)</label>
+              <input type="number" class="form-input" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Temps d'attente lait (jours)</label>
+              <input type="number" class="form-input" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vétérinaire</label>
+              <input type="text" class="form-input" placeholder="Nom du vétérinaire">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Coût (€)</label>
+              <input type="number" class="form-input" placeholder="0.00" step="0.01">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Notes</label>
+              <textarea class="form-textarea" placeholder="Observations supplémentaires..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('newHealthEventModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('newHealthEventModal')">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Programme Vaccination ===== -->
+  <div class="modal-overlay" id="vaccModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Programmer une Vaccination</h3>
+        <button class="modal-close" onclick="closeModal('vaccModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Animaux concernés</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option>Tous les bovins</option>
+                <option>Lot Engraissement A</option>
+                <option>Lot Reproduction</option>
+                <option>Tous les caprins</option>
+                <option>Animal individuel...</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label required">Vaccin</label>
+              <input type="text" class="form-input" placeholder="Ex: Carfax, Coxevac, Ovivac P..." required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Maladie ciblée</label>
+              <input type="text" class="form-input" placeholder="Ex: Clostridioses, Fièvre Q, Pasteurellose...">
+            </div>
+            <div class="form-group">
+              <label class="form-label required">Date prévue</label>
+              <input type="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rappel dans (jours)</label>
+              <input type="number" class="form-input" placeholder="Ex: 180 (6 mois)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Numéro lot vaccin</label>
+              <input type="text" class="form-input" placeholder="Ex: B2026-042">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date expiration</label>
+              <input type="date" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vétérinaire</label>
+              <input type="text" class="form-input" placeholder="Nom du vétérinaire">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Coût prévu (€)</label>
+              <input type="number" class="form-input" placeholder="0.00" step="0.01">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('vaccModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('vaccModal')">Programmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Détail Maladie ===== -->
+  <div class="modal-overlay" id="diseaseDetailModal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Dossier Maladie — Béatrice</h3>
+        <button class="modal-close" onclick="closeModal('diseaseDetailModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-header" style="margin-bottom:16px;">
+          <div class="detail-image" style="width:70px;height:70px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path></svg>
+          </div>
+          <div class="detail-info">
+            <h2 class="detail-title" style="font-size:20px;">Béatrice — CAP-2026-0089</h2>
+            <p class="detail-subtitle">Caprin Alpine — Lot Reproduction</p>
+            <div class="detail-meta">
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Diagnostic</span>
+                <span class="detail-meta-value font-medium">Mammite subclinique</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Statut</span>
+                <span class="badge badge-error">Malade</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div>
+            <div class="text-xs text-secondary mb-sm">Symptômes</div>
+            <div>
+              <span class="symptom-tag">Mammite</span>
+              <span class="symptom-tag">Fièvre légère</span>
+              <span class="symptom-tag">Baisse production lait</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-secondary mb-sm">Traitement prescrit</div>
+            <div style="font-size:13px;font-weight:500;">Pénicilline G — 20 000 UI/kg × 2/j × 5j</div>
+            <div style="font-size:12px;color:#616161;">Voie injectable — Dr. Bernard</div>
+          </div>
+        </div>
+
+        <div style="padding:12px;background:#FFF3E0;border-radius:8px;margin-bottom:16px;">
+          <div style="font-weight:600;font-size:13px;margin-bottom:4px;">⏱️ Temps d'attente</div>
+          <div style="font-size:12px;">Lait interdit pendant <strong>5 jours</strong> après dernière injection</div>
+          <div style="font-size:12px;color:#E65100;">Date de fin : <strong>27 Mars 2026</strong></div>
+        </div>
+
+        <div class="treatment-timeline">
+          <div class="treatment-step">
+            <div class="treatment-step-dot completed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div style="font-size:13px;font-weight:600;">J1 — 20/03 08:00</div>
+            <div style="font-size:12px;color:#616161;">Début traitement. Temp: 40.1°C</div>
+          </div>
+          <div class="treatment-step">
+            <div class="treatment-step-dot completed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div style="font-size:13px;font-weight:600;">J2 — 21/03</div>
+            <div style="font-size:12px;color:#616161;">Amélioration légère. Temp: 39.2°C</div>
+          </div>
+          <div class="treatment-step">
+            <div class="treatment-step-dot" style="border-color:#F57C00;"></div>
+            <div style="font-size:13px;font-weight:600;color:#F57C00;">J3 — 22/03 (Aujourd'hui)</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-danger" onclick="closeModal('diseaseDetailModal')">Déclarer guéri</button>
+        <button class="btn btn-outline" onclick="closeModal('diseaseDetailModal')">Fermer</button>
+        <button class="btn btn-primary" onclick="closeModal('diseaseDetailModal')">Ajouter suivi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Confirmer vaccination ===== -->
+  <div class="modal-overlay" id="vaccConfirmModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirmer Vaccination</h3>
+        <button class="modal-close" onclick="closeModal('vaccConfirmModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info mb-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <div class="alert-content">
+            <div class="alert-title">Clostridioses — Lot Engraissement A</div>
+            <div class="alert-message">42 bovins — Carfax — 22 Mars 2026</div>
+          </div>
+        </div>
+        <form>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label required">Date effective</label>
+              <input type="date" class="form-input" value="2026-03-22" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vétérinaire</label>
+              <input type="text" class="form-input" value="Dr. Bernard">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Numéro lot vaccin</label>
+              <input type="text" class="form-input" placeholder="Ex: B2026-042">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Coût total (€)</label>
+              <input type="number" class="form-input" placeholder="0.00">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Notes</label>
+              <textarea class="form-textarea" rows="2" placeholder="Observations..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('vaccConfirmModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('vaccConfirmModal')">✓ Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

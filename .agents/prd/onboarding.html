@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager — Bienvenue !</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #1B5E20;
+      --green: #2E7D32;
+      --green-mid: #388E3C;
+      --green-light: #4CAF50;
+      --green-pale: #E8F5E9;
+      --text: #1A1A1A;
+      --text-mid: #444;
+      --text-muted: #888;
+      --border: #DDD;
+      --surface: #FFFFFF;
+      --bg: #F7F9F7;
+      --radius: 12px;
+    }
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .onboarding-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .onb-sidebar {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .onb-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .onb-logo {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 18px;
+    }
+    .onb-brand-name { font-size: 20px; font-weight: 700; color: white; }
+
+    .onb-steps { flex: 1; }
+    .onb-steps-title { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+
+    .onb-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .onb-step:hover { background: rgba(255,255,255,0.06); }
+    .onb-step.active { background: rgba(255,255,255,0.12); }
+    .onb-step.completed { opacity: 0.7; }
+
+    .onb-step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .onb-step.active .onb-step-num {
+      border-color: white; color: white; background: rgba(255,255,255,0.15);
+    }
+    .onb-step.completed .onb-step-num {
+      border-color: #A5D6A7; background: #A5D6A7; color: var(--green-dark);
+    }
+
+    .onb-step-info { flex: 1; }
+    .onb-step-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); }
+    .onb-step.active .onb-step-name { color: white; }
+    .onb-step.completed .onb-step-name { color: rgba(255,255,255,0.6); }
+    .onb-step-desc { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+    .onb-step.active .onb-step-desc { color: rgba(255,255,255,0.55); }
+
+    .onb-connector {
+      width: 2px; height: 16px;
+      background: rgba(255,255,255,0.1);
+      margin-left: 25px;
+    }
+
+    .onb-sidebar-footer {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+    .onb-sidebar-footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+    /* ===== MAIN ===== */
+    .onb-main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .onb-header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .onb-progress-bar-wrap {
+      flex: 1;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .onb-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .onb-progress-track {
+      height: 6px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .onb-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--green-light));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .onb-skip { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+    .onb-skip:hover { color: var(--green); }
+
+    .onb-content {
+      flex: 1;
+      padding: 48px;
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* PANELS */
+    .onb-panel { display: none; }
+    .onb-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+    .onb-panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .onb-panel-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .onb-panel-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+    .form-label.required::after { content: ' *'; color: #C62828; }
+    .form-input, .form-select {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px; font-family: 'Inter', sans-serif;
+      color: var(--text);
+      transition: all 0.2s;
+      background: white; outline: none;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,50,0.1); }
+    .form-input::placeholder { color: #BBB; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Species selector */
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .species-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    .species-card:hover { border-color: var(--green); background: var(--green-pale); }
+    .species-card.selected {
+      border-color: var(--green);
+      background: var(--green-pale);
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+    }
+
+    .species-emoji { font-size: 28px; margin-bottom: 6px; }
+    .species-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .species-count-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 8px;
+      display: none;
+    }
+    .species-card.selected .species-count-input { display: block; }
+
+    /* Feature highlights */
+    .features-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .feature-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-size: 13px;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .feature-check-item:hover { border-color: var(--green); background: var(--green-pale); }
+    .feature-check-item.selected { border-color: var(--green); background: var(--green-pale); color: var(--green-dark); }
+
+    .feature-check-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(46,125,50,0.1);
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* Import option */
+    .import-option {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 20px;
+    }
+    .import-option:hover { border-color: var(--green); background: var(--green-pale); }
+    .import-icon { font-size: 32px; margin-bottom: 10px; }
+    .import-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .import-desc { font-size: 13px; color: var(--text-muted); }
+
+    /* Success state */
+    .onb-success {
+      text-align: center;
+      padding: 32px 0;
+    }
+    .onb-success-icon {
+      width: 80px; height: 80px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+    }
+    .onb-success-title { font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 12px; }
+    .onb-success-desc { font-size: 15px; color: var(--text-muted); max-width: 480px; margin: 0 auto 32px; line-height: 1.6; }
+
+    .checklist {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .checklist-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #F5F5F5;
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item-icon { color: var(--green); font-size: 16px; }
+
+    /* NAV BOTTOM */
+    .onb-nav {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 24px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; border-radius: 10px; border: none; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-outline { background: white; border: 1.5px solid var(--border); color: var(--text-mid); }
+    .btn-outline:hover { border-color: #999; }
+    .btn-ghost { background: none; border: none; color: var(--text-muted); padding: 10px 0; }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-lg { padding: 14px 32px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="onboarding-layout">
+    <!-- SIDEBAR -->
+    <div class="onb-sidebar">
+      <div class="onb-brand">
+        <div class="onb-logo">FM</div>
+        <div class="onb-brand-name">FarmManager</div>
+      </div>
+
+      <div class="onb-steps">
+        <div class="onb-steps-title">Étapes de configuration</div>
+
+        <div class="onb-step active" id="step-nav-1" onclick="goToStep(1)">
+          <div class="onb-step-num" id="step-num-1">1</div>
+          <div class="onb-step-info">
+            <div class="onb-step-name">Votre exploitation</div>
+            <div class="onb-step-desc">Informations de base</div>
+          </div>
+        </div>
+        <div class="onb-connector"></div>
+
+        <div class="onb-step" id="step-nav-2" onclick="goToStep(2)">
+          <div class="onb-step-num" id="step-num-2">2</div>
+          <div class="onb-step-info">
+            <div class="onb-step-name">Vos espèces</div>
+            <div class="onb-step-desc">Types d'animaux élevés</div>
+          </div>
+        </div>
+        <div class="onb-connector"></div>
+
+        <div class="onb-step" id="step-nav-3" onclick="goToStep(3)">
+          <div class="onb-step-num" id="step-num-3">3</div>
+          <div class="onb-step-info">
+            <div class="onb-step-name">Vos besoins</div>
+            <div class="onb-step-desc">Modules à activer</div>
+          </div>
+        </div>
+        <div class="onb-connector"></div>
+
+        <div class="onb-step" id="step-nav-4" onclick="goToStep(4)">
+          <div class="onb-step-num" id="step-num-4">4</div>
+          <div class="onb-step-info">
+            <div class="onb-step-name">Importer les données</div>
+            <div class="onb-step-desc">Données existantes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onb-sidebar-footer">
+        <a href="login.html">← Retour à la connexion</a>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="onb-main">
+      <!-- Header -->
+      <div class="onb-header">
+        <div style="font-size:13px;color:var(--text-muted);">Configuration initiale</div>
+        <div class="onb-progress-bar-wrap">
+          <div class="onb-progress-label">
+            <span id="progressLabel">Étape 1 sur 4</span>
+            <span id="progressPct">25%</span>
+          </div>
+          <div class="onb-progress-track">
+            <div class="onb-progress-fill" id="progressFill" style="width:25%;"></div>
+          </div>
+        </div>
+        <a href="index.html" class="onb-skip">Passer la config. →</a>
+      </div>
+
+      <!-- Content -->
+      <div class="onb-content">
+
+        <!-- ===== STEP 1: Exploitation ===== -->
+        <div class="onb-panel active" id="panel-1">
+          <div class="onb-panel-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            Étape 1
+          </div>
+          <h1 class="onb-panel-title">Parlez-nous de votre exploitation</h1>
+          <p class="onb-panel-desc">Ces informations apparaîtront sur vos rapports et documents officiels.</p>
+
+          <div class="form-group">
+            <label class="form-label required">Nom de l'exploitation</label>
+            <input type="text" class="form-input" placeholder="Ex: Earl Dubois — Ferme de la Rivière">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Numéro d'exploitation (EDE)</label>
+              <input type="text" class="form-input" placeholder="Ex: FR 35 212 005">
+              <div class="form-hint">Optionnel — pour les rapports officiels</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">SIRET</label>
+              <input type="text" class="form-input" placeholder="123 456 789 00012">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Adresse</label>
+            <input type="text" class="form-input" placeholder="Adresse complète">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Pays</label>
+              <select class="form-select">
+                <option>France</option>
+                <option>Sénégal</option>
+                <option>Côte d'Ivoire</option>
+                <option>Togo</option>
+                <option>Maroc</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Certification</label>
+              <select class="form-select">
+                <option value="">Aucune</option>
+                <option>Agriculture Biologique</option>
+                <option>Label Rouge</option>
+                <option>IGP</option>
+                <option>Halal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input type="tel" class="form-input" placeholder="+33 6 XX XX XX XX">
+          </div>
+        </div>
+
+        <!-- ===== STEP 2: Espèces ===== -->
+        <div class="onb-panel" id="panel-2">
+          <div class="onb-panel-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path></svg>
+            Étape 2
+          </div>
+          <h1 class="onb-panel-title">Quelles espèces élevez-vous ?</h1>
+          <p class="onb-panel-desc">Sélectionnez toutes les espèces présentes sur votre exploitation. Vous pourrez en ajouter plus tard.</p>
+
+          <div class="species-grid">
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐄</div>
+              <div class="species-name">Bovins</div>
+              <input type="number" class="species-count-input" placeholder="Nb animaux" min="1" onclick="e => e.stopPropagation()">
+            </div>
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐐</div>
+              <div class="species-name">Caprins</div>
+              <input type="number" class="species-count-input" placeholder="Nb animaux" min="1">
+            </div>
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐑</div>
+              <div class="species-name">Ovins</div>
+              <input type="number" class="species-count-input" placeholder="Nb animaux" min="1">
+            </div>
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐓</div>
+              <div class="species-name">Volailles</div>
+              <input type="number" class="species-count-input" placeholder="Nb animaux" min="1">
+            </div>
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐖</div>
+              <div class="species-name">Porcins</div>
+              <input type="number" class="species-count-input" placeholder="Nb animaux" min="1">
+            </div>
+            <div class="species-card" onclick="toggleSpecies(this)">
+              <div class="species-emoji">🐇</div>
+              <div class="species-name">Autre</div>
+              <input type="text" class="species-count-input" placeholder="Préciser..." style="display:none;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Effectif total estimé</label>
+            <input type="number" class="form-input" placeholder="Nombre total d'animaux">
+            <div class="form-hint">Estimation approximative — vous pouvez importer la liste précise à l'étape suivante</div>
+          </div>
+        </div>
+
+        <!-- ===== STEP 3: Besoins ===== -->
+        <div class="onb-panel" id="panel-3">
+          <div class="onb-panel-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Étape 3
+          </div>
+          <h1 class="onb-panel-title">Quels modules souhaitez-vous activer ?</h1>
+          <p class="onb-panel-desc">Personnalisez FarmManager selon vos priorités. Tout peut être modifié plus tard dans les paramètres.</p>
+
+          <div class="features-preview">
+            <div class="feature-check-item selected" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Gestion animale</div>
+                <div style="font-size:11px;opacity:0.8;">Naissances, lots, fiches</div>
+              </div>
+            </div>
+            <div class="feature-check-item selected" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Santé animale</div>
+                <div style="font-size:11px;opacity:0.8;">Maladies, vaccins, attente</div>
+              </div>
+            </div>
+            <div class="feature-check-item" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Alimentation</div>
+                <div style="font-size:11px;opacity:0.8;">Stocks, formules, distribution</div>
+              </div>
+            </div>
+            <div class="feature-check-item" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Traçabilité</div>
+                <div style="font-size:11px;opacity:0.8;">Historiques, rapports</div>
+              </div>
+            </div>
+            <div class="feature-check-item" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Rappels automatiques</div>
+                <div style="font-size:11px;opacity:0.8;">Vaccins, traitements, stocks</div>
+              </div>
+            </div>
+            <div class="feature-check-item" onclick="this.classList.toggle('selected')">
+              <div class="feature-check-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-2 11-2 11 2 11 2v13s-4-2-11-2-11 2-11 2V6z"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;">Mode hors-ligne</div>
+                <div style="font-size:11px;opacity:0.8;">Sans connexion internet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Objectif principal</label>
+            <select class="form-select">
+              <option>Réduire le temps administratif</option>
+              <option>Améliorer la traçabilité</option>
+              <option>Optimiser les coûts d'alimentation</option>
+              <option>Mieux suivre la santé animale</option>
+              <option>Préparer les inspections</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ===== STEP 4: Import ===== -->
+        <div class="onb-panel" id="panel-4">
+          <div class="onb-panel-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Étape 4
+          </div>
+          <h1 class="onb-panel-title">Avez-vous des données existantes ?</h1>
+          <p class="onb-panel-desc">Importez vos données depuis un autre logiciel ou un tableur Excel/CSV pour démarrer immédiatement.</p>
+
+          <div class="import-option" onclick="triggerImport('xlsx')">
+            <div class="import-icon">📊</div>
+            <div class="import-title">Importer depuis Excel / CSV</div>
+            <div class="import-desc">Téléversez votre fichier — nous détecterons les colonnes automatiquement</div>
+            <input type="file" id="importXlsx" style="display:none" accept=".xlsx,.csv">
+          </div>
+
+          <div class="import-option" onclick="triggerImport('farmbrite')">
+            <div class="import-icon">🔄</div>
+            <div class="import-title">Importer depuis Farmbrite / autre logiciel</div>
+            <div class="import-desc">Export JSON ou CSV depuis votre logiciel actuel</div>
+          </div>
+
+          <div style="text-align:center;margin:16px 0;color:var(--text-muted);font-size:13px;">ou</div>
+
+          <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+            <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Démarrer avec un exemple</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">On charge 10 animaux d'exemple pour vous montrer comment ça fonctionne</div>
+            <button class="btn btn-outline" onclick="loadDemo()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Charger les données de démo
+            </button>
+          </div>
+
+          <!-- Success after completing all steps -->
+          <div class="onb-success" id="successPanel" style="display:none;">
+            <div class="onb-success-icon">🎉</div>
+            <div class="onb-success-title">FarmManager est configuré !</div>
+            <div class="onb-success-desc">Votre exploitation est prête. Voici vos prochaines étapes recommandées pour démarrer efficacement.</div>
+
+            <div class="checklist">
+              <div class="checklist-title">✅ Prochaines étapes recommandées</div>
+              <div class="checklist-item">
+                <span class="checklist-item-icon">1️⃣</span>
+                Ajoutez vos premiers animaux ou importez-les
+              </div>
+              <div class="checklist-item">
+                <span class="checklist-item-icon">2️⃣</span>
+                Créez vos lots (enclos, groupes d'engraissement...)
+              </div>
+              <div class="checklist-item">
+                <span class="checklist-item-icon">3️⃣</span>
+                Programmez vos prochaines vaccinations
+              </div>
+              <div class="checklist-item">
+                <span class="checklist-item-icon">4️⃣</span>
+                Configurez les seuils d'alerte pour vos stocks
+              </div>
+              <div class="checklist-item">
+                <span class="checklist-item-icon">5️⃣</span>
+                Invitez votre équipe (si plan Grower+)
+              </div>
+            </div>
+
+            <a href="index.html">
+              <button class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                Accéder à mon tableau de bord
+              </button>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- end onb-content -->
+
+      <!-- Footer NAV -->
+      <div class="onb-nav" id="onbNav">
+        <button class="btn btn-outline" id="prevBtn" onclick="prevStep()" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Précédent
+        </button>
+        <div style="flex:1;"></div>
+        <button class="btn btn-ghost" onclick="window.location.href='index.html'">Passer</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+          Continuer
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div><!-- end onb-main -->
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function goToStep(step) {
+      if (step > currentStep) return; // Only allow going back or to current
+      setStep(step);
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        setStep(currentStep + 1);
+      } else {
+        // Complete
+        document.getElementById('successPanel').style.display = 'block';
+        document.getElementById('onbNav').style.display = 'none';
+        document.querySelector('#panel-4 > *:not(#successPanel):not(.onb-panel-badge)').style.display = 'none';
+        document.querySelectorAll('#panel-4 > *:not(#successPanel)').forEach(el => {
+          if (!el.classList.contains('onb-panel-badge')) el.style.opacity = '0';
+        });
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) setStep(currentStep - 1);
+    }
+
+    function setStep(step) {
+      // Deactivate all
+      document.querySelectorAll('.onb-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.onb-step').forEach(s => s.classList.remove('active'));
+
+      // Mark completed steps
+      for (let i = 1; i < step; i++) {
+        const nav = document.getElementById('step-nav-' + i);
+        const num = document.getElementById('step-num-' + i);
+        if (nav) nav.classList.add('completed');
+        if (num) num.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+
+      currentStep = step;
+
+      // Activate current
+      document.getElementById('panel-' + step).classList.add('active');
+      const currentNav = document.getElementById('step-nav-' + step);
+      if (currentNav) {
+        currentNav.classList.add('active');
+        currentNav.classList.remove('completed');
+      }
+      const currentNum = document.getElementById('step-num-' + step);
+      if (currentNum) currentNum.innerHTML = step;
+
+      // Update progress
+      const pct = Math.round((step / totalSteps) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = 'Étape ' + step + ' sur ' + totalSteps;
+      document.getElementById('progressPct').textContent = pct + '%';
+
+      // Update buttons
+      document.getElementById('prevBtn').style.display = step > 1 ? '' : 'none';
+      document.getElementById('nextBtn').textContent = '';
+      if (step === totalSteps) {
+        document.getElementById('nextBtn').innerHTML = 'Terminer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+      } else {
+        document.getElementById('nextBtn').innerHTML = 'Continuer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+      }
+    }
+
+    function toggleSpecies(card) {
+      card.classList.toggle('selected');
+    }
+
+    function triggerImport(type) {
+      if (type === 'xlsx') document.getElementById('importXlsx').click();
+    }
+
+    function loadDemo() {
+      const btn = event.target.closest('button');
+      btn.innerHTML = '⏳ Chargement...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '✅ Données chargées !';
+        btn.style.background = 'var(--green-pale)';
+        btn.style.borderColor = 'var(--green)';
+        btn.style.color = 'var(--green-dark)';
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

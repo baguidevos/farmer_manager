@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager - Fiche Animal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">FM</div>
+        <div>
+          <div class="sidebar-title">FarmManager</div>
+          <div class="sidebar-subtitle">Gestion d'Elevage</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <a href="index.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Tableau de Bord</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Gestion</div>
+          <a href="animals.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="14" cy="7" r="1"></circle>
+            </svg>
+            <span>Animaux</span>
+            <span class="nav-badge">284</span>
+          </a>
+          <a href="health.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Sant00e9</span>
+            <span class="nav-badge" style="background:#F44336;">5</span>
+
+          </a>
+          <a href="food.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20"></path>
+              <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+              <path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path>
+              <path d="M12 2v3"></path>
+            </svg>
+            <span>Alimentation</span>
+          </a>
+          <a href="traceability.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Traçabilité</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Configuration</div>
+          <a href="settings.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Paramètres</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">PD</div>
+          <div class="user-details">
+            <div class="user-name">Pierre Dubois</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title">Fiche Animal</h1>
+          <nav class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="animals.html">Animaux</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>BOV-2025-0142</span>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="header-actions">
+            <button class="btn btn-outline" onclick="window.print()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimer
+            </button>
+            <button class="btn btn-outline" onclick="openModal('healthModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+              Nouveau Soin
+            </button>
+            <button class="btn btn-primary" onclick="openModal('editAnimalModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Modifier
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Animal Header -->
+        <div class="detail-header">
+          <div class="detail-image">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="14" cy="7" r="1"></circle>
+            </svg>
+          </div>
+          <div class="detail-info">
+            <h2 class="detail-title">Rebelle</h2>
+            <p class="detail-subtitle">Bovin - Charolais - Mâle</p>
+            <div class="detail-meta">
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">ID</span>
+                <span class="detail-meta-value font-medium">BOV-2025-0142</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Date de Naissance</span>
+                <span class="detail-meta-value">15 Mars 2025</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Âge</span>
+                <span class="detail-meta-value">1 an</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Lot</span>
+                <span class="detail-meta-value">Lot Engraissement A</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="detail-meta-label">Statut</span>
+                <span class="badge badge-success">Actif</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn btn-outline btn-sm" onclick="openModal('deathModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              </svg>
+              Décès
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="openModal('moveModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              Transférer
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="informations">Informations</button>
+          <button class="tab" data-tab="sante">Santé</button>
+          <button class="tab" data-tab="alimentation">Alimentation</button>
+          <button class="tab" data-tab="poids">Poids</button>
+          <button class="tab" data-tab="reproduction">Reproduction</button>
+          <button class="tab" data-tab="historique">Historique</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="informations" class="tab-content active">
+          <div class="content-grid">
+            <div>
+              <!-- Identity Card -->
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Identité</h3>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">ID Animal</span>
+                      <span class="info-value font-medium">BOV-2025-0142</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Nom</span>
+                      <span class="info-value">Rebelle</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Espèce</span>
+                      <span class="info-value">Bovin</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Race</span>
+                      <span class="info-value">Charolais</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Sexe</span>
+                      <span class="info-value">Mâle</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Robe</span>
+                      <span class="info-value">Blanc</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Date de Naissance</span>
+                      <span class="info-value">15 Mars 2025</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Âge</span>
+                      <span class="info-value">1 an</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Date d'Acquisition</span>
+                      <span class="info-value">15 Mars 2025</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Origine</span>
+                      <span class="info-value">Élevage Martinoux</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location Card -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Emplacement</h3>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Lot Actuel</span>
+                      <span class="info-value">Lot Engraissement A</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Enclos</span>
+                      <span class="info-value">Enclos Nord</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Bâtiment</span>
+                      <span class="info-value">Bâtiment B</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Status Card -->
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">État de Santé</h3>
+                  <span class="badge badge-success">Bon</span>
+                </div>
+                <div class="card-body">
+                  <div class="mb-md">
+                    <div class="flex justify-between mb-sm">
+                      <span class="text-sm">État général</span>
+                      <span class="text-sm font-medium">Bon</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar success" style="width: 85%;"></div>
+                    </div>
+                  </div>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Dernier contrôle</span>
+                      <span class="info-value">12 Mars 2026</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Prochain contrôle</span>
+                      <span class="info-value">12 Avril 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weight Card -->
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Poids</h3>
+                </div>
+                <div class="card-body">
+                  <div class="flex items-center gap-lg mb-lg">
+                    <div class="stat-icon primary" style="width: 56px; height: 56px;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="stat-value">485 kg</div>
+                      <div class="text-sm text-secondary">Poids actuel</div>
+                    </div>
+                  </div>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Poids Naissance</span>
+                      <span class="info-value">42 kg</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">GMQ</span>
+                      <span class="info-value text-success">+1.2 kg/j</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Dernier pesage</span>
+                      <span class="info-value">18 Mars 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Value Card -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Valeur</h3>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Valeur Estimée</span>
+                      <span class="info-value font-semibold">2 850 €</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Coût d'Élevage</span>
+                      <span class="info-value">1 200 €</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sante" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historique de Santé</h3>
+              <button class="btn btn-primary btn-sm" onclick="openModal('healthModal')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Nouveau Soin
+              </button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="timeline" style="padding: var(--spacing-lg);">
+                <div class="timeline-item success">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">18 Mars 2026</div>
+                    <div class="timeline-title">Vermifuge</div>
+                    <div class="timeline-description">Traitement antiparasitaire - Ivermectine 1ml</div>
+                    <div class="flex gap-md mt-sm text-xs text-secondary">
+                      <span>Par: Dr. Bernard</span>
+                      <span>Coût: 8.50 €</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">5 Février 2026</div>
+                    <div class="timeline-title">Vaccination</div>
+                    <div class="timeline-description">Clostridioses - Carfax</div>
+                    <div class="flex gap-md mt-sm text-xs text-secondary">
+                      <span>Par: Dr. Bernard</span>
+                      <span>Coût: 12.00 €</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">15 Janvier 2026</div>
+                    <div class="timeline-title">Contrôle de Routine</div>
+                    <div class="timeline-description">État général bon, pas d'anomalie détectée</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">10 Décembre 2025</div>
+                    <div class="timeline-title">Parage des Onglons</div>
+                    <div class="timeline-description">Coupe préventive</div>
+                    <div class="flex gap-md mt-sm text-xs text-secondary">
+                      <span>Par: Pierre Dubois</span>
+                      <span>Coût: 5.00 €</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="alimentation" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historique Alimentaire</h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-container" style="border: none;">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Formule</th>
+                      <th>Quantité</th>
+                      <th>Lot Distribué</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>20 Mars 2026</td>
+                      <td><span class="badge badge-primary">Formule Engraissement</span></td>
+                      <td>8.5 kg</td>
+                      <td>LA-20260320-001</td>
+                    </tr>
+                    <tr>
+                      <td>19 Mars 2026</td>
+                      <td><span class="badge badge-primary">Formule Engraissement</span></td>
+                      <td>8.2 kg</td>
+                      <td>LA-20260319-001</td>
+                    </tr>
+                    <tr>
+                      <td>18 Mars 2026</td>
+                      <td><span class="badge badge-primary">Formule Engraissement</span></td>
+                      <td>8.0 kg</td>
+                      <td>LA-20260318-001</td>
+                    </tr>
+                    <tr>
+                      <td>17 Mars 2026</td>
+                      <td><span class="badge badge-primary">Formule Engraissement</span></td>
+                      <td>7.8 kg</td>
+                      <td>LA-20260317-002</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-secondary">Moyenne: 8.1 kg/jour</span>
+                <a href="traceability.html" class="btn btn-ghost btn-sm">Voir traçabilité complète</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="poids" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Évolution du Poids</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" style="height: 300px;">
+                <svg class="line-chart" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <pattern id="grid2" width="70" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 70 0 L 0 0 0 40" fill="none" stroke="#E0E0E0" stroke-width="0.5"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid2)"/>
+
+                  <!-- Y Axis -->
+                  <line x1="50" y1="30" x2="50" y2="250" stroke="#BDBDBD" stroke-width="1"/>
+                  <text x="45" y="35" font-size="10" fill="#9E9E9E" text-anchor="end">500</text>
+                  <text x="45" y="95" font-size="10" fill="#9E9E9E" text-anchor="end">400</text>
+                  <text x="45" y="155" font-size="10" fill="#9E9E9E" text-anchor="end">300</text>
+                  <text x="45" y="215" font-size="10" fill="#9E9E9E" text-anchor="end">200</text>
+                  <text x="45" y="255" font-size="10" fill="#9E9E9E" text-anchor="end">100</text>
+
+                  <!-- X Axis -->
+                  <line x1="50" y1="250" x2="680" y2="250" stroke="#BDBDBD" stroke-width="1"/>
+                  <text x="90" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Jan</text>
+                  <text x="160" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Fév</text>
+                  <text x="230" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Mar</text>
+                  <text x="300" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Avr</text>
+                  <text x="370" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Mai</text>
+                  <text x="440" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Juin</text>
+                  <text x="510" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Jul</text>
+                  <text x="580" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Août</text>
+                  <text x="650" y="270" font-size="9" fill="#9E9E9E" text-anchor="middle">Sep</text>
+
+                  <!-- Area fill -->
+                  <path d="M90,230 L160,210 L230,185 L300,160 L370,140 L440,115 L510,100 L580,85 L650,75 L650,250 L90,250 Z" fill="rgba(46, 125, 50, 0.1)"/>
+
+                  <!-- Line -->
+                  <path d="M90,230 L160,210 L230,185 L300,160 L370,140 L440,115 L510,100 L580,85 L650,75" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Data points -->
+                  <circle cx="90" cy="230" r="4" fill="#2E7D32"/>
+                  <circle cx="160" cy="210" r="4" fill="#2E7D32"/>
+                  <circle cx="230" cy="185" r="4" fill="#2E7D32"/>
+                  <circle cx="300" cy="160" r="4" fill="#2E7D32"/>
+                  <circle cx="370" cy="140" r="4" fill="#2E7D32"/>
+                  <circle cx="440" cy="115" r="4" fill="#2E7D32"/>
+                  <circle cx="510" cy="100" r="4" fill="#2E7D32"/>
+                  <circle cx="580" cy="85" r="4" fill="#2E7D32"/>
+                  <circle cx="650" cy="75" r="4" fill="#2E7D32"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reproduction" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historique de Reproduction</h3>
+            </div>
+            <div class="card-body">
+              <div class="empty-state">
+                <div class="empty-state-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                  </svg>
+                </div>
+                <h4 class="empty-state-title">Pas de données de reproduction</h4>
+                <p class="empty-state-message">Cet animal est un mâle castré destiné à l'engraissement. Les données de reproduction ne sont pas applicables.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="historique" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historique Complet</h3>
+              <button class="btn btn-outline btn-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Exporter PDF
+              </button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="timeline" style="padding: var(--spacing-lg);">
+                <div class="timeline-item success">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">20 Mars 2026</div>
+                    <div class="timeline-title">Distribution Alimentaire</div>
+                    <div class="timeline-description">8.5 kg - Formule Engraissement - Lot LA-20260320-001</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item success">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">18 Mars 2026</div>
+                    <div class="timeline-title">Vermifuge</div>
+                    <div class="timeline-description">Traitement antiparasitaire - Ivermectine 1ml par Dr. Bernard</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item success">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">18 Mars 2026</div>
+                    <div class="timeline-title">Pesée</div>
+                    <div class="timeline-description">485 kg (GMQ: +1.2 kg/j)</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">5 Février 2026</div>
+                    <div class="timeline-title">Vaccination</div>
+                    <div class="timeline-description">Clostridioses - Carfax par Dr. Bernard</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">15 Janvier 2026</div>
+                    <div class="timeline-title">Contrôle de Routine</div>
+                    <div class="timeline-description">État général bon, pas d'anomalie détectée</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">10 Décembre 2025</div>
+                    <div class="timeline-title">Parage des Onglons</div>
+                    <div class="timeline-description">Coupe préventive par Pierre Dubois</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">15 Mars 2025</div>
+                    <div class="timeline-title">Acquisition</div>
+                    <div class="timeline-description">Arrivé de l'Élevage Martinoux - Prix: 850 €</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Health Modal -->
+  <div class="modal-overlay" id="healthModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Nouveau Soin</h3>
+        <button class="modal-close" onclick="closeModal('healthModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="healthForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Type de Soin</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="vaccination">Vaccination</option>
+                <option value="vermifuge">Vermifuge</option>
+                <option value="soin">Soin curatif</option>
+                <option value="preventif">Soin préventif</option>
+                <option value="chirurgie">Chirurgie</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Date</label>
+              <input type="date" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Heure</label>
+              <input type="time" class="form-input" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label required">Description</label>
+              <textarea class="form-textarea" placeholder="Détails du soin..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Médicament</label>
+              <input type="text" class="form-input" placeholder="Nom du médicament">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Dosage</label>
+              <input type="text" class="form-input" placeholder="Ex: 1ml, 2 comprimés">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Vétérinaire</label>
+              <input type="text" class="form-input" placeholder="Nom du vétérinaire">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Coût (€)</label>
+              <input type="number" class="form-input" placeholder="0.00" step="0.01">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('healthModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('healthModal')">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Animal Modal -->
+  <div class="modal-overlay" id="editAnimalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Modifier l'Animal</h3>
+        <button class="modal-close" onclick="closeModal('editAnimalModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="editAnimalForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" class="form-input" value="Rebelle">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Race</label>
+              <input type="text" class="form-input" value="Charolais">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Lot</label>
+              <select class="form-select">
+                <option value="lot-1" selected>Lot Engraissement A</option>
+                <option value="lot-2">Lot Reproduction</option>
+                <option value="lot-3">Lot Vente Directe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">État de Santé</label>
+              <select class="form-select">
+                <option value="bon" selected>Bon</option>
+                <option value="correct">Correct</option>
+                <option value="faible">Faible</option>
+                <option value="malade">Malade</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Observations</label>
+              <textarea class="form-textarea">Animal de bonne constitution, croissance normale.</textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editAnimalModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('editAnimalModal')">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Death Modal -->
+  <div class="modal-overlay" id="deathModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Enregistrer un Décès</h3>
+        <button class="modal-close" onclick="closeModal('deathModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-error mb-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div class="alert-content">
+            <div class="alert-title">Confirmation requise</div>
+            <div class="alert-message">Cette action est irréversible. L'animal sera archivé et ne pourra plus être modifié.</div>
+          </div>
+        </div>
+        <form id="deathForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label required">Date du Décès</label>
+              <input type="date" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Heure</label>
+              <input type="time" class="form-input" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label required">Cause du Décès</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="maladie">Maladie infectieuse</option>
+                <option value="digestif">Problème digestif</option>
+                <option value="respiratoire">Problème respiratoire</option>
+                <option value="predation">Prédation</option>
+                <option value="accident">Accident</option>
+                <option value="indeterminee">Indéterminée</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Synopsis Médical</label>
+              <textarea class="form-textarea" placeholder="Résumé des derniers événements de santé..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('deathModal')">Annuler</button>
+        <button class="btn btn-danger" onclick="closeModal('deathModal')">Confirmer le Décès</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move Modal -->
+  <div class="modal-overlay" id="moveModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Transférer l'Animal</h3>
+        <button class="modal-close" onclick="closeModal('moveModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="moveForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Lot de Destination</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="lot-1">Lot Engraissement A</option>
+                <option value="lot-2">Lot Reproduction</option>
+                <option value="lot-3">Lot Vente Directe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Enclos</label>
+              <input type="text" class="form-input" placeholder="Nom de l'enclos">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bâtiment</label>
+              <input type="text" class="form-input" placeholder="Nom du bâtiment">
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Date du Transfert</label>
+              <input type="date" class="form-input">
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Notes</label>
+              <textarea class="form-textarea" placeholder="Notes sur le transfert..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('moveModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('moveModal')">Transférer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

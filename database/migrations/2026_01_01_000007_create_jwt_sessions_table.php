@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        // Note : cette table est distincte de la table 'sessions' de Laravel par défaut.
+        // Si vous utilisez database sessions Laravel, renommez cette table en 'jwt_sessions'.
+        Schema::create('sessions', function (Blueprint $table) {
+            $table->uuid('id')->primary()->comment('= jti du JWT');
+            $table->foreignUuid('user_id')->index()->constrained('users')->cascadeOnDelete();
+            $table->foreignUuid('tenant_id')->nullable()->constrained('tenants')->nullOnDelete();
+            $table->text('refresh_token_hash')->unique();
+            $table->json('device_info')->nullable()->comment('user-agent, type appareil');
+            $table->text('user_agent')->nullable();
+            $table->ipAddress('ip_address')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity')->index();
+            $table->timestamp('expires_at');
+            $table->timestamp('revoked_at')->nullable()->comment('NULL = session active');
+            $table->timestamp('created_at')->useCurrent();
+
+
+            $table->index(['user_id', 'revoked_at']);
+            $table->index('expires_at');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sessions');
+    }
+};

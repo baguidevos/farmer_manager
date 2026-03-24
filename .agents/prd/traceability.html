@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager - Traçabilité</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">FM</div>
+        <div>
+          <div class="sidebar-title">FarmManager</div>
+          <div class="sidebar-subtitle">Gestion d'Elevage</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <a href="index.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Tableau de Bord</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Gestion</div>
+          <a href="animals.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="14" cy="7" r="1"></circle>
+            </svg>
+            <span>Animaux</span>
+            <span class="nav-badge">284</span>
+          </a>
+          <a href="health.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Sant00e9</span>
+            <span class="nav-badge" style="background:#F44336;">5</span>
+
+          </a>
+          <a href="food.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20"></path>
+              <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+              <path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path>
+              <path d="M12 2v3"></path>
+            </svg>
+            <span>Alimentation</span>
+          </a>
+          <a href="traceability.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Traçabilité</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Configuration</div>
+          <a href="settings.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Paramètres</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">PD</div>
+          <div class="user-details">
+            <div class="user-name">Pierre Dubois</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title">Traçabilité</h1>
+          <nav class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>Traçabilité</span>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openModal('reportModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Générer Rapport
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="historique">Historique Animal</button>
+          <button class="tab" data-tab="alimentaire">Traçabilité Alimentaire</button>
+          <button class="tab" data-tab="rapports">Rapports</button>
+        </div>
+
+        <!-- Historique Animal Tab -->
+        <div id="historique" class="tab-content active">
+          <!-- Search Form -->
+          <div class="card mb-lg">
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">ID ou Nom de l'Animal</label>
+                  <div class="flex gap-sm">
+                    <input type="text" class="form-input" placeholder="Ex: BOV-2025-0142">
+                    <button class="btn btn-primary">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      Rechercher
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Période</label>
+                  <div class="flex gap-sm">
+                    <input type="date" class="form-input" value="2025-01-01">
+                    <span class="text-secondary flex items-center">à</span>
+                    <input type="date" class="form-input" value="2026-03-22">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="content-grid">
+            <div>
+              <!-- Animal Info -->
+              <div class="detail-header mb-lg">
+                <div class="detail-image">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+                    <circle cx="10" cy="7" r="1"></circle>
+                    <circle cx="14" cy="7" r="1"></circle>
+                  </svg>
+                </div>
+                <div class="detail-info">
+                  <h2 class="detail-title">Rebelle</h2>
+                  <p class="detail-subtitle">Bovin - Charolais - Mâle - BOV-2025-0142</p>
+                  <div class="detail-meta">
+                    <div class="detail-meta-item">
+                      <span class="detail-meta-label">Date Naissance</span>
+                      <span class="detail-meta-value">15 Mars 2025</span>
+                    </div>
+                    <div class="detail-meta-item">
+                      <span class="detail-meta-label">Lot</span>
+                      <span class="detail-meta-value">Lot Engraissement A</span>
+                    </div>
+                    <div class="detail-meta-item">
+                      <span class="detail-meta-label">Statut</span>
+                      <span class="badge badge-success">Actif</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-actions">
+                  <button class="btn btn-outline btn-sm" onclick="window.location.href='animal-detail.html?id=BOV-2025-0142'">
+                    Fiche Complète
+                  </button>
+                </div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Historique Complet</h3>
+                  <button class="btn btn-outline btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Exporter PDF
+                  </button>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div class="timeline" style="padding: var(--spacing-lg);">
+                    <div class="timeline-item success">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">20 Mars 2026 - 08:00</div>
+                        <div class="timeline-title">Distribution Alimentaire</div>
+                        <div class="timeline-description">
+                          <div class="flex gap-md mt-sm">
+                            <span class="tag">Lot: LA-20260320-001</span>
+                            <span class="tag">Formule: Engraissement</span>
+                            <span class="tag">Quantité: 8.5 kg</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item success">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">18 Mars 2026 - 09:30</div>
+                        <div class="timeline-title">Santé - Vermifuge</div>
+                        <div class="timeline-description">
+                          <p>Traitement antiparasitaire - Ivermectine 1ml</p>
+                          <p class="text-sm text-secondary mt-sm">Par: Dr. Bernard | Coût: 8.50 €</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item success">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">18 Mars 2026 - 08:00</div>
+                        <div class="timeline-title">Pesée</div>
+                        <div class="timeline-description">
+                          <div class="flex gap-md mt-sm">
+                            <span class="tag">Poids: 485 kg</span>
+                            <span class="tag text-success">GMQ: +1.2 kg/j</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">5 Février 2026 - 10:00</div>
+                        <div class="timeline-title">Santé - Vaccination</div>
+                        <div class="timeline-description">
+                          <p>Clostridioses - Carfax</p>
+                          <p class="text-sm text-secondary mt-sm">Par: Dr. Bernard | Coût: 12.00 €</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">15 Janvier 2026 - 14:00</div>
+                        <div class="timeline-title">Contrôle de Routine</div>
+                        <div class="timeline-description">
+                          <p>État général bon, pas d'anomalie détectée</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">10 Décembre 2025 - 09:00</div>
+                        <div class="timeline-title">Santé - Soin</div>
+                        <div class="timeline-description">
+                          <p>Parage des onglons - Coupe préventive</p>
+                          <p class="text-sm text-secondary mt-sm">Par: Pierre Dubois | Coût: 5.00 €</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker"></div>
+                      <div class="timeline-content">
+                        <div class="timeline-date">15 Mars 2025 - 10:00</div>
+                        <div class="timeline-title">Acquisition</div>
+                        <div class="timeline-description">
+                          <p>Arrivé de l'Élevage Martinoux</p>
+                          <div class="flex gap-md mt-sm">
+                            <span class="tag">Prix: 850 €</span>
+                            <span class="tag">Poids: 280 kg</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traçabilité Alimentaire Tab -->
+        <div id="alimentaire" class="tab-content">
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3 class="card-title">Filtrer par Type</h3>
+            </div>
+            <div class="card-body">
+              <div class="flex gap-md flex-wrap">
+                <button class="btn btn-primary">Par Animal</button>
+                <button class="btn btn-outline">Par Lot Aliment</button>
+                <button class="btn btn-outline">Par Formule</button>
+                <button class="btn btn-outline">Par Période</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Traceability Results -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Traçabilité Lot Aliment</h3>
+              <span class="badge badge-secondary">LA-20260320-001</span>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-container" style="border: none;">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Animal</th>
+                      <th>Espèce</th>
+                      <th>Lot Animal</th>
+                      <th>Quantité</th>
+                      <th>Observateur</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>20 Mars 2026 - 08:00</td>
+                      <td>Rebelle (BOV-2025-0142)</td>
+                      <td><span class="badge badge-primary">Bovin</span></td>
+                      <td>Lot Engraissement A</td>
+                      <td>8.5 kg</td>
+                      <td>Pierre Dubois</td>
+                    </tr>
+                    <tr>
+                      <td>20 Mars 2026 - 08:00</td>
+                      <td>Etoile (BOV-2024-0089)</td>
+                      <td><span class="badge badge-primary">Bovin</span></td>
+                      <td>Lot Reproduction</td>
+                      <td>7.2 kg</td>
+                      <td>Pierre Dubois</td>
+                    </tr>
+                    <tr>
+                      <td>20 Mars 2026 - 08:00</td>
+                      <td>Fortuna (BOV-2025-0156)</td>
+                      <td><span class="badge badge-primary">Bovin</span></td>
+                      <td>Lot Engraissement A</td>
+                      <td>8.8 kg</td>
+                      <td>Pierre Dubois</td>
+                    </tr>
+                    <tr>
+                      <td>20 Mars 2026 - 08:00</td>
+                      <td>Géant (BOV-2024-0078)</td>
+                      <td><span class="badge badge-primary">Bovin</span></td>
+                      <td>Lot Engraissement A</td>
+                      <td>9.0 kg</td>
+                      <td>Pierre Dubois</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-secondary">Total distribué: 65 kg / 250 kg préparés</span>
+                <button class="btn btn-outline btn-sm">Voir moins</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ingrédients du Lot -->
+          <div class="card mt-lg">
+            <div class="card-header">
+              <h3 class="card-title">Composition du Lot</h3>
+            </div>
+            <div class="card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Formule</span>
+                  <span class="info-value">Formule Engraissement</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Date Préparation</span>
+                  <span class="info-value">20 Mars 2026</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Quantité Totale</span>
+                  <span class="info-value">250 kg</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Coût Total</span>
+                  <span class="info-value">80.00 €</span>
+                </div>
+              </div>
+
+              <h4 class="font-semibold mt-lg mb-md">Ingrédients utilisés:</h4>
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Maïs</span>
+                  <span class="info-value">125 kg (50%)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Orge</span>
+                  <span class="info-value">75 kg (30%)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Tourteau de Soja</span>
+                  <span class="info-value">35 kg (14%)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Minéraux</span>
+                  <span class="info-value">15 kg (6%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rapports Tab -->
+        <div id="rapports" class="tab-content">
+          <div class="content-grid">
+            <div>
+              <!-- Report Types -->
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Types de Rapports</h3>
+                </div>
+                <div class="card-body">
+                  <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="openModal('reportModal')">
+                      <div class="quick-action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="7" height="7"></rect>
+                          <rect x="14" y="3" width="7" height="7"></rect>
+                          <rect x="14" y="14" width="7" height="7"></rect>
+                          <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                      </div>
+                      <span class="quick-action-label">Synthèse Exploitation</span>
+                    </button>
+
+                    <button class="quick-action-btn" onclick="openModal('reportModal')">
+                      <div class="quick-action-icon" style="background-color: rgba(255, 143, 0, 0.1); color: var(--accent-color);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M2 12h20"></path>
+                          <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+                        </svg>
+                      </div>
+                      <span class="quick-action-label">Performance Alimentation</span>
+                    </button>
+
+                    <button class="quick-action-btn" onclick="openModal('reportModal')">
+                      <div class="quick-action-icon" style="background-color: rgba(244, 67, 54, 0.1); color: var(--error-color);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                      </div>
+                      <span class="quick-action-label">Santé Troupeau</span>
+                    </button>
+
+                    <button class="quick-action-btn" onclick="openModal('reportModal')">
+                      <div class="quick-action-icon" style="background-color: rgba(21, 101, 192, 0.1); color: var(--secondary-color);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                      </div>
+                      <span class="quick-action-label">Traçabilité Lot</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Reports -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Rapports Récents</h3>
+                </div>
+                <div class="table-container" style="border: none;">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Format</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Rapport Février 2026</td>
+                        <td><span class="badge badge-primary">Synthèse</span></td>
+                        <td>1 Mars 2026</td>
+                        <td><span class="badge badge-secondary">PDF</span></td>
+                        <td>
+                          <div class="flex gap-sm">
+                            <button class="btn btn-ghost btn-icon" title="Télécharger">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                              </svg>
+                            </button>
+                            <button class="btn btn-ghost btn-icon" title="Supprimer">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Rapport Janvier 2026</td>
+                        <td><span class="badge badge-primary">Synthèse</span></td>
+                        <td>1 Février 2026</td>
+                        <td><span class="badge badge-secondary">PDF</span></td>
+                        <td>
+                          <div class="flex gap-sm">
+                            <button class="btn btn-ghost btn-icon" title="Télécharger">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                              </svg>
+                            </button>
+                            <button class="btn btn-ghost btn-icon" title="Supprimer">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Santé T4 2025</td>
+                        <td><span class="badge badge-error">Santé</span></td>
+                        <td>15 Jan 2026</td>
+                        <td><span class="badge badge-success">Excel</span></td>
+                        <td>
+                          <div class="flex gap-sm">
+                            <button class="btn btn-ghost btn-icon" title="Télécharger">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                              </svg>
+                            </button>
+                            <button class="btn btn-ghost btn-icon" title="Supprimer">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Quick Stats -->
+              <div class="card mb-lg">
+                <div class="card-header">
+                  <h3 class="card-title">Statistiques Période</h3>
+                  <span class="badge badge-info">Jan - Mar 2026</span>
+                </div>
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Naissances</span>
+                      <span class="info-value font-semibold text-success">48</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Décès</span>
+                      <span class="info-value font-semibold text-error">8</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Animaux Acquís</span>
+                      <span class="info-value font-semibold">12</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Animaux Vendus</span>
+                      <span class="info-value font-semibold">25</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Soins Enregistrés</span>
+                      <span class="info-value font-semibold">156</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Coût Santé</span>
+                      <span class="info-value font-semibold">2 450 €</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Aliment Distribué</span>
+                      <span class="info-value font-semibold">89 520 kg</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Coût Alimentation</span>
+                      <span class="info-value font-semibold">28 650 €</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compliance -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Conformité</h3>
+                </div>
+                <div class="card-body">
+                  <div class="alert alert-success mb-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="alert-content">
+                      <div class="alert-title">Registre à jour</div>
+                      <div class="alert-message">Toutes les données sont conformes aux exigences réglementaires.</div>
+                    </div>
+                  </div>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">Prochaine Inspection</span>
+                      <span class="info-value">15 Avril 2026</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Dernier Contrôle</span>
+                      <span class="info-value">10 Jan 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-overlay" id="reportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Générer un Rapport</h3>
+        <button class="modal-close" onclick="closeModal('reportModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="reportForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Type de Rapport</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="synthese">Synthèse Exploitation</option>
+                <option value="alimentation">Performance Alimentation</option>
+                <option value="sante">Santé Troupeau</option>
+                <option value="traceabilite">Traçabilité Lot</option>
+                <option value="conformite">Conformité</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Date Début</label>
+              <input type="date" class="form-input" value="2026-01-01" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Date Fin</label>
+              <input type="date" class="form-input" value="2026-03-22" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Espèce</label>
+              <select class="form-select">
+                <option value="">Toutes</option>
+                <option value="bovin">Bovins</option>
+                <option value="caprin">Caprins</option>
+                <option value="ovin">Ovins</option>
+                <option value="volaille">Volailles</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Lot</label>
+              <select class="form-select">
+                <option value="">Tous les lots</option>
+                <option value="lot-1">Lot Engraissement A</option>
+                <option value="lot-2">Lot Reproduction</option>
+                <option value="lot-3">Lot Vente Directe</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label required">Format</label>
+              <div class="flex gap-md">
+                <label class="form-check">
+                  <input type="radio" name="format" value="pdf" checked>
+                  <span class="form-check-label">PDF</span>
+                </label>
+                <label class="form-check">
+                  <input type="radio" name="format" value="excel">
+                  <span class="form-check-label">Excel</span>
+                </label>
+                <label class="form-check">
+                  <input type="radio" name="format" value="graphiques">
+                  <span class="form-check-label">Graphiques</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Niveau de Détail</label>
+              <select class="form-select">
+                <option value="synthetique">Synthétique</option>
+                <option value="detaille">Détaillé</option>
+                <option value="complet">Complet</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('reportModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('reportModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          Générer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

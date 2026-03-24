@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager — Tarifs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #1B5E20;
+      --green: #2E7D32;
+      --green-light: #4CAF50;
+      --green-pale: #E8F5E9;
+      --text: #1A1A1A;
+      --text-mid: #555;
+      --text-muted: #888;
+      --border: #E0E0E0;
+      --surface: #FFFFFF;
+      --bg: #F7F9F7;
+    }
+    html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    .nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo { width: 36px; height: 36px; background: linear-gradient(135deg,#2E7D32,#4CAF50); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 16px; }
+    .nav-name { font-size: 18px; font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-link { font-size: 14px; color: var(--text-mid); text-decoration: none; font-weight: 500; }
+    .nav-link:hover { color: var(--green); }
+    .nav-link.active { color: var(--green); }
+    .nav-cta { background: var(--green); color: white; padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+    .nav-cta:hover { background: var(--green-dark); }
+
+    /* HERO */
+    .pricing-hero {
+      text-align: center;
+      padding: 72px 48px 48px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .pricing-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .pricing-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .pricing-hero-title em { color: var(--green); font-style: italic; }
+    .pricing-hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* BILLING TOGGLE */
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 48px;
+    }
+    .billing-btn {
+      padding: 8px 20px;
+      border-radius: 99px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+      color: var(--text-muted);
+    }
+    .billing-btn.active { background: var(--green); color: white; }
+    .billing-badge { background: #FFF3E0; color: #E65100; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 4px; }
+
+    /* PLANS GRID */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+
+    .plan-card {
+      background: white;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      padding: 32px;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .plan-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .plan-card.featured {
+      border-color: var(--green);
+      box-shadow: 0 8px 32px rgba(46,125,50,0.15);
+    }
+
+    .plan-popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .plan-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+      min-height: 42px;
+    }
+
+    .plan-price {
+      margin-bottom: 8px;
+    }
+    .plan-price-amount {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .plan-price-currency {
+      font-size: 22px;
+      font-weight: 600;
+      vertical-align: super;
+    }
+    .plan-price-period {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .plan-price-annual {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .plan-price-annual strong { color: #E65100; }
+
+    .plan-cta {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 24px;
+      border: none;
+    }
+    .plan-cta-primary { background: var(--green); color: white; }
+    .plan-cta-primary:hover { background: var(--green-dark); }
+    .plan-cta-outline { background: white; border: 1.5px solid var(--border); color: var(--text); }
+    .plan-cta-outline:hover { border-color: var(--green); color: var(--green); background: var(--green-pale); }
+
+    .plan-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .plan-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.4;
+    }
+    .plan-feature-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .plan-feature-icon.check { background: #E8F5E9; color: #2E7D32; }
+    .plan-feature-icon.cross { background: #F5F5F5; color: #BDBDBD; }
+
+    .plan-feature.disabled { color: #BDBDBD; }
+
+    /* COMPARISON TABLE */
+    .comparison-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+    .comparison-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: 1px solid #F0F0F0;
+      font-size: 13px;
+    }
+    .comparison-table th { background: var(--bg); font-weight: 600; color: var(--text-mid); }
+    .comparison-table th:not(:first-child) { text-align: center; }
+    .comparison-table td:not(:first-child) { text-align: center; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table .feature-name { font-weight: 500; color: var(--text); }
+    .comparison-table .check-icon { color: var(--green); font-size: 18px; }
+    .comparison-table .cross-icon { color: #BDBDBD; font-size: 18px; }
+    .comparison-table .col-featured { background: rgba(46,125,50,0.03); }
+    .comparison-table .section-row td { background: #F7F9F7; font-weight: 700; font-size: 12px; color: var(--green); text-transform: uppercase; letter-spacing: 1px; padding: 10px 20px; }
+
+    /* FAQ */
+    .faq-section {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+    .faq-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: white;
+      overflow: hidden;
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .faq-question:hover { background: var(--bg); }
+    .faq-question .faq-icon { transition: transform 0.2s; color: var(--green); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s, padding 0.3s;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 20px 16px; }
+
+    /* CTA BAND */
+    .cta-band {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      text-align: center;
+      padding: 64px 48px;
+    }
+    .cta-band-title { font-family: 'DM Serif Display', serif; font-size: 36px; margin-bottom: 16px; }
+    .cta-band-desc { font-size: 17px; opacity: 0.8; margin-bottom: 28px; }
+    .cta-band-btn { display: inline-block; background: white; color: var(--green); padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .cta-band-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .cta-band-note { font-size: 13px; opacity: 0.6; margin-top: 12px; }
+
+    /* FOOTER */
+    .footer { background: white; border-top: 1px solid var(--border); padding: 32px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-link { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+    .footer-link:hover { color: var(--green); }
+
+    @media (max-width: 900px) {
+      .plans-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      .pricing-hero { padding: 48px 24px 32px; }
+      .comparison-section { padding: 0 24px 60px; }
+      .faq-section { padding: 0 24px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">FM</div>
+      <div class="nav-name">FarmManager</div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Tableau de bord</a>
+      <a href="#" class="nav-link">Fonctionnalités</a>
+      <a href="pricing.html" class="nav-link active">Tarifs</a>
+      <a href="#" class="nav-link">Contact</a>
+    </div>
+    <a href="login.html" class="nav-cta">Essai gratuit</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="pricing-hero">
+    <div class="pricing-hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+      Plans adaptés à chaque taille d'exploitation
+    </div>
+    <h1 class="pricing-hero-title">
+      Un prix juste pour<br>
+      <em>chaque éleveur</em>
+    </h1>
+    <p class="pricing-hero-subtitle">
+      De l'éleveur débutant à la coopérative professionnelle.<br>Essai gratuit 14 jours, aucune carte bancaire requise.
+    </p>
+
+    <div class="billing-toggle">
+      <button class="billing-btn active" id="monthlyBtn" onclick="setBilling('monthly')">Mensuel</button>
+      <button class="billing-btn" id="annualBtn" onclick="setBilling('annual')">
+        Annuel
+        <span class="billing-badge">−20%</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <div class="plans-grid">
+    <!-- FREE -->
+    <div class="plan-card">
+      <div class="plan-name">Démarrage</div>
+      <div class="plan-title">Gratuit</div>
+      <div class="plan-desc">Parfait pour les petits élevages et découvrir FarmManager.</div>
+      <div class="plan-price">
+        <span class="plan-price-amount">
+          <span class="plan-price-currency">€</span>0
+        </span>
+      </div>
+      <div class="plan-price-period">par mois, pour toujours</div>
+      <div class="plan-price-annual" style="visibility:hidden;">_</div>
+      <button class="plan-cta plan-cta-outline" onclick="window.location.href='login.html'">Commencer gratuitement</button>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Jusqu'à <strong>25 animaux</strong>
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Toutes espèces supportées
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Suivi santé basique
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          1 utilisateur
+        </li>
+        <li class="plan-feature disabled">
+          <span class="plan-feature-icon cross"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+          Module alimentation
+        </li>
+        <li class="plan-feature disabled">
+          <span class="plan-feature-icon cross"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+          Rapports et exports PDF
+        </li>
+        <li class="plan-feature disabled">
+          <span class="plan-feature-icon cross"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+          Mode hors-ligne
+        </li>
+      </ul>
+    </div>
+
+    <!-- GROWER (featured) -->
+    <div class="plan-card featured">
+      <div class="plan-popular-badge">⭐ Le plus populaire</div>
+      <div class="plan-name">Éleveur</div>
+      <div class="plan-title">Grower</div>
+      <div class="plan-desc">Pour les exploitations professionnelles avec des besoins complets.</div>
+      <div class="plan-price">
+        <span class="plan-price-amount">
+          <span class="plan-price-currency">€</span>
+          <span class="price-monthly">35</span>
+          <span class="price-annual" style="display:none;">28</span>
+        </span>
+      </div>
+      <div class="plan-price-period">par mois, par exploitation</div>
+      <div class="plan-price-annual">
+        Facturé annuellement — <strong>Économisez 84€/an</strong>
+      </div>
+      <button class="plan-cta plan-cta-primary" onclick="window.location.href='login.html'">Démarrer l'essai gratuit</button>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <strong>Animaux illimités</strong>
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Gestion santé complète + vaccinations
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Module alimentation complet
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Traçabilité ferme → assiette
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Rapports PDF & Excel illimités
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Mode hors-ligne
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          3 utilisateurs
+        </li>
+        <li class="plan-feature disabled">
+          <span class="plan-feature-icon cross"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+          Multi-exploitations
+        </li>
+      </ul>
+    </div>
+
+    <!-- PRO -->
+    <div class="plan-card">
+      <div class="plan-name">Coopérative</div>
+      <div class="plan-title">Pro</div>
+      <div class="plan-desc">Pour les coopératives et organismes supervisant plusieurs fermes.</div>
+      <div class="plan-price">
+        <span class="plan-price-amount">
+          <span class="plan-price-currency">€</span>
+          <span class="price-monthly">89</span>
+          <span class="price-annual" style="display:none;">71</span>
+        </span>
+      </div>
+      <div class="plan-price-period">par mois, par organisation</div>
+      <div class="plan-price-annual">
+        Facturé annuellement — <strong>Économisez 216€/an</strong>
+      </div>
+      <button class="plan-cta plan-cta-outline" onclick="window.location.href='login.html'">Démarrer l'essai gratuit</button>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Tout le plan Grower
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <strong>Multi-exploitations</strong> (5 incluses)
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Tableau de bord consolidé
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Utilisateurs illimités
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          API publique
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Rapports de conformité réglementaire
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          Support prioritaire
+        </li>
+        <li class="plan-feature">
+          <span class="plan-feature-icon check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          SLA 99.9%
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="comparison-section">
+    <h2 class="comparison-title">Comparaison détaillée</h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th style="width:40%;">Fonctionnalité</th>
+          <th>Gratuit</th>
+          <th class="col-featured" style="color:var(--green);">Grower</th>
+          <th>Pro</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="4" class="section-row"><td>Gestion animale</td></tr>
+        <tr><td class="feature-name">Nombre d'animaux</td><td>25 max</td><td class="col-featured">Illimité</td><td>Illimité</td></tr>
+        <tr><td class="feature-name">Multi-espèces</td><td><span class="check-icon">✓</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Lots et groupes</td><td><span class="check-icon">✓</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Enregistrement naissances / décès</td><td><span class="check-icon">✓</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+
+        <tr><td colspan="4" class="section-row"><td>Santé</td></tr>
+        <tr><td class="feature-name">Suivi maladies</td><td>Basique</td><td class="col-featured">Complet</td><td>Complet</td></tr>
+        <tr><td class="feature-name">Gestion vaccinations</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Temps d'attente médicamenteux</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Alertes santé automatiques</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+
+        <tr><td colspan="4" class="section-row"><td>Alimentation</td></tr>
+        <tr><td class="feature-name">Gestion stocks matières premières</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Formulation de recettes</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Distribution et traçabilité</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+
+        <tr><td colspan="4" class="section-row"><td>Rapports & Traçabilité</td></tr>
+        <tr><td class="feature-name">Export PDF</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Export Excel</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Conformité réglementaire</td><td><span class="cross-icon">✗</span></td><td class="col-featured">Basique</td><td>Avancée</td></tr>
+
+        <tr><td colspan="4" class="section-row"><td>Compte & Accès</td></tr>
+        <tr><td class="feature-name">Utilisateurs</td><td>1</td><td class="col-featured">3</td><td>Illimité</td></tr>
+        <tr><td class="feature-name">Mode hors-ligne</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="check-icon">✓</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">Multi-exploitations</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="cross-icon">✗</span></td><td><span class="check-icon">✓</span></td></tr>
+        <tr><td class="feature-name">API publique</td><td><span class="cross-icon">✗</span></td><td class="col-featured"><span class="cross-icon">✗</span></td><td><span class="check-icon">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 class="faq-title">Questions fréquentes</h2>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        Puis-je changer de plan à tout moment ?
+        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+      </div>
+      <div class="faq-answer">Oui, vous pouvez upgrader ou downgrader votre plan à tout moment. Le changement prend effet immédiatement et la facturation est calculée au prorata.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        Que se passe-t-il après les 14 jours d'essai ?
+        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+      </div>
+      <div class="faq-answer">À la fin de l'essai, vous basculez automatiquement sur le plan Gratuit (25 animaux). Vos données sont conservées. Vous pouvez souscrire à un plan payant à tout moment pour retrouver toutes les fonctionnalités.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        Mes données sont-elles sécurisées ?
+        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+      </div>
+      <div class="faq-answer">Vos données sont chiffrées (AES-256) et hébergées en Europe (conforme RGPD). Vous restez propriétaire de vos données et pouvez les exporter à tout moment.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        Le mode hors-ligne fonctionne-t-il vraiment ?
+        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+      </div>
+      <div class="faq-answer">Oui. FarmManager est une application Progressive Web App (PWA) conçue offline-first. Toutes les opérations de base (ajout animal, soin, naissance) fonctionnent sans connexion. La synchronisation se fait automatiquement dès que la connexion est disponible.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        Quels moyens de paiement acceptez-vous ?
+        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+      </div>
+      <div class="faq-answer">Nous acceptons les cartes bancaires (Visa, Mastercard, American Express), virement SEPA et mobile money (Orange Money, Wave) pour les pays d'Afrique de l'Ouest.</div>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="cta-band-title">Prêt à transformer votre élevage ?</div>
+    <div class="cta-band-desc">Rejoignez 2 400 éleveurs qui font confiance à FarmManager.</div>
+    <a href="login.html" class="cta-band-btn">Démarrer gratuitement — 14 jours</a>
+    <div class="cta-band-note">Aucune carte bancaire requise · Annulation à tout moment</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-copy">© 2026 FarmManager. Tous droits réservés.</div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Mentions légales</a>
+      <a href="#" class="footer-link">Confidentialité</a>
+      <a href="#" class="footer-link">CGU</a>
+      <a href="#" class="footer-link">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    function setBilling(type) {
+      document.getElementById('monthlyBtn').classList.toggle('active', type === 'monthly');
+      document.getElementById('annualBtn').classList.toggle('active', type === 'annual');
+      document.querySelectorAll('.price-monthly').forEach(el => el.style.display = type === 'monthly' ? '' : 'none');
+      document.querySelectorAll('.price-annual').forEach(el => el.style.display = type === 'annual' ? '' : 'none');
+    }
+
+    function toggleFaq(item) {
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

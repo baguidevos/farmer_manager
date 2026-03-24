@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmManager - Gestion des Animaux</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">FM</div>
+        <div>
+          <div class="sidebar-title">FarmManager</div>
+          <div class="sidebar-subtitle">Gestion d'Elevage</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <a href="index.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Tableau de Bord</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Gestion</div>
+          <a href="animals.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="14" cy="7" r="1"></circle>
+            </svg>
+            <span>Animaux</span>
+            <span class="nav-badge">284</span>
+          </a>
+          <a href="health.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Sant00e9</span>
+            <span class="nav-badge" style="background:#F44336;">5</span>
+
+          </a>
+          <a href="food.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20"></path>
+              <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+              <path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path>
+              <path d="M12 2v3"></path>
+            </svg>
+            <span>Alimentation</span>
+          </a>
+          <a href="traceability.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Traçabilité</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Configuration</div>
+          <a href="settings.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Paramètres</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">PD</div>
+          <div class="user-details">
+            <div class="user-name">Pierre Dubois</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title">Gestion des Animaux</h1>
+          <nav class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>Animaux</span>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="search-box">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" placeholder="Rechercher un animal..." id="searchInput">
+          </div>
+
+          <div class="header-actions">
+            <button class="header-btn" title="Notifications">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="badge"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="all">Tous les Animaux</button>
+          <button class="tab" data-tab="bovins">Bovins</button>
+          <button class="tab" data-tab="caprins">Caprins</button>
+          <button class="tab" data-tab="ovins">Ovins</button>
+          <button class="tab" data-tab="volailles">Volailles</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label">Espèce:</label>
+            <select class="filter-select" id="filterSpecies">
+              <option value="">Toutes</option>
+              <option value="bovin">Bovins</option>
+              <option value="caprin">Caprins</option>
+              <option value="ovin">Ovins</option>
+              <option value="volaille">Volailles</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Statut:</label>
+            <select class="filter-select" id="filterStatus">
+              <option value="">Tous</option>
+              <option value="actif">Actif</option>
+              <option value="malade">Malade</option>
+              <option value="gestant">Gestant</option>
+              <option value="en-engraissement">En engraissement</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Lot:</label>
+            <select class="filter-select" id="filterLot">
+              <option value="">Tous les lots</option>
+              <option value="lot-1">Lot Engraissement A</option>
+              <option value="lot-2">Lot Reproduction</option>
+              <option value="lot-3">Lot Vente Directe</option>
+            </select>
+          </div>
+
+          <div class="search-input" style="max-width: 250px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" placeholder="Rechercher..." id="quickSearch">
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <div class="action-bar-left">
+            <span class="results-count">284 résultats</span>
+          </div>
+          <div class="action-bar-right">
+            <button class="btn btn-outline" onclick="openModal('lotModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              Gérer les Lots
+            </button>
+            <button class="btn btn-outline" onclick="openModal('birthModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.4V22h4V9.4c1.2-.6 2-1.9 2-3.4a4 4 0 0 0-4-4z"></path>
+              </svg>
+              Naissance
+            </button>
+            <button class="btn btn-primary" onclick="openModal('addAnimalModal')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Nouvel Animal
+            </button>
+          </div>
+        </div>
+
+        <!-- Animals Table -->
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" id="selectAll">
+                </th>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Espèce</th>
+                <th>Race</th>
+                <th>Sexe</th>
+                <th>Lot</th>
+                <th>Statut</th>
+                <th>Poids</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="animalsTableBody">
+              <!-- Bovins -->
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=BOV-2025-0142'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">BOV-2025-0142</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #E8F5E9; color: #2E7D32;">R</div>
+                    <span>Rebelle</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge badge-primary">Bovin</span>
+                </td>
+                <td>Charolais</td>
+                <td>M</td>
+                <td>Lot Engraissement A</td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td>485 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=BOV-2025-0142'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=BOV-2024-0089'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">BOV-2024-0089</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #E8F5E9; color: #2E7D32;">E</div>
+                    <span>Etoile</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-primary">Bovin</span></td>
+                <td>Normande</td>
+                <td>F</td>
+                <td>Lot Reproduction</td>
+                <td><span class="badge badge-info">Gestant</span></td>
+                <td>520 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=BOV-2024-0089'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Caprins -->
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=CAP-2026-0089'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">CAP-2026-0089</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #E3F2FD; color: #1565C0;">B</div>
+                    <span>Béatrice</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-secondary">Caprin</span></td>
+                <td>Alpine</td>
+                <td>F</td>
+                <td>Lot Reproduction</td>
+                <td><span class="badge badge-error">Malade</span></td>
+                <td>62 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=CAP-2026-0089'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=CAP-2025-0156'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">CAP-2025-0156</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #E3F2FD; color: #1565C0;">N</div>
+                    <span>Noisette</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-secondary">Caprin</span></td>
+                <td>Saanen</td>
+                <td>F</td>
+                <td>Lot Reproduction</td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td>58 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=CAP-2025-0156'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ovins -->
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=OVN-2025-0042'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">OVN-2025-0042</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #FFF3E0; color: #E65100;">N</div>
+                    <span>Nicole</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-warning">Ovin</span></td>
+                <td>Mouton Noir</td>
+                <td>F</td>
+                <td>Lot Vente Directe</td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td>75 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=OVN-2025-0042'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Volailles -->
+              <tr class="table-clickable" onclick="window.location.href='animal-detail.html?id=VOL-2026-0008'">
+                <td><input type="checkbox" class="animal-checkbox"></td>
+                <td><span class="font-medium">VOL-2026-0008</span></td>
+                <td>
+                  <div class="flex items-center gap-md">
+                    <div class="avatar avatar-sm" style="background-color: #F3E5F5; color: #7B1FA2;">C</div>
+                    <span>Cocotte</span>
+                  </div>
+                </td>
+                <td><span class="badge" style="background-color: #F3E5F5; color: #7B1FA2;">Volaille</span></td>
+                <td>Leghorn</td>
+                <td>F</td>
+                <td>Lot Reproduction</td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td>2.1 kg</td>
+                <td>
+                  <div class="flex gap-sm">
+                    <button class="btn btn-ghost btn-icon" title="Voir détails" onclick="event.stopPropagation(); window.location.href='animal-detail.html?id=VOL-2026-0008'">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Modifier" onclick="event.stopPropagation(); openModal('editAnimalModal')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon" title="Plus d'actions" onclick="event.stopPropagation();">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="pagination-btn" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <button class="pagination-btn">4</button>
+          <button class="pagination-btn">5</button>
+          <button class="pagination-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Animal Modal -->
+  <div class="modal-overlay" id="addAnimalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Nouvel Animal</h3>
+        <button class="modal-close" onclick="closeModal('addAnimalModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addAnimalForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label required">Espèce</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="bovin">Bovin</option>
+                <option value="caprin">Caprin</option>
+                <option value="ovin">Ovin</option>
+                <option value="volaille">Volaille</option>
+                <option value="porcin">Porcin</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ID Personnalisé</label>
+              <input type="text" class="form-input" placeholder="Auto-généré si vide">
+              <span class="form-hint">Format: ESPECE-ANNEE-SEQ</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Nom</label>
+              <input type="text" class="form-input" placeholder="Nom de l'animal" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Sexe</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="M">Mâle</option>
+                <option value="F">Femelle</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Race</label>
+              <input type="text" class="form-input" placeholder="Race ou variété" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date de Naissance</label>
+              <input type="date" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date d'Acquisition</label>
+              <input type="date" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Poids Initial (kg)</label>
+              <input type="number" class="form-input" placeholder="0" step="0.1">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Lot</label>
+              <select class="form-select">
+                <option value="">Aucun lot</option>
+                <option value="lot-1">Lot Engraissement A</option>
+                <option value="lot-2">Lot Reproduction</option>
+                <option value="lot-3">Lot Vente Directe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">État de Santé</label>
+              <select class="form-select">
+                <option value="bon">Bon</option>
+                <option value="correct">Correct</option>
+                <option value="faible">Faible</option>
+                <option value="malade">Malade</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Observations</label>
+              <textarea class="form-textarea" placeholder="Notes ou observations..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('addAnimalModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('addAnimalModal')">Ajouter l'Animal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Birth Modal -->
+  <div class="modal-overlay" id="birthModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Enregistrer une Naissance</h3>
+        <button class="modal-close" onclick="closeModal('birthModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="birthForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required">Mère</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner une femelle...</option>
+                <option value="BOV-2024-0089">Etoile (BOV-2024-0089)</option>
+                <option value="CAP-2025-0156">Noisette (CAP-2025-0156)</option>
+                <option value="OVN-2025-0038">Nicole (OVN-2025-0038)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Date de Naissance</label>
+              <input type="date" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Heure</label>
+              <input type="time" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Sexe</label>
+              <select class="form-select" required>
+                <option value="">Sélectionner...</option>
+                <option value="M">Mâle</option>
+                <option value="F">Femelle</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">Poids à la Naissance (kg)</label>
+              <input type="number" class="form-input" placeholder="0" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required">État de Santé</label>
+              <select class="form-select" required>
+                <option value="5">Excellent</option>
+                <option value="4">Bon</option>
+                <option value="3" selected>Normal</option>
+                <option value="2">Faible</option>
+                <option value="1">Critique</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nom (optionnel)</label>
+              <input type="text" class="form-input" placeholder="Nom du nouveau-né">
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Observations</label>
+              <textarea class="form-textarea" placeholder="Notes sur la naissance..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('birthModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('birthModal')">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lot Modal -->
+  <div class="modal-overlay" id="lotModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Gérer les Lots</h3>
+        <button class="modal-close" onclick="closeModal('lotModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="flex justify-between items-center mb-md">
+          <span class="text-sm text-secondary">3 lots</span>
+          <button class="btn btn-primary btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Nouveau Lot
+          </button>
+        </div>
+
+        <div class="alerts-list">
+          <div class="alert-item">
+            <div class="alert-item-icon" style="background-color: #E8F5E9; color: var(--success-color);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="alert-item-content">
+              <div class="alert-item-title">Lot Engraissement A</div>
+              <div class="alert-item-description">42 animaux - Bovins en engraissement</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">Modifier</button>
+          </div>
+
+          <div class="alert-item">
+            <div class="alert-item-icon" style="background-color: #E3F2FD; color: var(--secondary-color);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="alert-item-content">
+              <div class="alert-item-title">Lot Reproduction</div>
+              <div class="alert-item-description">85 animaux - Caprins et ovins</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">Modifier</button>
+          </div>
+
+          <div class="alert-item">
+            <div class="alert-item-icon" style="background-color: #FFF3E0; color: var(--accent-color);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="alert-item-content">
+              <div class="alert-item-title">Lot Vente Directe</div>
+              <div class="alert-item-description">28 animaux - Ovins prêts à la vente</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">Modifier</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('lotModal')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
