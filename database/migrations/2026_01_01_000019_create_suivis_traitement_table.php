@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('suivis_traitement', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            
             $table->foreignUuid('traitement_id')->constrained('traitements')->cascadeOnDelete();
             $table->date('date_suivi');
             $table->boolean('administre')->default(false);

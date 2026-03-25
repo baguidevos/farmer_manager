@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('deces', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('animal_id')->unique()->constrained('animaux')->restrictOnDelete()
                 ->comment('UNIQUE : un seul décès par animal');
             $table->timestamp('date_deces');
@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
+            $table->index('exploitation_id');
             $table->index('date_deces');
         });
     }

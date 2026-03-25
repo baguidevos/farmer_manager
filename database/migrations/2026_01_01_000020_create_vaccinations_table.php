@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('vaccinations', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete();
             $table->foreignUuid('evenement_id')
                 ->nullable()
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->foreignUuid('administre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
+            $table->index('exploitation_id');
             $table->index(['animal_id', 'date_vaccination']);
             $table->index(['date_rappel_prevu', 'rappel_effectue']);
             $table->index('fin_attente');

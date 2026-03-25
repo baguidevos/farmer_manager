@@ -2,20 +2,20 @@
 // app/Models/Traitement.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Traitement extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'traitements';
     public $timestamps = false;
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'evenement_id',
         'animal_id',
         'medicament',

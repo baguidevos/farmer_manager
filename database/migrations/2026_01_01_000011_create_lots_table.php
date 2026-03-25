@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('lots', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('nom', 100);
             $table->string('type', 30)->comment('enclos | engraissement | reproduction | vente | transformation');
@@ -21,9 +20,8 @@ return new class extends Migration
             $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'exploitation_id']);
-            $table->index(['tenant_id', 'type']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'type']);
         });
     }
 

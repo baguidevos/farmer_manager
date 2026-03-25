@@ -2,13 +2,13 @@
 // app/Models/AuditLog.php
 namespace App\Models;
 
-use App\Models\Concerns\HasUuid;
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AuditLog extends Model
 {
-    use HasUuid;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'audit_logs';
 
@@ -18,7 +18,7 @@ class AuditLog extends Model
 
     // Pas de fillable large pour éviter les mass-assignment accidentels
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'user_id',
         'action',
         'table_name',
@@ -56,7 +56,7 @@ class AuditLog extends Model
      * Helper statique pour écrire un log depuis n'importe quel Service.
      */
     public static function write(
-        string  $tenantId,
+        string  $exploitationId,
         ?string $userId,
         string  $action,
         string  $tableName,
@@ -65,7 +65,7 @@ class AuditLog extends Model
         ?array  $apres = null
     ): self {
         return static::create([
-            'tenant_id'     => $tenantId,
+            'exploitation_id' => $exploitationId,
             'user_id'       => $userId,
             'action'        => $action,
             'table_name'    => $tableName,

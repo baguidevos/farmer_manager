@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('lots_aliment', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('formule_id')->constrained('formules')->restrictOnDelete();
             $table->string('reference', 30)->comment('Ex: LA-20260320-001');
@@ -22,10 +21,9 @@ return new class extends Migration
             $table->foreignUuid('prepare_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            // Référence unique par tenant (race condition gérée applicativement)
-            $table->unique(['tenant_id', 'reference']);
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'exploitation_id']);
+            // Référence unique par exploitation (race condition gérée applicativement)
+            $table->unique(['exploitation_id', 'reference']);
+            $table->index('exploitation_id');
             $table->index('date_preparation');
             $table->index('formule_id');
         });

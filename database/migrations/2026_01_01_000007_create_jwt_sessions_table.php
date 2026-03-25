@@ -9,10 +9,10 @@ return new class extends Migration {
     {
         // Note : cette table est distincte de la table 'sessions' de Laravel par défaut.
         // Si vous utilisez database sessions Laravel, renommez cette table en 'jwt_sessions'.
-        Schema::create('sessions', function (Blueprint $table) {
+        Schema::create('jwt_sessions', function (Blueprint $table) {
             $table->uuid('id')->primary()->comment('= jti du JWT');
             $table->foreignUuid('user_id')->index()->constrained('users')->cascadeOnDelete();
-            $table->foreignUuid('tenant_id')->nullable()->constrained('tenants')->nullOnDelete();
+            $table->foreignUuid('exploitation_id')->nullable()->constrained('exploitations')->nullOnDelete();
             $table->string('refresh_token_hash', 255)->nullable()->unique();
             $table->json('device_info')->nullable()->comment('user-agent, type appareil');
             $table->text('user_agent')->nullable();
@@ -31,6 +31,6 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('jwt_sessions');
     }
 };

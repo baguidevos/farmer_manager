@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('mouvements_stock', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('matiere_id')->constrained('matieres_premieres')->cascadeOnDelete();
             $table->string('type', 10)->comment('entree | sortie | ajustement | perte');
             $table->decimal('quantite', 12, 3)->comment('Toujours positif — le signe est porté par le type');
@@ -26,8 +26,8 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'matiere_id', 'date_mouvement']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'matiere_id', 'date_mouvement']);
             $table->index('lot_aliment_id');
         });
     }

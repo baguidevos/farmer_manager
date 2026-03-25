@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('evenements_sante', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete();
             $table->string('type', 30)->comment('maladie | soin_curatif | soin_preventif | vaccination | vermifuge | chirurgie | controle | autre');
             $table->timestamp('date_evenement');
@@ -26,9 +26,9 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'animal_id']);
-            $table->index(['tenant_id', 'type', 'date_evenement']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'animal_id']);
+            $table->index(['exploitation_id', 'type', 'date_evenement']);
             $table->index(['animal_id', 'statut']);
         });
     }

@@ -10,11 +10,7 @@ return new class extends Migration
     {
         Schema::create('alertes', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
-            $table->foreignUuid('exploitation_id')
-                ->nullable()
-                ->constrained('exploitations')
-                ->nullOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('type', 30)->comment('stock_bas | animal_malade | fin_attente_medicament | rappel_vaccination | gestation_prolongee | maintenance');
             $table->string('priorite', 10)->comment('low | medium | high | critical');
             $table->string('titre', 200);
@@ -28,9 +24,9 @@ return new class extends Migration
             $table->timestamp('resolved_at')->nullable();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index(['tenant_id', 'statut']);
-            $table->index(['tenant_id', 'type']);
-            $table->index(['tenant_id', 'priorite', 'statut']);
+            $table->index(['exploitation_id', 'statut']);
+            $table->index(['exploitation_id', 'type']);
+            $table->index(['exploitation_id', 'priorite', 'statut']);
             $table->index(['entite_type', 'entite_id']);
         });
     }

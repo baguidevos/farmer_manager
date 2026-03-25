@@ -2,19 +2,18 @@
 // app/Models/Animal.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 use Illuminate\Database\Eloquent\Builder;
 
 class Animal extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'animaux';
 
     protected $fillable = [
-        'tenant_id',
         'exploitation_id',
         'lot_id',
         'numero_identification',
@@ -157,7 +156,7 @@ class Animal extends Model
      */
     public static function generateNumeroIdentification(
         string $espece,
-        string $tenantId
+        string $exploitationId
     ): string {
         $prefix = match ($espece) {
             'bovin'   => 'BOV',
@@ -170,8 +169,8 @@ class Animal extends Model
 
         $year = now()->year;
 
-        $seq = static::withoutGlobalScope('tenant')
-            ->where('tenant_id', $tenantId)
+        $seq = static::withoutGlobalScope('exploitation')
+            ->where('exploitation_id', $exploitationId)
             ->where('espece', $espece)
             ->whereYear('created_at', $year)
             ->count() + 1;

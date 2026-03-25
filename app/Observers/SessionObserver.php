@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Session;
-use App\Models\TenantMember;
+use App\Models\ExploitationMember;
 use Illuminate\Support\Facades\Request;
 
 /**
@@ -18,16 +18,16 @@ class SessionObserver
      * Handle the Session "creating" event.
      *
      * Remplit automatiquement :
-     * - tenant_id : le tenant actif de l'utilisateur
+     * - exploitation_id : l'exploitation active de l'utilisateur
      * - device_info : informations sur l'appareil
      * - user_agent : le user agent de la requête
      * - ip_address : l'adresse IP de la requête
      */
     public function creating(Session $session): void
     {
-        // Remplit automatiquement le tenant_id si non défini
-        if (empty($session->tenant_id)) {
-            $session->tenant_id = $this->resolveActiveTenant($session->user_id);
+        // Remplit automatiquement l'exploitation_id si non défini
+        if (empty($session->exploitation_id)) {
+            $session->exploitation_id = $this->resolveActiveExploitation($session->user_id);
         }
 
         // Remplit les informations de device si non définies
@@ -61,33 +61,39 @@ class SessionObserver
         // Log::info('Nouvelle session créée', [
         //     'session_id' => $session->id,
         //     'user_id' => $session->user_id,
-        //     'tenant_id' => $session->tenant_id,
+        //     'exploitation_id' => $session->exploitation_id,
         //     'ip' => $session->ip_address,
         // ]);
     }
 
     /**
-     * Résout le tenant actif pour un utilisateur.
+     * Résout l'exploitation active pour un utilisateur.
      *
      * Règles de résolution :
-     * 1. Si un tenant_id est déjà défini dans le contexte (app('current_tenant_id')), on l'utilise
-     * 2. Sinon, on prend le dernier tenant actif de l'utilisateur
-     * 3. Si l'utilisateur n'a qu'un seul tenant, on l'utilise
-     * 4. Sinon, on retourne null (l'utilisateur devra sélectionner un tenant)
+     * 1. Si une exploitation est déjà définie dans le contexte (app('current_exploitation_id')), on l'utilise
+     * 2. Sinon, on utilise l'exploitation active enregistrée sur l'utilisateur (current_exploitation_id)
+     * 3. Sinon, on prend la dernière exploitation active de l'utilisateur via ses sessions
+     * 4. Sinon, on prend la première exploitation active de l'utilisateur
      *
      * @param string $userId L'ID de l'utilisateur
-     * @return string|null L'ID du tenant ou null si non résolu
+     * @return string|null L'ID de l'exploitation ou null si non résolu
      */
-    protected function resolveActiveTenant(string $userId): ?string
+    protected function resolveActiveExploitation(string $userId): ?string
     {
-        // 1. Vérifie si un tenant est déjà défini dans le contexte de l'application
-        $currentTenantId = app('current_tenant_id');
-        if ($currentTenantId) {
-            return $currentTenantId;
+        // 1. Vérifie si une exploitation est déjà définie dans le contexte
+        $currentExploitationId = app('current_exploitation_id');
+        if ($currentExploitationId) {
+            return $currentExploitationId;
         }
 
-        // 2. Récupère les memberships actifs de l'utilisateur
-        $memberships = TenantMember::where('user_id', $userId)
+        // 2. Vérifie l'exploitation active de l'utilisateur
+        $user = \App\Models\User::find($userId);
+        if ($user?->current_exploitation_id) {
+            return $user->current_exploitation_id;
+        }
+
+        // 3. Récupère les memberships actifs
+        $memberships = ExploitationMember::where('user_id', $userId)
             ->where('actif', true)
             ->get();
 
@@ -98,25 +104,23 @@ class SessionObserver
 
         // 4. Si l'utilisateur n'a qu'un seul tenant, on l'utilise automatiquement
         if ($memberships->count() === 1) {
-            return $memberships->first()->tenant_id;
+            return $memberships->first()->exploitation_id;
         }
 
-        // 5. Si l'utilisateur a plusieurs tenants, on essaie de trouver le dernier utilisé
+        // 5. Si l'utilisateur a plusieurs exploitations, on essaie de trouver le dernier utilisé
         // via la dernière session active
         $lastSession = Session::where('user_id', $userId)
-            ->whereNotNull('tenant_id')
+            ->whereNotNull('exploitation_id')
             ->whereNull('revoked_at')
             ->orderByDesc('last_activity')
             ->first();
 
-        if ($lastSession && $memberships->contains('tenant_id', $lastSession->tenant_id)) {
-            return $lastSession->tenant_id;
+        if ($lastSession && $memberships->contains('exploitation_id', $lastSession->exploitation_id)) {
+            return $lastSession->exploitation_id;
         }
 
-        // 6. Par défaut, on retourne le premier tenant actif (celui avec la plus ancienne date de joined_at)
-        $oldestMembership = $memberships->sortBy('joined_at')->first();
-
-        return $oldestMembership?->tenant_id;
+        // 6. Par défaut, on retourne le premier tenant actif
+        return $memberships->sortBy('joined_at')->first()?->exploitation_id;
     }
 
     /**
@@ -190,13 +194,13 @@ class SessionObserver
     /**
      * Handle the Session "updating" event.
      *
-     * Empêche la modification du tenant_id après création.
+     * Empêche la modification de l'exploitation_id après création.
      */
     public function updating(Session $session): void
     {
-        // Le tenant_id ne doit pas changer après création
-        if ($session->isDirty('tenant_id')) {
-            $session->tenant_id = $session->getOriginal('tenant_id');
+        // L'exploitation_id ne doit pas changer après création
+        if ($session->isDirty('exploitation_id')) {
+            $session->exploitation_id = $session->getOriginal('exploitation_id');
         }
     }
 
@@ -211,7 +215,7 @@ class SessionObserver
         // Log::info('Session supprimée', [
         //     'session_id' => $session->id,
         //     'user_id' => $session->user_id,
-        //     'tenant_id' => $session->tenant_id,
+        //     'exploitation_id' => $session->exploitation_id,
         // ]);
     }
 }

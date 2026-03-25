@@ -2,18 +2,18 @@
 // app/Models/EvenementSante.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 
 class EvenementSante extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'evenements_sante';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'animal_id',
         'type',
         'date_evenement',

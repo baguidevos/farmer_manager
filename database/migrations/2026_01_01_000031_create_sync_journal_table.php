@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('sync_journal', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('client_id', 64)->comment('Identifiant unique de l\'appareil (fingerprint)');
             $table->uuid('operation_id')->comment('UUID généré côté client pour dédupliquer');
             $table->string('table_name', 60)->comment('Table concernée par l\'opération');
@@ -24,11 +24,11 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
 
             // Déduplique les opérations : un client ne peut pas soumettre deux fois la même opération
-            $table->unique(['tenant_id', 'client_id', 'operation_id']);
+            $table->unique(['exploitation_id', 'client_id', 'operation_id']);
 
-            $table->index(['tenant_id', 'client_id']);
-            $table->index(['tenant_id', 'synced_at']);
-            $table->index(['tenant_id', 'table_name', 'record_id']);
+            $table->index(['exploitation_id', 'client_id']);
+            $table->index(['exploitation_id', 'synced_at']);
+            $table->index(['exploitation_id', 'table_name', 'record_id']);
         });
     }
 

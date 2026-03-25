@@ -2,13 +2,13 @@
 // app/Models/Invitation.php
 namespace App\Models;
 
-use App\Models\Concerns\HasUuid;
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Invitation extends Model
 {
-    use HasUuid;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'invitations';
 
@@ -16,7 +16,7 @@ class Invitation extends Model
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'email',
         'token',
         'role',
@@ -39,9 +39,9 @@ class Invitation extends Model
     }
 
     // Relations
-    public function tenant(): BelongsTo
+    public function exploitation(): BelongsTo
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Exploitation::class);
     }
 
     public function invitePar(): BelongsTo

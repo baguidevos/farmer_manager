@@ -2,20 +2,20 @@
 // app/Models/Naissance.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Naissance extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'naissances';
     public $timestamps = false;
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'mere_id',
         'pere_id',
         'petit_id',

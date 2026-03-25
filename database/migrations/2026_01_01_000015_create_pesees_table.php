@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('pesees', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete();
             $table->decimal('poids_kg', 8, 2);
             $table->timestamp('date_pesee');
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
+            $table->index('exploitation_id');
             $table->index(['animal_id', 'date_pesee']);
         });
     }

@@ -2,13 +2,13 @@
 // app/Models/EspeceConfig.php
 namespace App\Models;
 
-use App\Models\Concerns\HasUuid;
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EspeceConfig extends Model
 {
-    use HasUuid;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'especes_config';
     public $timestamps = false;

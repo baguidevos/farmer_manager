@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('naissances', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('mere_id')->constrained('animaux')->restrictOnDelete();
             $table->foreignUuid('pere_id')->nullable()->constrained('animaux')->nullOnDelete();
             $table->foreignUuid('petit_id')->nullable()->constrained('animaux')->nullOnDelete()
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
+            $table->index('exploitation_id');
             $table->index('mere_id');
             $table->index('petit_id');
             $table->index('date_naissance');

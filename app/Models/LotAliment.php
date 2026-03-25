@@ -2,20 +2,19 @@
 // app/Models/LotAliment.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class LotAliment extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'lots_aliment';
     public $timestamps = false;
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'tenant_id',
         'exploitation_id',
         'formule_id',
         'reference',
@@ -87,11 +86,11 @@ class LotAliment extends Model
      * Génère la référence LA-YYYYMMDD-NNN
      * À appeler dans LotAlimentService avant l'INSERT.
      */
-    public static function generateReference(string $tenantId): string
+    public static function generateReference(string $exploitationId): string
     {
         $date = now()->format('Ymd');
-        $seq = static::withoutGlobalScope('tenant')
-            ->where('tenant_id', $tenantId)
+        $seq = static::withoutGlobalScope('exploitation')
+            ->where('exploitation_id', $exploitationId)
             ->whereDate('date_preparation', now()->toDateString())
             ->count() + 1;
 

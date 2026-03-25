@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('animaux', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('lot_id')->nullable()->constrained('lots')->nullOnDelete();
             $table->string('numero_identification', 30)->comment('Ex: BOV-2025-0142');
@@ -35,16 +34,15 @@ return new class extends Migration
             $table->timestamps();
             $table->timestamp('archived_at')->nullable()->comment('Soft delete : décès, vente');
 
-            // Unicité numéro d'identification par tenant (animaux actifs uniquement)
+            // Unicité numéro d'identification par exploitation (animaux actifs uniquement)
             // MySQL ne supporte pas les partial indexes → on crée un index composite
             // et on gère l'unicité applicativement pour les animaux archivés
-            $table->unique(['tenant_id', 'numero_identification']);
+            $table->unique(['exploitation_id', 'numero_identification']);
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'exploitation_id']);
-            $table->index(['tenant_id', 'statut']);
-            $table->index(['tenant_id', 'espece']);
-            $table->index(['tenant_id', 'lot_id']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'statut']);
+            $table->index(['exploitation_id', 'espece']);
+            $table->index(['exploitation_id', 'lot_id']);
             $table->index('archived_at');
         });
     }

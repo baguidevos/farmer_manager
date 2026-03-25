@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('permission_groups', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('nom', 100);
             $table->text('description')->nullable();
             $table->char('couleur', 7)->nullable()->comment('Hex color ex: #2E7D32');
@@ -30,8 +30,8 @@ return new class extends Migration
             $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->unique(['tenant_id', 'nom']);
-            $table->index('tenant_id');
+            $table->unique(['exploitation_id', 'nom']);
+            $table->index('exploitation_id');
         });
     }
 

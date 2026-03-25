@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('user_id')
                 ->nullable()
                 ->constrained('users')
@@ -27,9 +27,9 @@ return new class extends Migration
             // Aucun UPDATE ni DELETE ne doit jamais être exécuté dessus.
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index(['tenant_id', 'table_name', 'record_id']);
-            $table->index(['tenant_id', 'created_at']);
-            $table->index(['tenant_id', 'user_id']);
+            $table->index(['exploitation_id', 'table_name', 'record_id']);
+            $table->index(['exploitation_id', 'created_at']);
+            $table->index(['exploitation_id', 'user_id']);
             $table->index('action');
         });
     }

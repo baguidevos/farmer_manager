@@ -6,6 +6,10 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use App\Filament\Pages\Tenancy\EditTenantProfile;
+use App\Filament\Pages\Tenancy\RegisterTenant;
+use App\Http\Middleware\SyncCurrentExploitation;
+use App\Models\Exploitation;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -28,6 +32,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->registration()
+            ->tenant(Exploitation::class, slugAttribute: 'slug')
+            ->tenantRegistration(RegisterTenant::class)
+            ->tenantProfile(EditTenantProfile::class)
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -53,7 +61,10 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->authMiddleware([
-                Authenticate::class,
-            ]);
+                \Filament\Http\Middleware\Authenticate::class,
+            ])
+            ->tenantMiddleware([
+                SyncCurrentExploitation::class,
+            ], isPersistent: true);
     }
 }

@@ -45,9 +45,9 @@ class Plan extends Model
     }
 
     // Relations
-    public function tenants(): HasMany
+    public function exploitations(): HasMany
     {
-        return $this->hasMany(Tenant::class);
+        return $this->hasMany(Exploitation::class);
     }
 
     // Helpers Filament — label pour les select

@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('distributions', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('lot_aliment_id')->constrained('lots_aliment')->restrictOnDelete();
             $table->string('destinataire_type', 10)->comment('animal | lot');
             $table->foreignUuid('animal_id')
@@ -36,10 +36,10 @@ return new class extends Migration
             // ou un observer, MySQL 8 supporte CHECK mais Laravel Schema Builder ne l'expose pas
             // proprement pour cette logique conditionnelle — on l'ajoute en raw SQL ci-dessous.
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'animal_id']);
-            $table->index(['tenant_id', 'lot_aliment_id']);
-            $table->index(['tenant_id', 'date_distribution']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'animal_id']);
+            $table->index(['exploitation_id', 'lot_aliment_id']);
+            $table->index(['exploitation_id', 'date_distribution']);
         });
 
         // Contrainte CHECK MySQL 8 native

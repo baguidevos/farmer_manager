@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('formules', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('nom', 200);
             $table->text('description')->nullable();
@@ -32,9 +31,8 @@ return new class extends Migration
             $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'exploitation_id']);
-            $table->index(['tenant_id', 'espece_cible', 'statut']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'espece_cible', 'statut']);
         });
     }
 

@@ -2,19 +2,19 @@
 // app/Models/PermissionGroup.php
 namespace App\Models;
 
-use App\Models\Concerns\HasUuid;
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PermissionGroup extends Model
 {
-    use HasUuid;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'permission_groups';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'nom',
         'description',
         'couleur',
@@ -34,9 +34,9 @@ class PermissionGroup extends Model
     }
 
     // Relations
-    public function tenant(): BelongsTo
+    public function exploitation(): BelongsTo
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Exploitation::class);
     }
 
     public function createdBy(): BelongsTo
@@ -46,7 +46,7 @@ class PermissionGroup extends Model
 
     public function members(): HasMany
     {
-        return $this->hasMany(TenantMember::class);
+        return $this->hasMany(ExploitationMember::class);
     }
 
     // Helpers

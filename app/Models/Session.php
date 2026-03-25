@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property string $id UUID (jti du JWT)
  * @property string $user_id
- * @property string|null $tenant_id
+ * @property string|null $exploitation_id
  * @property string $refresh_token_hash
  * @property array|null $device_info
  * @property string|null $user_agent
@@ -29,7 +29,7 @@ class Session extends Model
 {
     use HasUuid;
 
-    protected $table = 'sessions';
+    protected $table = 'jwt_sessions';
 
     /**
      * Les champs qui peuvent être assignés en masse.
@@ -39,7 +39,7 @@ class Session extends Model
     protected $fillable = [
         'id',
         'user_id',
-        'tenant_id',
+        'exploitation_id',
         'refresh_token_hash',
         'device_info',
         'user_agent',
@@ -89,13 +89,13 @@ class Session extends Model
     }
 
     /**
-     * Le tenant associé à cette session.
-     * Un utilisateur peut appartenir à plusieurs tenants, la session
-     * enregistre le tenant actif.
+     * L'exploitation associée à cette session.
+     * Un utilisateur peut appartenir à plusieurs exploitations, la session
+     * enregistre l'exploitation active.
      */
-    public function tenant(): BelongsTo
+    public function exploitation(): BelongsTo
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Exploitation::class);
     }
 
     /*
@@ -131,11 +131,11 @@ class Session extends Model
     }
 
     /**
-     * Scope pour filtrer par tenant.
+     * Scope pour filtrer par exploitation.
      */
-    public function scopeForTenant($query, string $tenantId)
+    public function scopeForExploitation($query, string $exploitationId)
     {
-        return $query->where('tenant_id', $tenantId);
+        return $query->where('exploitation_id', $exploitationId);
     }
 
     /**
@@ -185,15 +185,15 @@ class Session extends Model
     }
 
     /**
-     * Révoque toutes les autres sessions de l'utilisateur pour ce tenant.
+     * Révoque toutes les autres sessions de l'utilisateur pour cette exploitation.
      *
      * @return int Nombre de sessions révoquées
      */
-    public static function revokeOtherSessions(string $userId, string $tenantId, string $exceptSessionId): int
+    public static function revokeOtherSessions(string $userId, string $exploitationId, string $exceptSessionId): int
     {
         return static::query()
             ->where('user_id', $userId)
-            ->where('tenant_id', $tenantId)
+            ->where('exploitation_id', $exploitationId)
             ->where('id', '!=', $exceptSessionId)
             ->whereNull('revoked_at')
             ->update(['revoked_at' => now()]);

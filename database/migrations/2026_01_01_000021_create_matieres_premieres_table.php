@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('matieres_premieres', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('nom', 200);
             $table->string('categorie', 30)->comment('cereale | tourteau | mineral | vitamine | fourrage | additif | autre');
@@ -28,10 +27,9 @@ return new class extends Migration
             $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'exploitation_id']);
-            $table->index(['tenant_id', 'categorie']);
-            $table->index(['tenant_id', 'actif']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'categorie']);
+            $table->index(['exploitation_id', 'actif']);
         });
     }
 

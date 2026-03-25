@@ -11,7 +11,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Model implements AuthenticatableContract
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasTenants;
+use Filament\Panel;
+use Illuminate\Support\Collection;
+
+class User extends Model implements AuthenticatableContract, FilamentUser, HasTenants
 {
     use HasUuid, Authenticatable, Notifiable, SoftDeletes, HasFactory;
 
@@ -31,6 +36,7 @@ class User extends Model implements AuthenticatableContract
         'mfa_secret',
         'mfa_enabled',
         'metadata',
+        'current_exploitation_id',
     ];
 
     protected $hidden = [
@@ -67,16 +73,34 @@ class User extends Model implements AuthenticatableContract
         return $this->name;
     }
 
+    // Filament Tenancy
+    public function getTenants(Panel $panel): Collection
+    {
+        return $this->exploitations;
+    }
+
+    public function canAccessTenant(Model $tenant): bool
+    {
+        return $this->exploitations()->whereKey($tenant)->exists();
+    }
+
+    public function exploitations(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Exploitation::class, 'exploitation_members')
+            ->withPivot(['role', 'actif', 'joined_at'])
+            ->withTimestamps();
+    }
+
     // Relations
     public function memberships(): HasMany
     {
-        return $this->hasMany(TenantMember::class);
+        return $this->hasMany(ExploitationMember::class);
     }
 
-    public function memberOf(string $tenantId): ?TenantMember
+    public function memberOf(string $exploitationId): ?ExploitationMember
     {
         return $this->memberships()
-            ->where('tenant_id', $tenantId)
+            ->where('exploitation_id', $exploitationId)
             ->first();
     }
 
@@ -98,5 +122,15 @@ class User extends Model implements AuthenticatableContract
     public function isAdminOf(string $tenantId): bool
     {
         return in_array($this->memberOf($tenantId)?->role, ['owner', 'admin']);
+    }
+
+    public function currentExploitation(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Exploitation::class, 'current_exploitation_id');
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return true; // À affiner selon les besoins (ex: statut 'active')
     }
 }

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('farm_notifications', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('alerte_id')
                 ->nullable()
                 ->constrained('alertes')
@@ -30,7 +30,7 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
 
             $table->index(['user_id', 'lue']);
-            $table->index(['user_id', 'tenant_id', 'created_at']);
+            $table->index(['user_id', 'exploitation_id', 'created_at']);
             $table->index('statut_envoi');
         });
     }

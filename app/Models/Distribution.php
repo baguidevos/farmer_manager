@@ -2,20 +2,20 @@
 // app/Models/Distribution.php
 namespace App\Models;
 
-use App\Models\Concerns\{HasUuid, BelongsToTenant};
+use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Distribution extends Model
 {
-    use HasUuid, BelongsToTenant;
+    use HasUuid, BelongsToExploitation;
 
     protected $table = 'distributions';
     public $timestamps = false;
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'tenant_id',
+        'exploitation_id',
         'lot_aliment_id',
         'destinataire_type',
         'animal_id',

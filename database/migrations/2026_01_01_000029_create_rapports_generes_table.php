@@ -10,11 +10,7 @@ return new class extends Migration
     {
         Schema::create('rapports_generes', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
-            $table->foreignUuid('exploitation_id')
-                ->nullable()
-                ->constrained('exploitations')
-                ->nullOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('type', 50)->comment('synthese | alimentation | sante | tracabilite_lot | conformite');
             $table->string('format', 10)->comment('pdf | excel | png');
             $table->string('nom_fichier', 200);
@@ -27,9 +23,9 @@ return new class extends Migration
             $table->timestamp('expires_at')->nullable()->comment('Expiration de l\'URL signée S3');
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
-            $table->index(['tenant_id', 'type']);
-            $table->index(['tenant_id', 'created_at']);
+            $table->index('exploitation_id');
+            $table->index(['exploitation_id', 'type']);
+            $table->index(['exploitation_id', 'created_at']);
         });
     }
 

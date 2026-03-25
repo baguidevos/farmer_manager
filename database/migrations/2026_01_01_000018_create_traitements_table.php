@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('traitements', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->foreignUuid('evenement_id')->constrained('evenements_sante')->cascadeOnDelete();
             $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete()
                 ->comment('Dénormalisé pour éviter les jointures sur evenements_sante');
@@ -34,7 +34,7 @@ return new class extends Migration
             $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index('tenant_id');
+            $table->index('exploitation_id');
             $table->index(['animal_id', 'date_debut']);
             $table->index('fin_attente_viande');
             $table->index('fin_attente_lait');

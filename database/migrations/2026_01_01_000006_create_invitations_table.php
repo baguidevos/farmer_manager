@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('invitations', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('email', 255);
             $table->string('token', 64)->unique();
             $table->string('role', 20)->default('member');
@@ -25,10 +25,10 @@ return new class extends Migration
             $table->timestamp('accepted_at')->nullable();
             $table->timestamp('created_at')->useCurrent();
 
-            // Une seule invitation pending par email+tenant à la fois
+            // Une seule invitation pending par email+exploitation à la fois
             // MySQL ne supporte pas les partial unique indexes nativement,
             // on gère cette contrainte au niveau applicatif (voir InvitationService)
-            $table->index(['tenant_id', 'email', 'statut']);
+            $table->index(['exploitation_id', 'email', 'statut']);
             $table->index('token');
             $table->index('statut');
         });
