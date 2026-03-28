@@ -4,13 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('especes_config', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('code_espece', 20)->comment('bovin | caprin | ovin | volaille | porcin');
             $table->string('libelle', 100);
             $table->char('prefix_id', 3)->comment('BOV | CAP | OVN | VOL | POR');

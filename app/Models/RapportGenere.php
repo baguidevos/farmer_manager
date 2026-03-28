@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RapportGenere extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'rapports_generes';
     public $timestamps = false;
@@ -31,16 +31,22 @@ class RapportGenere extends Model
     protected function casts(): array
     {
         return [
-            'parametres'         => 'array',
+            'parametres' => 'array',
             'date_debut_periode' => 'date',
-            'date_fin_periode'   => 'date',
-            'expires_at'         => 'datetime',
-            'created_at'         => 'datetime',
+            'date_fin_periode' => 'date',
+            'expires_at' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
-    public function exploitation(): BelongsTo { return $this->belongsTo(Exploitation::class); }
-    public function generePar(): BelongsTo    { return $this->belongsTo(User::class, 'genere_par'); }
+    public function exploitation(): BelongsTo
+    {
+        return $this->belongsTo(Exploitation::class);
+    }
+    public function generePar(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'genere_par');
+    }
 
     public function isExpired(): bool
     {

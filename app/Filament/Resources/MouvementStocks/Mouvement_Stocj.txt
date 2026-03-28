@@ -1,0 +1,397 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\MouvementsStockResource\Pages;
+use App\Models\MouvementStock;
+use App\Models\MatierePremiere;
+use App\Models\LotAliment;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Filament\Forms\Components\Section;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Illuminate\Database\Eloquent\Builder;
+
+class MouvementsStockResource extends Resource
+{
+    protected static ?string $model = MouvementStock::class;
+    protected static ?string $navigationIcon = 'heroicon-o-arrow-trending-up';
+    \UnitEnum|string|null = 'Alimentation';
+    protected static ?int $navigationSort = 5;
+    protected static ?string $label = 'Mouvement de Stock';
+    protected static ?string $pluralLabel = 'Mouvements de Stock';
+    protected static ?string $slug = 'mouvements-stock';
+    protected static ?string $navigationLabel = 'Mouvements Stock';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->can('viewAny', MouvementStock::class);
+    }
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Section::make('Informations du Mouvement')
+                    ->description('Enregistrement d\'un mouvement de matière première')
+                    ->columns(2)
+                    ->schema([
+                        Forms\Components\Select::make('matiere_id')
+                            ->label('Matière première')
+                            ->relationship('matiere', 'nom')
+                            ->searchable()
+                            ->preload()
+                            ->required()
+                            ->disabledOn('edit')
+                            ->live()
+                            ->afterStateUpdated(fn (Forms\Set $set, ?string $state) => 
+                                self::loadStockActuel($set, $state)
+                            ),
+
+                        Forms\Components\Select::make('type')
+                            ->label('Type de mouvement')
+                            ->required()
+                            ->options([
+                                'entree' => '📥 Entrée (achat, production)',
+                                'sortie' => '📤 Sortie (utilisation, vente)',
+                                'ajustement' => '🔧 Ajustement (inventaire)',
+                                'perte' => '⚠️ Perte (avarie, périmé)',
+                            ])
+                            ->default('entree')
+                            ->live()
+                            ->columnSpanFull(),
+
+                        Forms\Components\DateTimePicker::make('date_mouvement')
+                            ->label('Date et heure')
+                            ->required()
+                            ->default(now())
+                            ->maxDate(now())
+                            ->native(false),
+
+                        Forms\Components\TextInput::make('quantite')
+                            ->label('Quantité')
+                            ->numeric()
+                            ->minValue(0.001)
+                            ->maxValue(999999.999)
+                            ->step(0.001)
+                            ->suffix(fn ($record) => 
+                                $record?->matiere?->unite_mesure ?? 'kg'
+                            )
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated(fn (Forms\Set $set, Forms\Get $get) => 
+                                self::calculateNewStock($set, $get)
+                            ),
+
+                        Forms\Components\TextInput::make('cout_unitaire_eur')
+                            ->label('Coût unitaire')
+                            ->numeric()
+                            ->minValue(0)
+                            ->maxValue(9999.9999)
+                            ->step(0.0001)
+                            ->prefix('€')
+                            ->suffix('/kg')
+                            ->visible(fn (Forms\Get $get) => $get('type') === 'entree')
+                            ->required(fn (Forms\Get $get) => $get('type') === 'entree'),
+
+                        Forms\Components\TextInput::make('cout_total_eur')
+                            ->label('Coût total')
+                            ->numeric()
+                            ->minValue(0)
+                            ->maxValue(999999.99)
+                            ->prefix('€')
+                            ->suffix('EUR')
+                            ->disabled()
+                            ->dehydrated(false),
+
+                        Forms\Components\Select::make('lot_aliment_id')
+                            ->label('Lot d\'aliment (si sortie pour préparation)')
+                            ->relationship('lotAliment', 'reference')
+                            ->searchable()
+                            ->preload()
+                            ->visible(fn (Forms\Get $get) => $get('type') === 'sortie')
+                            ->nullable(),
+
+                        Forms\Components\Textarea::make('motif')
+                            ->label('Motif / Description')
+                            ->required()
+                            ->maxLength(2000)
+                            ->rows(3)
+                            ->columnSpanFull()
+                            ->placeholder('Ex: Réception commande #12345, Préparation lot LA-20260320...'),
+
+                        Forms\Components\TextInput::make('reference_externe')
+                            ->label('Référence externe')
+                            ->maxLength(100)
+                            ->placeholder('N° bon de livraison, facture...'),
+
+                        Forms\Components\TextInput::make('enregistre_par')
+                            ->label('Enregistré par')
+                            ->default(fn () => auth()->user()?->prenom . ' ' . auth()->user()?->nom)
+                            ->disabled(),
+                    ]),
+
+                Section::make('Impact sur le Stock')
+                    ->columns(3)
+                    ->schema([
+                        Forms\Components\Placeholder::make('stock_actuel')
+                            ->label('Stock actuel')
+                            ->content(fn (Forms\Get $get) => 
+                                $get('matiere_id') 
+                                    ? \App\Models\MatierePremiere::find($get('matiere_id'))?->quantite_actuelle . ' kg' 
+                                    : '—'
+                            ),
+
+                        Forms\Components\Placeholder::make('variation')
+                            ->label('Variation')
+                            ->content(fn (Forms\Get $get) => 
+                                $get('quantite') 
+                                    ? ($get('type') === 'entree' ? '+' : '-') . $get('quantite') . ' kg' 
+                                    : '—'
+                            )
+                            ->color(fn (Forms\Get $get) => 
+                                $get('type') === 'entree' ? 'success' : 'danger'
+                            ),
+
+                        Forms\Components\Placeholder::make('stock_apres')
+                            ->label('Stock après mouvement')
+                            ->content(fn (Forms\Get $get) => 
+                                self::calculateStockApres($get) . ' kg'
+                            )
+                            ->color(fn (Forms\Get $get) => 
+                                self::calculateStockApres($get) < 0 ? 'danger' : 'success'
+                            ),
+                    ]),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('date_mouvement')
+                    ->label('Date')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable()
+                    ->searchable(),
+
+                Tables\Columns\TextColumn::make('matiere.nom')
+                    ->label('Matière')
+                    ->searchable()
+                    ->sortable()
+                    ->description(fn ($record) => $record->matiere?->categorie)
+                    ->url(fn ($record) => MatieresPremieresResource::getUrl('view', ['record' => $record->matiere])),
+
+                Tables\Columns\TextColumn::make('type')
+                    ->label('Type')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'entree' => 'success',
+                        'sortie' => 'warning',
+                        'ajustement' => 'info',
+                        'perte' => 'danger',
+                        default => 'gray',
+                    })
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'entree' => '📥 Entrée',
+                        'sortie' => '📤 Sortie',
+                        'ajustement' => '🔧 Ajustement',
+                        'perte' => '⚠️ Perte',
+                        default => $state,
+                    })
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('quantite')
+                    ->label('Quantité')
+                    ->numeric()
+                    ->suffix(fn ($record) => ' ' . ($record->matiere?->unite_mesure ?? 'kg'))
+                    ->sortable()
+                    ->color(fn ($record) => 
+                        $record->type === 'entree' ? 'success' : 'danger'
+                    ),
+
+                Tables\Columns\TextColumn::make('cout_unitaire_eur')
+                    ->label('Coût unitaire')
+                    ->money('EUR')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('cout_total_eur')
+                    ->label('Coût total')
+                    ->money('EUR')
+                    ->sortable()
+                    ->toggleable(),
+
+                Tables\Columns\TextColumn::make('motif')
+                    ->label('Motif')
+                    ->limit(50)
+                    ->tooltip(fn ($record) => $record->motif)
+                    ->toggleable(),
+
+                Tables\Columns\TextColumn::make('reference_externe')
+                    ->label('Référence')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('enregistrePar.prenom')
+                    ->label('Enregistré par')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Créé le')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                SelectFilter::make('matiere_id')
+                    ->label('Matière première')
+                    ->relationship('matiere', 'nom')
+                    ->searchable()
+                    ->preload(),
+
+                SelectFilter::make('type')
+                    ->label('Type de mouvement')
+                    ->options([
+                        'entree' => 'Entrée',
+                        'sortie' => 'Sortie',
+                        'ajustement' => 'Ajustement',
+                        'perte' => 'Perte',
+                    ]),
+
+                SelectFilter::make('lot_aliment_id')
+                    ->label('Lot d\'aliment')
+                    ->relationship('lotAliment', 'reference')
+                    ->searchable()
+                    ->preload()
+                    ->visible(fn () => true),
+
+                Filter::make('date_mouvement')
+                    ->form([
+                        DatePicker::make('from')->label('À partir du'),
+                        DatePicker::make('until')->label('Jusqu\'au'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when($data['from'], fn ($q, $date) => $q->whereDate('date_mouvement', '>=', $date))
+                            ->when($data['until'], fn ($q, $date) => $q->whereDate('date_mouvement', '<=', $date));
+                    }),
+            ])
+            ->filtersFormColumns(2)
+            ->defaultSort('date_mouvement', 'desc')
+            ->actions([
+                Tables\Actions\ViewAction::make()
+                    ->tooltip('Voir les détails'),
+
+                Tables\Actions\EditAction::make()
+                    ->tooltip('Modifier')
+                    ->visible(fn ($record) => $record->created_at->diffInHours() < 24),
+
+                Tables\Actions\DeleteAction::make()
+                    ->label('Supprimer')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalHeading('Supprimer ce mouvement ?')
+                    ->modalDescription('Le stock de la matière première sera recalculé. Cette action ne peut pas être annulée.'),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make()
+                        ->label('Supprimer la sélection')
+                        ->color('danger')
+                        ->requiresConfirmation(),
+                ]),
+            ])
+            ->emptyStateHeading('Aucun mouvement de stock')
+            ->emptyStateDescription('Enregistrez le premier mouvement de matière première.')
+            ->emptyStateIcon('heroicon-o-arrow-trending-up')
+            ->emptyStateActions([
+                Tables\Actions\CreateAction::make()
+                    ->label('Nouveau mouvement'),
+            ])
+            ->headerActions([
+                Tables\Actions\CreateAction::make()
+                    ->label('Nouveau Mouvement')
+                    ->icon('heroicon-o-plus'),
+
+                Tables\Actions\Action::make('entree_rapide')
+                    ->label('Entrée Rapide')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('success')
+                    ->url(static::getUrl('create', ['type' => 'entree'])),
+
+                Tables\Actions\Action::make('sortie_rapide')
+                    ->label('Sortie Rapide')
+                    ->icon('heroicon-o-arrow-up-tray')
+                    ->color('warning')
+                    ->url(static::getUrl('create', ['type' => 'sortie'])),
+            ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListMouvementsStock::route('/'),
+            'create' => Pages\CreateMouvementStock::route('/create'),
+            'edit' => Pages\EditMouvementStock::route('/{record}/edit'),
+        ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::whereDate('date_mouvement', today())->count() ?: null;
+    }
+
+    // ─────────────────────────────────────
+    // Helpers
+    // ─────────────────────────────────────
+
+    protected static function loadStockActuel(Forms\Set $set, ?string $matiereId): void
+    {
+        if (!$matiereId) return;
+        
+        $matiere = MatierePremiere::find($matiereId);
+        if ($matiere) {
+            // Stock actuel disponible pour calcul
+        }
+    }
+
+    protected static function calculateNewStock(Forms\Set $set, Forms\Get $get): void
+    {
+        $quantite = $get('quantite');
+        $coutUnitaire = $get('cout_unitaire_eur');
+        
+        if ($quantite && $coutUnitaire) {
+            $set('cout_total_eur', round($quantite * $coutUnitaire, 2));
+        }
+    }
+
+    protected static function calculateStockApres(Forms\Get $get): float
+    {
+        $matiereId = $get('matiere_id');
+        $quantite = $get('quantite') ?? 0;
+        $type = $get('type');
+        
+        if (!$matiereId) return 0;
+        
+        $matiere = MatierePremiere::find($matiereId);
+        if (!$matiere) return 0;
+        
+        $stockActuel = $matiere->quantite_actuelle ?? 0;
+        
+        return match ($type) {
+            'entree' => $stockActuel + $quantite,
+            'sortie', 'perte' => $stockActuel - $quantite,
+            'ajustement' => $quantite,
+            default => $stockActuel,
+        };
+    }
+}

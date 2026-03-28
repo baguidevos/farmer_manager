@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Vaccination extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'vaccinations';
     public $timestamps = false;
@@ -37,13 +37,13 @@ class Vaccination extends Model
     {
         return [
             'date_expiration_vaccin' => 'date',
-            'date_vaccination'       => 'date',
-            'date_rappel_prevu'      => 'date',
-            'fin_attente'            => 'date',
-            'rappel_effectue'        => 'boolean',
-            'dose_ml'                => 'decimal:2',
-            'cout_eur'               => 'decimal:2',
-            'created_at'             => 'datetime',
+            'date_vaccination' => 'date',
+            'date_rappel_prevu' => 'date',
+            'fin_attente' => 'date',
+            'rappel_effectue' => 'boolean',
+            'dose_ml' => 'decimal:2',
+            'cout_eur' => 'decimal:2',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -67,10 +67,10 @@ class Vaccination extends Model
     public function scopeRappelAVenir($query, int $jours = 30)
     {
         return $query->where('rappel_effectue', false)
-                     ->whereBetween('date_rappel_prevu', [
-                          now()->toDateString(),
-                          now()->addDays($jours)->toDateString(),
-                      ]);
+            ->whereBetween('date_rappel_prevu', [
+                now()->toDateString(),
+                now()->addDays($jours)->toDateString(),
+            ]);
     }
 
     // Helpers

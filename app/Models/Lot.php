@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Lot extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'lots';
 
@@ -36,7 +36,7 @@ class Lot extends Model
         return $this->belongsTo(Exploitation::class);
     }
 
-    public function createdBy(): BelongsTo
+    public function createur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_par');
     }
@@ -70,7 +70,8 @@ class Lot extends Model
 
     public function isFull(): bool
     {
-        if ($this->capacite_max === null) return false;
+        if ($this->capacite_max === null)
+            return false;
         return $this->effectifActuel() >= $this->capacite_max;
     }
 }

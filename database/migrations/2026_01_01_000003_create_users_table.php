@@ -1,15 +1,15 @@
 <?php
 
+use App\Models\Exploitation;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
             $table->string('nom', 100);
             $table->string('prenom', 100);
             $table->string('email')->unique();
@@ -25,10 +25,7 @@ return new class extends Migration
             $table->text('mfa_secret')->nullable()->comment('TOTP secret chiffré AES-256');
             $table->boolean('mfa_enabled')->default(false);
             $table->json('metadata')->nullable()->comment('Champs supplémentaires : must_change_password, notif_prefs…');
-            $table->uuid('current_exploitation_id')
-                ->nullable()
-                ->index()
-                ->comment('L\'exploitation active ou dernièrement consultée par l\'utilisateur');
+            $table->foreignId('current_exploitation_id')->nullable()->index()->comment('L\'exploitation active ou dernièrement consultée par l\'utilisateur');
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes('deleted_at');

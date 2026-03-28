@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PermissionGroup extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'permission_groups';
 
@@ -29,7 +29,7 @@ class PermissionGroup extends Model
             // permissions est un objet JSON imbriqué :
             // { "animaux": { "view": true, "create": true, "edit": true, "delete": false }, ... }
             'permissions' => 'array',
-            'is_default'  => 'boolean',
+            'is_default' => 'boolean',
         ];
     }
 

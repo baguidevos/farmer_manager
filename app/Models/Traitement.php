@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Traitement extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'traitements';
     public $timestamps = false;
@@ -39,13 +39,13 @@ class Traitement extends Model
     protected function casts(): array
     {
         return [
-            'date_debut'                 => 'date',
-            'date_fin'                   => 'date',
-            'fin_attente_viande'         => 'date',
-            'fin_attente_lait'           => 'date',
+            'date_debut' => 'date',
+            'date_fin' => 'date',
+            'fin_attente_viande' => 'date',
+            'fin_attente_lait' => 'date',
             'date_expiration_medicament' => 'date',
-            'cout_eur'                   => 'decimal:2',
-            'created_at'                 => 'datetime',
+            'cout_eur' => 'decimal:2',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -86,12 +86,13 @@ class Traitement extends Model
     {
         $this->date_fin = $this->date_debut->addDays($this->duree_jours);
         $this->fin_attente_viande = $this->date_fin->addDays($this->delai_attente_viande_jours);
-        $this->fin_attente_lait   = $this->date_fin->addDays($this->delai_attente_lait_jours);
+        $this->fin_attente_lait = $this->date_fin->addDays($this->delai_attente_lait_jours);
     }
 
     public function joursAttenteViandeRestants(): int
     {
-        if (! $this->fin_attente_viande || $this->fin_attente_viande->isPast()) return 0;
+        if (!$this->fin_attente_viande || $this->fin_attente_viande->isPast())
+            return 0;
         return now()->diffInDays($this->fin_attente_viande);
     }
 }

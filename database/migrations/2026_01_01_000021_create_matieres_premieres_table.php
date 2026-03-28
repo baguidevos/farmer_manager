@@ -4,13 +4,13 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('matieres_premieres', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->string('nom', 200);
             $table->string('categorie', 30)->comment('cereale | tourteau | mineral | vitamine | fourrage | additif | autre');
             $table->string('unite_mesure', 10)->default('kg');
@@ -24,7 +24,6 @@ return new class extends Migration
             $table->string('code_fournisseur', 50)->nullable();
             $table->string('emplacement', 100)->nullable()->comment('Ex: Silo A, Entrepôt Nord');
             $table->boolean('actif')->default(true);
-            $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
             $table->index('exploitation_id');

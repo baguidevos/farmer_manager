@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Invitation extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'invitations';
 
@@ -32,9 +32,9 @@ class Invitation extends Model
     protected function casts(): array
     {
         return [
-            'expires_at'  => 'datetime',
+            'expires_at' => 'datetime',
             'accepted_at' => 'datetime',
-            'created_at'  => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -58,7 +58,7 @@ class Invitation extends Model
     public function scopePending($query)
     {
         return $query->where('statut', 'pending')
-                     ->where('expires_at', '>', now());
+            ->where('expires_at', '>', now());
     }
 
     // Helpers
@@ -69,6 +69,6 @@ class Invitation extends Model
 
     public function isPending(): bool
     {
-        return $this->statut === 'pending' && ! $this->isExpired();
+        return $this->statut === 'pending' && !$this->isExpired();
     }
 }

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AuditLog extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'audit_logs';
 
@@ -34,7 +34,7 @@ class AuditLog extends Model
         return [
             'valeurs_avant' => 'array',
             'valeurs_apres' => 'array',
-            'created_at'    => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -56,24 +56,24 @@ class AuditLog extends Model
      * Helper statique pour écrire un log depuis n'importe quel Service.
      */
     public static function write(
-        string  $exploitationId,
+        string $exploitationId,
         ?string $userId,
-        string  $action,
-        string  $tableName,
+        string $action,
+        string $tableName,
         ?string $recordId = null,
-        ?array  $avant = null,
-        ?array  $apres = null
+        ?array $avant = null,
+        ?array $apres = null
     ): self {
         return static::create([
             'exploitation_id' => $exploitationId,
-            'user_id'       => $userId,
-            'action'        => $action,
-            'table_name'    => $tableName,
-            'record_id'     => $recordId,
+            'user_id' => $userId,
+            'action' => $action,
+            'table_name' => $tableName,
+            'record_id' => $recordId,
             'valeurs_avant' => $avant,
             'valeurs_apres' => $apres,
-            'ip_address'    => request()?->ip(),
-            'user_agent'    => request()?->userAgent(),
+            'ip_address' => request()?->ip(),
+            'user_agent' => request()?->userAgent(),
         ]);
     }
 }

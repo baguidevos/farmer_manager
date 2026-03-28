@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Session extends Model
 {
-    use HasUuid;
+
 
     protected $table = 'jwt_sessions';
 

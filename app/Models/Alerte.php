@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Alerte extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'alertes';
     public $timestamps = false;
@@ -32,8 +32,8 @@ class Alerte extends Model
     {
         return [
             'acknowledged_at' => 'datetime',
-            'resolved_at'     => 'datetime',
-            'created_at'      => 'datetime',
+            'resolved_at' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -54,8 +54,14 @@ class Alerte extends Model
     }
 
     // Scopes
-    public function scopeActive($query)  { return $query->where('statut', 'active'); }
-    public function scopeCritique($query){ return $query->where('priorite', 'critical'); }
+    public function scopeActive($query)
+    {
+        return $query->where('statut', 'active');
+    }
+    public function scopeCritique($query)
+    {
+        return $query->where('priorite', 'critical');
+    }
 
     public function scopePrioritaire($query)
     {
@@ -63,15 +69,21 @@ class Alerte extends Model
     }
 
     // Helpers
-    public function isActive(): bool   { return $this->statut === 'active'; }
-    public function isCritique(): bool { return $this->priorite === 'critical'; }
+    public function isActive(): bool
+    {
+        return $this->statut === 'active';
+    }
+    public function isCritique(): bool
+    {
+        return $this->priorite === 'critical';
+    }
 
     public function acquitter(User $user): void
     {
         $this->update([
-            'statut'           => 'acknowledged',
+            'statut' => 'acknowledged',
             'acknowledged_par' => $user->id,
-            'acknowledged_at'  => now(),
+            'acknowledged_at' => now(),
         ]);
     }
 }

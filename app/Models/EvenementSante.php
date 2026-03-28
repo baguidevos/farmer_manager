@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 
 class EvenementSante extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'evenements_sante';
 
@@ -32,9 +32,9 @@ class EvenementSante extends Model
     {
         return [
             'date_evenement' => 'datetime',
-            'date_fin'       => 'datetime',
-            'symptomes'      => 'array',   // JSON Array → PHP array
-            'cout_eur'       => 'decimal:2',
+            'date_fin' => 'datetime',
+            'symptomes' => 'array',   // JSON Array → PHP array
+            'cout_eur' => 'decimal:2',
         ];
     }
 
@@ -71,6 +71,12 @@ class EvenementSante extends Model
     }
 
     // Helpers
-    public function isResolu(): bool { return $this->statut === 'resolu'; }
-    public function isOuvert(): bool { return in_array($this->statut, ['ouvert', 'en_cours']); }
+    public function isResolu(): bool
+    {
+        return $this->statut === 'resolu';
+    }
+    public function isOuvert(): bool
+    {
+        return in_array($this->statut, ['ouvert', 'en_cours']);
+    }
 }

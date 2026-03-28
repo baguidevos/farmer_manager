@@ -4,21 +4,20 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('distributions', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
-            $table->foreignUuid('lot_aliment_id')->constrained('lots_aliment')->restrictOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('lot_aliment_id')->constrained('lots_aliment')->restrictOnDelete();
             $table->string('destinataire_type', 10)->comment('animal | lot');
-            $table->foreignUuid('animal_id')
+            $table->foreignId('animal_id')
                 ->nullable()
                 ->constrained('animaux')
                 ->cascadeOnDelete()
                 ->comment('NULL si destinataire_type = lot');
-            $table->foreignUuid('lot_id')
+            $table->foreignId('lot_id')
                 ->nullable()
                 ->constrained('lots')
                 ->cascadeOnDelete()
@@ -29,7 +28,7 @@ return new class extends Migration
             $table->timestamp('date_distribution');
             $table->string('observateur', 200)->nullable();
             $table->text('notes')->nullable();
-            $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
             // La contrainte CHECK (animal_id XOR lot_id) est gérée dans le Model via une validation

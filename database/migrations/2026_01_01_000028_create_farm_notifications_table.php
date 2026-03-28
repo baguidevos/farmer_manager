@@ -4,18 +4,17 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         // Note : Laravel possède sa propre table 'notifications' pour les Notifications système.
         // Cette table est la nôtre, spécifique à FarmManager.
         // Si vous utilisez les Notifications Laravel natives, renommez en 'farm_notifications'.
         Schema::create('farm_notifications', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
-            $table->foreignUuid('alerte_id')
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('alerte_id')
                 ->nullable()
                 ->constrained('alertes')
                 ->nullOnDelete()

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Distribution extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'distributions';
     public $timestamps = false;
@@ -32,10 +32,10 @@ class Distribution extends Model
     protected function casts(): array
     {
         return [
-            'quantite_kg'            => 'decimal:3',
+            'quantite_kg' => 'decimal:3',
             'quantite_par_animal_kg' => 'decimal:3',
-            'date_distribution'      => 'datetime',
-            'created_at'             => 'datetime',
+            'date_distribution' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -61,17 +61,23 @@ class Distribution extends Model
     }
 
     // Scopes
-    public function scopeParAnimal($query) { return $query->where('destinataire_type', 'animal'); }
-    public function scopeParLot($query)    { return $query->where('destinataire_type', 'lot'); }
+    public function scopeParAnimal($query)
+    {
+        return $query->where('destinataire_type', 'animal');
+    }
+    public function scopeParLot($query)
+    {
+        return $query->where('destinataire_type', 'lot');
+    }
 
     // Validation — vérifiée aussi par la contrainte CHECK MySQL
     protected static function booted(): void
     {
         static::saving(function (Distribution $dist) {
-            if ($dist->destinataire_type === 'animal' && ! $dist->animal_id) {
+            if ($dist->destinataire_type === 'animal' && !$dist->animal_id) {
                 throw new \InvalidArgumentException('animal_id requis si destinataire_type = animal');
             }
-            if ($dist->destinataire_type === 'lot' && ! $dist->lot_id) {
+            if ($dist->destinataire_type === 'lot' && !$dist->lot_id) {
                 throw new \InvalidArgumentException('lot_id requis si destinataire_type = lot');
             }
         });

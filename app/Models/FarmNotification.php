@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class FarmNotification extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'farm_notifications';
     public $timestamps = false;
@@ -30,18 +30,30 @@ class FarmNotification extends Model
     protected function casts(): array
     {
         return [
-            'lue'         => 'boolean',
-            'lue_at'      => 'datetime',
-            'envoyee_at'  => 'datetime',
-            'created_at'  => 'datetime',
+            'lue' => 'boolean',
+            'lue_at' => 'datetime',
+            'envoyee_at' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
-    public function alerte(): BelongsTo { return $this->belongsTo(Alerte::class); }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+    public function alerte(): BelongsTo
+    {
+        return $this->belongsTo(Alerte::class);
+    }
 
-    public function scopeNonLue($query) { return $query->where('lue', false); }
-    public function scopeInApp($query)  { return $query->where('canal', 'inapp'); }
+    public function scopeNonLue($query)
+    {
+        return $query->where('lue', false);
+    }
+    public function scopeInApp($query)
+    {
+        return $query->where('canal', 'inapp');
+    }
 
     public function marquerLue(): void
     {

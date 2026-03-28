@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class MatierePremiere extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'matieres_premieres';
 
@@ -32,11 +32,11 @@ class MatierePremiere extends Model
     protected function casts(): array
     {
         return [
-            'quantite_actuelle'     => 'decimal:3',
+            'quantite_actuelle' => 'decimal:3',
             'seuil_alerte_quantite' => 'decimal:3',
-            'cout_unitaire_eur'     => 'decimal:4',
-            'cout_moyen_pondere'    => 'decimal:4',
-            'actif'                 => 'boolean',
+            'cout_unitaire_eur' => 'decimal:4',
+            'cout_moyen_pondere' => 'decimal:4',
+            'actif' => 'boolean',
         ];
     }
 
@@ -46,7 +46,7 @@ class MatierePremiere extends Model
         return $this->belongsTo(Exploitation::class);
     }
 
-    public function createdBy(): BelongsTo
+    public function createur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_par');
     }
@@ -62,23 +62,28 @@ class MatierePremiere extends Model
     }
 
     // Scopes
-    public function scopeActif($query)  { return $query->where('actif', true); }
+    public function scopeActif($query)
+    {
+        return $query->where('actif', true);
+    }
     public function scopeEnAlerte($query)
     {
         return $query->whereNotNull('seuil_alerte_quantite')
-                     ->whereColumn('quantite_actuelle', '<=', 'seuil_alerte_quantite');
+            ->whereColumn('quantite_actuelle', '<=', 'seuil_alerte_quantite');
     }
 
     // Helpers
     public function isEnAlerte(): bool
     {
-        if ($this->seuil_alerte_quantite === null) return false;
+        if ($this->seuil_alerte_quantite === null)
+            return false;
         return $this->quantite_actuelle <= $this->seuil_alerte_quantite;
     }
 
     public function isCritique(): bool
     {
-        if ($this->seuil_alerte_quantite === null) return false;
+        if ($this->seuil_alerte_quantite === null)
+            return false;
         return $this->quantite_actuelle <= ($this->seuil_alerte_quantite * 0.5);
     }
 }

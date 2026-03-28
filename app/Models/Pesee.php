@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pesee extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'pesees';
     public $timestamps = false;
@@ -27,8 +27,8 @@ class Pesee extends Model
     protected function casts(): array
     {
         return [
-            'poids_kg'   => 'decimal:2',
-            'note_gmq'   => 'decimal:3',
+            'poids_kg' => 'decimal:2',
+            'note_gmq' => 'decimal:3',
             'date_pesee' => 'datetime',
             'created_at' => 'datetime',
         ];

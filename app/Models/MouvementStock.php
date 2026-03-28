@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MouvementStock extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'mouvements_stock';
     public $timestamps = false;
@@ -30,10 +30,10 @@ class MouvementStock extends Model
     protected function casts(): array
     {
         return [
-            'quantite'          => 'decimal:3',
+            'quantite' => 'decimal:3',
             'cout_unitaire_eur' => 'decimal:4',
-            'date_mouvement'    => 'datetime',
-            'created_at'        => 'datetime',
+            'date_mouvement' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -53,6 +53,12 @@ class MouvementStock extends Model
         return $this->belongsTo(User::class, 'enregistre_par');
     }
 
-    public function scopeEntrees($query)  { return $query->where('type', 'entree'); }
-    public function scopeSorties($query)  { return $query->where('type', 'sortie'); }
+    public function scopeEntrees($query)
+    {
+        return $query->where('type', 'entree');
+    }
+    public function scopeSorties($query)
+    {
+        return $query->where('type', 'sortie');
+    }
 }

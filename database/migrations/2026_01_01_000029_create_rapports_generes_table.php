@@ -4,13 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('rapports_generes', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('type', 50)->comment('synthese | alimentation | sante | tracabilite_lot | conformite');
             $table->string('format', 10)->comment('pdf | excel | png');
             $table->string('nom_fichier', 200);
@@ -19,7 +18,7 @@ return new class extends Migration
             $table->json('parametres')->nullable()->comment('Filtres utilisés : dates, espèces, lots, niveau de détail');
             $table->date('date_debut_periode')->nullable();
             $table->date('date_fin_periode')->nullable();
-            $table->foreignUuid('genere_par')->constrained('users')->restrictOnDelete();
+            $table->foreignId('genere_par')->constrained('users')->restrictOnDelete();
             $table->timestamp('expires_at')->nullable()->comment('Expiration de l\'URL signée S3');
             $table->timestamp('created_at')->useCurrent();
 

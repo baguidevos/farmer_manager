@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SuiviTraitement extends Model
 {
-    use HasUuid;
+
 
     protected $table = 'suivis_traitement';
     public $timestamps = false;

@@ -16,15 +16,15 @@ use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Support\Collection;
 
-class User extends Model implements AuthenticatableContract, FilamentUser, HasTenants
+class User extends Model implements AuthenticatableContract
 {
-    use HasUuid, Authenticatable, Notifiable, SoftDeletes, HasFactory;
+    use Authenticatable, Notifiable, SoftDeletes, HasFactory;
 
     protected $table = 'users';
 
     protected $fillable = [
         'email',
-        'password_hash',
+        'password',
         'prenom',
         'nom',
         'avatar_url',
@@ -40,7 +40,7 @@ class User extends Model implements AuthenticatableContract, FilamentUser, HasTe
     ];
 
     protected $hidden = [
-        'password_hash',
+        'password',
         'mfa_secret',
     ];
 
@@ -55,11 +55,7 @@ class User extends Model implements AuthenticatableContract, FilamentUser, HasTe
         ];
     }
 
-    // Laravel Auth attend 'password' — on mappe vers password_hash
-    public function getAuthPassword(): string
-    {
-        return $this->password_hash;
-    }
+ 
 
     // Nom complet — utilisé partout dans Filament
     public function getNameAttribute(): string
@@ -73,22 +69,10 @@ class User extends Model implements AuthenticatableContract, FilamentUser, HasTe
         return $this->name;
     }
 
-    // Filament Tenancy
-    public function getTenants(Panel $panel): Collection
-    {
-        return $this->exploitations;
-    }
-
-    public function canAccessTenant(Model $tenant): bool
-    {
-        return $this->exploitations()->whereKey($tenant)->exists();
-    }
-
     public function exploitations(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Exploitation::class, 'exploitation_members')
-            ->withPivot(['role', 'actif', 'joined_at'])
-            ->withTimestamps();
+            ->withPivot(['role', 'actif', 'joined_at']);
     }
 
     // Relations
@@ -128,6 +112,10 @@ class User extends Model implements AuthenticatableContract, FilamentUser, HasTe
     {
         return $this->belongsTo(Exploitation::class, 'current_exploitation_id');
     }
+    // public function currentTenantId()
+    // {
+    //     return $this->exploitations()->where('actif', true)->first()->id;
+    // }
 
     public function canAccessPanel(Panel $panel): bool
     {

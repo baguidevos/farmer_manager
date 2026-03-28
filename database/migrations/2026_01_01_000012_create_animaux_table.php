@@ -4,15 +4,16 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('animaux', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
-            $table->foreignUuid('lot_id')->nullable()->constrained('lots')->nullOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('lot_id')->nullable()->constrained('lots')->nullOnDelete();
+            $table->foreignId('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->string('numero_identification', 30)->comment('Ex: BOV-2025-0142');
+            $table->uuid('numero_identification_uuid')->comment('Ex: 550e8400-e29b-41d4-a716-446655440000');
             $table->string('numero_officiel', 30)->nullable()->comment('RFID / boucle officielle');
             $table->string('nom', 100)->nullable();
             $table->string('espece', 20)->comment('bovin | caprin | ovin | volaille | porcin');
@@ -30,7 +31,6 @@ return new class extends Migration
             $table->text('photo_url')->nullable();
             $table->text('notes')->nullable();
             $table->json('metadata')->nullable()->comment('Champs custom par espèce');
-            $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->timestamp('archived_at')->nullable()->comment('Soft delete : décès, vente');
 

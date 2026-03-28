@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SyncJournal extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'sync_journal';
     public $timestamps = false;
@@ -31,11 +31,11 @@ class SyncJournal extends Model
     protected function casts(): array
     {
         return [
-            'payload'      => 'array',
+            'payload' => 'array',
             'vector_clock' => 'array',
-            'synced_at'    => 'datetime',
-            'conflit'      => 'boolean',
-            'created_at'   => 'datetime',
+            'synced_at' => 'datetime',
+            'conflit' => 'boolean',
+            'created_at' => 'datetime',
         ];
     }
 

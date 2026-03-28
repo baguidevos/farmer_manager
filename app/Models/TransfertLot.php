@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TransfertLot extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'transferts_lots';
     public $timestamps = false;
@@ -29,7 +29,7 @@ class TransfertLot extends Model
     {
         return [
             'date_transfert' => 'datetime',
-            'created_at'     => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 

@@ -4,15 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('vaccinations', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
-            $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete();
-            $table->foreignUuid('evenement_id')
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('animal_id')->constrained('animaux')->cascadeOnDelete();
+            $table->foreignId('evenement_id')
                 ->nullable()
                 ->constrained('evenements_sante')
                 ->nullOnDelete()
@@ -30,7 +29,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('delai_attente_jours')->default(0);
             // Calculé applicativement : date_vaccination + delai_attente_jours
             $table->date('fin_attente')->nullable();
-            $table->foreignUuid('administre_par')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('administre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
             $table->index('exploitation_id');

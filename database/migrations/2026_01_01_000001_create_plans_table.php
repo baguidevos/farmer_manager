@@ -4,12 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('plans', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
             $table->string('code', 20)->unique();
             $table->string('nom', 100);
             $table->decimal('prix_mensuel_eur', 8, 2)->default(0);
@@ -22,7 +21,7 @@ return new class extends Migration
             $table->json('features')->nullable();
             $table->boolean('actif')->default(true);
             $table->timestamp('created_at')->useCurrent();
-            // Pas d'updated_at : les plans changent rarement et on veut la date de création fixe
+            $table->timestamp('updated_at')->useCurrent()->useOnUpdate();
         });
     }
 

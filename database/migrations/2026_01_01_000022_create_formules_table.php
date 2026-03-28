@@ -4,13 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('formules', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('nom', 200);
             $table->text('description')->nullable();
             $table->string('espece_cible', 20)->comment('bovin | caprin | ovin | volaille | porcin | mixte');
@@ -23,12 +22,12 @@ return new class extends Migration
             $table->decimal('cout_kg_calcule', 8, 4)->nullable()->comment('Recalculé à chaque modification des ingrédients');
             $table->string('statut', 20)->default('active')->comment('active | archivee');
             $table->unsignedSmallInteger('version')->default(1);
-            $table->foreignUuid('formule_parent_id')
+            $table->foreignId('formule_parent_id')
                 ->nullable()
                 ->constrained('formules')
                 ->nullOnDelete()
                 ->comment('Référence vers la formule source si duplication');
-            $table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('created_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
             $table->index('exploitation_id');

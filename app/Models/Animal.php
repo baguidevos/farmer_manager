@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Animal extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'animaux';
 
@@ -40,13 +40,13 @@ class Animal extends Model
     protected function casts(): array
     {
         return [
-            'date_naissance'      => 'date',
-            'date_acquisition'    => 'date',
-            'prix_acquisition_eur'=> 'decimal:2',
-            'valeur_estimee_eur'  => 'decimal:2',
-            'poids_actuel_kg'     => 'decimal:2',
-            'metadata'            => 'array',
-            'archived_at'         => 'datetime',
+            'date_naissance' => 'date',
+            'date_acquisition' => 'date',
+            'prix_acquisition_eur' => 'decimal:2',
+            'valeur_estimee_eur' => 'decimal:2',
+            'poids_actuel_kg' => 'decimal:2',
+            'metadata' => 'array',
+            'archived_at' => 'datetime',
         ];
     }
 
@@ -61,7 +61,7 @@ class Animal extends Model
         return $this->belongsTo(Lot::class);
     }
 
-    public function createdBy(): BelongsTo
+    public function createur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_par');
     }
@@ -140,13 +140,23 @@ class Animal extends Model
     }
 
     // Helpers
-    public function isActif(): bool   { return $this->statut === 'actif' && $this->archived_at === null; }
-    public function isDecede(): bool  { return $this->statut === 'decede'; }
-    public function isVendu(): bool   { return $this->statut === 'vendu'; }
+    public function isActif(): bool
+    {
+        return $this->statut === 'actif' && $this->archived_at === null;
+    }
+    public function isDecede(): bool
+    {
+        return $this->statut === 'decede';
+    }
+    public function isVendu(): bool
+    {
+        return $this->statut === 'vendu';
+    }
 
     public function getAgeAttribute(): ?string
     {
-        if (! $this->date_naissance) return null;
+        if (!$this->date_naissance)
+            return null;
         return $this->date_naissance->diffForHumans(now(), true);
     }
 
@@ -159,12 +169,12 @@ class Animal extends Model
         string $exploitationId
     ): string {
         $prefix = match ($espece) {
-            'bovin'   => 'BOV',
-            'caprin'  => 'CAP',
-            'ovin'    => 'OVN',
-            'volaille'=> 'VOL',
-            'porcin'  => 'POR',
-            default   => strtoupper(substr($espece, 0, 3)),
+            'bovin' => 'BOV',
+            'caprin' => 'CAP',
+            'ovin' => 'OVN',
+            'volaille' => 'VOL',
+            'porcin' => 'POR',
+            default => strtoupper(substr($espece, 0, 3)),
         };
 
         $year = now()->year;

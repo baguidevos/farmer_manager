@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class LotAliment extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'lots_aliment';
     public $timestamps = false;
@@ -31,9 +31,9 @@ class LotAliment extends Model
         return [
             'quantite_preparee_kg' => 'decimal:3',
             'quantite_restante_kg' => 'decimal:3',
-            'cout_total_eur'       => 'decimal:2',
-            'date_preparation'     => 'datetime',
-            'created_at'           => 'datetime',
+            'cout_total_eur' => 'decimal:2',
+            'date_preparation' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
@@ -70,11 +70,15 @@ class LotAliment extends Model
     }
 
     // Helpers
-    public function hasStock(): bool { return $this->quantite_restante_kg > 0; }
+    public function hasStock(): bool
+    {
+        return $this->quantite_restante_kg > 0;
+    }
 
     public function tauxConsommation(): float
     {
-        if ($this->quantite_preparee_kg == 0) return 0;
+        if ($this->quantite_preparee_kg == 0)
+            return 0;
         return round(
             ($this->quantite_preparee_kg - $this->quantite_restante_kg)
             / $this->quantite_preparee_kg * 100,

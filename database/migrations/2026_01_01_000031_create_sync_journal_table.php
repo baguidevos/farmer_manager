@@ -4,13 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('sync_journal', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
             $table->string('client_id', 64)->comment('Identifiant unique de l\'appareil (fingerprint)');
             $table->uuid('operation_id')->comment('UUID généré côté client pour dédupliquer');
             $table->string('table_name', 60)->comment('Table concernée par l\'opération');

@@ -1,0 +1,228 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\TraitementResource\Pages;
+use App\Models\Traitement;
+use App\Models\Animal;
+use App\Models\EvenementSante;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Filament\Infolists;
+use Filament\Infolists\Infolist;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
+
+class TraitementResource extends Resource
+{
+    protected static ?string $model = Traitement::class;
+    protected static ?string $navigationIcon = 'heroicon-o-syringe';
+    protected static ?string $navigationGroup = 'Santé';
+    protected static ?int $navigationSort = 2;
+    protected static ?string $recordTitleAttribute = 'medicament';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Section::make('Informations Générales')
+                    ->schema([
+                        Forms\Components\Select::make('animal_id')
+                            ->relationship('animal', 'numero_identification')
+                            ->searchable()
+                            ->preload()
+                            ->label('Animal')
+                            ->required(),
+                        
+                        Forms\Components\Select::make('evenement_id')
+                            ->relationship('evenement', 'id', fn ($query) => $query->orderBy('date_evenement', 'desc'))
+                            ->searchable()
+                            ->label('Événement de Santé')
+                            ->hint('Optionnel : Lier à un diagnostic'),
+                        
+                        Forms\Components\DatePicker::make('date_debut')
+                            ->required()
+                            ->default(now())
+                            ->label('Date de début'),
+                        
+                        Forms\Components\TextInput::make('duree_jours')
+                            ->numeric()
+                            ->required()
+                            ->default(5)
+                            ->label('Durée (jours)'),
+                    ])->columns(2),
+
+                Forms\Components\Section::make('Médicament')
+                    ->schema([
+                        Forms\Components\TextInput::make('medicament')
+                            ->required()
+                            ->maxLength(200)
+                            ->label('Nom Commercial'),
+                        
+                        Forms\Components\TextInput::make('substance_active')
+                            ->maxLength(200)
+                            ->label('Substance Active'),
+                        
+                        Forms\Components\TextInput::make('lot_medicament')
+                            ->maxLength(50)
+                            ->label('N° Lot'),
+                        
+                        Forms\Components\DatePicker::make('date_expiration_medicament')
+                            ->label('Expiration Médicament'),
+                    ])->columns(2),
+
+                Forms\Components\Section::make('Posologie')
+                    ->schema([
+                        Forms\Components\TextInput::make('dosage')
+                            ->required()
+                            ->placeholder('Ex: 1ml/10kg')
+                            ->label('Dosage'),
+                        
+                        Forms\Components\Select::make('voie_administration')
+                            ->options([
+                                'orale' => 'Orale',
+                                'injectable_sc' => 'Injectable SC',
+                                'injectable_im' => 'Injectable IM',
+                                'injectable_iv' => 'Injectable IV',
+                                'locale' => 'Locale',
+                            ])
+                            ->required()
+                            ->label('Voie'),
+                        
+                        Forms\Components\TextInput::make('frequence')
+                            ->placeholder('Ex: 1 fois/jour')
+                            ->label('Fréquence'),
+                    ])->columns(3),
+
+                Forms\Components\Section::make('Délais d\'Attente (DAA/DAL)')
+                    ->description('Calcul automatique des dates de fin d'attente')
+                    ->schema([
+                        Forms\Components\TextInput::make('delai_attente_viande_jours')
+                            ->numeric()
+                            ->default(0)
+                            ->label('Viande (jours)'),
+                        
+                        Forms\Components\TextInput::make('delai_attente_lait_jours')
+                            ->numeric()
+                            ->default(0)
+                            ->label('Lait (jours)'),
+                        
+                        Forms\Components\Placeholder::make('fin_attente_viande')
+                            ->label('Fin Attente Viande')
+                            ->content(fn (Forms\Get $get): ?string => 
+                                $get('date_debut') && $get('duree_jours') && $get('delai_attente_viande_jours') 
+                                ? Carbon::parse($get('date_debut'))->addDays($get('duree_jours') + $get('delai_attente_viande_jours'))->format('d/m/Y')
+                                : '-'
+                            ),
+                        
+                        Forms\Components\Placeholder::make('fin_attente_lait')
+                            ->label('Fin Attente Lait')
+                            ->content(fn (Forms\Get $get): ?string => 
+                                $get('date_debut') && $get('duree_jours') && $get('delai_attente_lait_jours') 
+                                ? Carbon::parse($get('date_debut'))->addDays($get('duree_jours') + $get('delai_attente_lait_jours'))->format('d/m/Y')
+                                : '-'
+                            ),
+                    ])->columns(2),
+                
+                Forms\Components\Section::make('Coûts')
+                    ->schema([
+                        Forms\Components\TextInput::make('cout_eur')
+                            ->numeric()
+                            ->prefix('€')
+                            ->label('Coût Total'),
+                    ]),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('animal.numero_identification')
+                    ->searchable()
+                    ->sortable()
+                    ->label('Animal'),
+                
+                Tables\Columns\TextColumn::make('medicament')
+                    ->searchable()
+                    ->label('Médicament'),
+                
+                Tables\Columns\TextColumn::make('date_debut')
+                    ->date('d/m/Y')
+                    ->sortable()
+                    ->label('Début'),
+                
+                Tables\Columns\TextColumn::make('date_fin')
+                    ->date('d/m/Y')
+                    ->sortable()
+                    ->label('Fin Traitement'),
+                
+                Tables\Columns\IconColumn::make('delai_actif')
+                    ->boolean()
+                    ->getStateUsing(fn (Traitement $record): bool => 
+                        $record->fin_attente_viande >= now() || $record->fin_attente_lait >= now()
+                    )
+                    ->label('Délai Actif')
+                    ->tooltip('Délai d\'attente en cours'),
+                
+                Tables\Columns\TextColumn::make('cout_eur')
+                    ->money('EUR')
+                    ->label('Coût'),
+            ])
+            ->filters([
+                Tables\Filters\SelectFilter::make('animal')
+                    ->relationship('animal', 'numero_identification'),
+                Tables\Filters\TernaryFilter::make('delai_actif')
+                    ->label('Délai d\'attente actif')
+                    ->queries(
+                        true: fn (Builder $query) => $query->where('fin_attente_viande', '>=', now())->orWhere('fin_attente_lait', '>=', now()),
+                        false: fn (Builder $query) => $query->where('fin_attente_viande', '<', now())->where('fin_attente_lait', '<', now()),
+                    ),
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+    
+    public static function infolist(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                Infolists\Components\Section::make('Détails du Traitement')
+                    ->schema([
+                        Infolists\Components\TextEntry::make('animal.numero_identification'),
+                        Infolists\Components\TextEntry::make('medicament'),
+                        Infolists\Components\TextEntry::make('dosage'),
+                        Infolists\Components\TextEntry::make('date_debut')->date('d/m/Y'),
+                        Infolists\Components\TextEntry::make('date_fin')->date('d/m/Y'),
+                        Infolists\Components\TextEntry::make('fin_attente_viande')->date('d/m/Y')->label('Fin Attente Viande'),
+                        Infolists\Components\TextEntry::make('fin_attente_lait')->date('d/m/Y')->label('Fin Attente Lait'),
+                    ])->columns(3),
+            ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListTraitements::route('/'),
+            'create' => Pages\CreateTraitement::route('/create'),
+            'edit' => Pages\EditTraitement::route('/{record}/edit'),
+        ];
+    }
+    
+    // Scope automatique au tenant courant si configuré dans le Panel
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->where('tenant_id', auth()->user()->currentTenant->id);
+    }
+}

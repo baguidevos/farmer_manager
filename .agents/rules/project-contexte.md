@@ -185,13 +185,13 @@ Animal::all();
 
 ```php
 // Clés primaires
-$table->uuid('id')->primary();
+$table->id();
 
 // Foreign keys vers tenant
-$table->foreignUuid('tenant_id')->constrained('tenants')->cascadeOnDelete();
+$table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
 
 // Foreign keys vers users
-$table->foreignUuid('created_par')->nullable()->constrained('users')->nullOnDelete();
+$table->foreignId('created_par')->nullable()->constrained('users')->nullOnDelete();
 
 // Timestamps standards
 $table->timestamps();
@@ -360,7 +360,7 @@ class AnimalResource extends Resource
 {
     protected static ?string $model = Animal::class;
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
-    protected static ?string $navigationGroup = 'Gestion Animale';
+    \UnitEnum|string|null = 'Gestion Animale';
 
     // Filtrage par tenant automatique
     public static function getEloquentQuery(): Builder

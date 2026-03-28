@@ -1345,7 +1345,11 @@
             <a href="#pricing">Tarifs</a>
             <a href="#how-it-works">Comment ça marche</a>
             <a href="#faq">FAQ</a>
-            <a href="#" class="btn btn-secondary">Connexion</a>
+            @auth
+                <a href="{{ route('filament.app.home') }}" class="btn btn-secondary">Connexion</a>
+            @else
+                <a href="{{ route('filament.app.auth.login') }}" class="btn btn-secondary">Connexion</a>
+            @endauth
             <a href="#pricing" class="btn btn-primary">Essai gratuit</a>
         </nav>
     </div>
@@ -1353,8 +1357,8 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-video-container">
-            <video autoplay muted loop playsinline poster="./imgs/farm_silos.jpg">
-                <source src="./videos/hero_farm.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline poster="{{ asset('imgs/farm_silos.jpg') }}">
+                <source src="{{ asset('videos/hero_farm.mp4') }}" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
         </div>

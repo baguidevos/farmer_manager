@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Formule extends Model
 {
-    use HasUuid, BelongsToExploitation;
+
 
     protected $table = 'formules';
 
@@ -33,11 +33,11 @@ class Formule extends Model
     protected function casts(): array
     {
         return [
-            'proteines_pct'   => 'decimal:2',
-            'energie_mj'      => 'decimal:2',
-            'fibres_pct'      => 'decimal:2',
-            'calcium_g'       => 'decimal:2',
-            'phosphore_g'     => 'decimal:2',
+            'proteines_pct' => 'decimal:2',
+            'energie_mj' => 'decimal:2',
+            'fibres_pct' => 'decimal:2',
+            'calcium_g' => 'decimal:2',
+            'phosphore_g' => 'decimal:2',
             'cout_kg_calcule' => 'decimal:4',
         ];
     }
@@ -69,16 +69,22 @@ class Formule extends Model
     }
 
     // Scopes
-    public function scopeActive($query) { return $query->where('statut', 'active'); }
+    public function scopeActive($query)
+    {
+        return $query->where('statut', 'active');
+    }
 
     public function scopeEspece($query, string $espece)
     {
         return $query->where('espece_cible', $espece)
-                     ->orWhere('espece_cible', 'mixte');
+            ->orWhere('espece_cible', 'mixte');
     }
 
     // Helpers
-    public function isActive(): bool { return $this->statut === 'active'; }
+    public function isActive(): bool
+    {
+        return $this->statut === 'active';
+    }
 
     /**
      * Vérifie si tous les ingrédients sont en stock suffisant
@@ -93,9 +99,9 @@ class Formule extends Model
             $requis = $ingredient->quantite_kg * $quantiteKg / 100;
             $disponible = $ingredient->matiere->quantite_actuelle;
             $result[$ingredient->matiere->nom] = [
-                'requis'     => $requis,
+                'requis' => $requis,
                 'disponible' => $disponible,
-                'suffisant'  => $disponible >= $requis,
+                'suffisant' => $disponible >= $requis,
             ];
         }
         return $result;

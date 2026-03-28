@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class FormuleIngredient extends Model
 {
-    use HasUuid;
+
 
     protected $table = 'formules_ingredients';
     public $timestamps = false;
@@ -24,8 +24,8 @@ class FormuleIngredient extends Model
     protected function casts(): array
     {
         return [
-            'quantite_kg'  => 'decimal:3',
-            'pourcentage'  => 'decimal:2',
+            'quantite_kg' => 'decimal:3',
+            'pourcentage' => 'decimal:2',
         ];
     }
 

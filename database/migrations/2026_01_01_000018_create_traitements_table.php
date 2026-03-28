@@ -4,15 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('traitements', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
-            $table->foreignUuid('evenement_id')->constrained('evenements_sante')->cascadeOnDelete();
-            $table->foreignUuid('animal_id')->constrained('animaux')->cascadeOnDelete()
+            $table->id();
+            $table->foreignId('exploitation_id')->constrained('exploitations')->cascadeOnDelete();
+            $table->foreignId('evenement_id')->constrained('evenements_sante')->cascadeOnDelete();
+            $table->foreignId('animal_id')->constrained('animaux')->cascadeOnDelete()
                 ->comment('Dénormalisé pour éviter les jointures sur evenements_sante');
             $table->string('medicament', 200);
             $table->string('substance_active', 200)->nullable();
@@ -31,7 +30,7 @@ return new class extends Migration
             $table->string('lot_medicament', 50)->nullable();
             $table->date('date_expiration_medicament')->nullable();
             $table->decimal('cout_eur', 8, 2)->nullable();
-            $table->foreignUuid('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('enregistre_par')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('created_at')->useCurrent();
 
             $table->index('exploitation_id');
