@@ -29,6 +29,7 @@ class TraitementForm
                         Select::make('evenement_id')
                             ->relationship('evenement', 'id', fn ($query) => $query->orderBy('date_evenement', 'desc'))
                             ->searchable()
+                            ->preload()
                             ->label('Événement de Santé')
                             ->hint('Optionnel : Lier à un diagnostic'),
 
