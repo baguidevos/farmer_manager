@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Animals\Schemas;
 
+use App\Models\Animal;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -13,6 +14,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Str;
 
 class AnimalForm
 {
@@ -149,6 +151,13 @@ class AnimalForm
                                                     'vente' => 'Vente',
                                                 ])->required(),
                                             ])
+                                            ->createOptionUsing(function (array $data) {
+                                                $data['exploitation_id'] = auth()->user()?->currentExploitation->id;
+                                                // $data['numero_exploitation'] = (string) Str::uuid();
+
+                                                // dd($data);
+                                                return \App\Models\Lot::create($data)->id;
+                                            })
                                             ->nullable(),
 
                                         TextInput::make('metadata->enclos')
@@ -288,9 +297,11 @@ class AnimalForm
             'porcin' => 'POR',
         ];
 
+
+
         if (isset($prefixes[$espece])) {
             $year = now()->year;
-            $nextSeq = static::getModel()::where('espece', $espece)
+            $nextSeq = Animal::where('espece', $espece)
                 ->whereYear('created_at', $year)
                 ->count() + 1;
 
@@ -298,5 +309,5 @@ class AnimalForm
         }
     }
 
-   
+
 }

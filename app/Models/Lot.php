@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 class Lot extends Model
 {
 
+    use BelongsToExploitation, HasUuid;
 
     protected $table = 'lots';
 

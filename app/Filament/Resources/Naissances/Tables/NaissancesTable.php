@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Naissances\Tables;
 
 use App\Filament\Resources\Animals\AnimalResource;
 use App\Models\Animal;
+use App\Models\Naissance;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -95,6 +96,33 @@ class NaissancesTable
                     })
                     ->sortable(),
 
+                TextColumn::make('numero_portee')
+                    ->label('Portée')
+                    ->badge()
+                    ->color('gray')
+                    ->copyable()
+                    ->copyMessage('Numéro de portée copié')
+                    ->tooltip('Cliquez pour copier le numéro de portée')
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
+
+                TextColumn::make('autres_petits_portee')
+                    ->label('Fratrie')
+                    ->badge()
+                    ->color('info')
+                    ->formatStateUsing(
+                        fn($record): string =>
+                        $record->numero_portee
+                        ? '+' . Naissance::where('numero_portee', $record->numero_portee)->where('id', '!=', $record->id)->count()
+                        : '0'
+                    )
+                    ->tooltip(
+                        fn($record) => $record->numero_portee
+                        ? 'Nombre de petits dans la même portée (hors cet animal)'
+                        : 'Pas de portée multiple'
+                    )
+                    ->toggleable(),
+
                 IconColumn::make('assistance_requise')
                     ->label('Assistance')
                     ->boolean()
@@ -159,6 +187,23 @@ class NaissancesTable
                             ->when($data['from'], fn($q, $date) => $q->whereDate('date_naissance', '>=', $date))
                             ->when($data['until'], fn($q, $date) => $q->whereDate('date_naissance', '<=', $date));
                     }),
+
+                Filter::make('naissances_multiples')
+                    ->label('Naissances multiples')
+                    ->query(
+                        fn(Builder $query): Builder =>
+                        $query->where('type_mise_bas', '!=', 'simple')
+                    ),
+
+                Filter::make('numero_portee')
+                    ->label('Numéro de portée')
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query->when(
+                            $data['query'],
+                            fn($q, $portee) => $q->where('numero_portee', $portee)
+                        );
+                    })
+                    ->indicator('Numéro de portée'),
             ])
             ->filtersFormColumns(2)
             ->defaultSort('date_naissance', 'desc')
@@ -207,24 +252,37 @@ class NaissancesTable
 
     protected static function creerAnimal($naissance): void
     {
-        // Création automatique de la fiche animal
-        $animal = new Animal();
-        $animal->mere_id = $naissance->mere_id;
-        $animal->pere_id = $naissance->pere_id;
-        $animal->date_naissance = $naissance->date_naissance;
-        $animal->poids_actuel_kg = $naissance->poids_naissance_kg;
-        $animal->sexe = $naissance->sexe;
-        $animal->espece = $naissance->mere->espece;
-        $animal->etat_sante = match ($naissance->etat_sante_naissance) {
-            5, 4 => 'bon',
-            3 => 'correct',
-            2 => 'faible',
-            1 => 'malade',
-            default => 'bon',
-        };
-        $animal->save();
+        // Récupérer tous les petits de la même portée
+        $naissancesPortee = Naissance::where('numero_portee', $naissance->numero_portee)
+            ->where('petit_id', null) // Seulement ceux sans fiche animal
+            ->get();
 
-        $naissance->petit_id = $animal->id;
-        $naissance->save();
+        // Si aucune autre naissance sans fiche, utiliser la naissance actuelle
+        if ($naissancesPortee->isEmpty()) {
+            $naissancesPortee = collect([$naissance]);
+        }
+
+        foreach ($naissancesPortee as $n) {
+            $animal = new Animal();
+            $animal->exploitation_id = $n->exploitation_id;
+            $animal->mere_id = $n->mere_id;
+            $animal->pere_id = $n->pere_id;
+            $animal->date_naissance = $n->date_naissance;
+            $animal->poids_actuel_kg = $n->poids_naissance_kg;
+            $animal->sexe = $n->sexe;
+            $animal->espece = $n->mere->espece;
+            $animal->etat_sante = match ($n->etat_sante_naissance) {
+                5, 4 => 'bon',
+                3 => 'correct',
+                2 => 'faible',
+                1 => 'malade',
+                0 => 'decede',
+                default => 'bon',
+            };
+            $animal->save();
+
+            $n->petit_id = $animal->id;
+            $n->save();
+        }
     }
 }

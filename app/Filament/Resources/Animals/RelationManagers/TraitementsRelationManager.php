@@ -12,6 +12,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -25,7 +26,7 @@ class TraitementsRelationManager extends RelationManager
 
     protected static ?string $title = 'Traitements';
 
-    protected static \BackedEnum|string|null $icon = HeroIcon::Bold;
+    protected static \BackedEnum|string|null $icon = Heroicon::Bold;
 
     public function form(Schema $schema): Schema
     {

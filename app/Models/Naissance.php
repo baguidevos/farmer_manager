@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Naissance extends Model
 {
 
+    use BelongsToExploitation;
+
 
     protected $table = 'naissances';
     public $timestamps = false;
@@ -19,6 +21,7 @@ class Naissance extends Model
         'mere_id',
         'pere_id',
         'petit_id',
+        'numero_portee',
         'date_naissance',
         'poids_naissance_kg',
         'sexe',
@@ -57,5 +60,24 @@ class Naissance extends Model
     public function enregistrePar(): BelongsTo
     {
         return $this->belongsTo(User::class, 'enregistre_par');
+    }
+
+    public function lot(): BelongsTo
+    {
+        return $this->belongsTo(Lot::class);
+    }
+
+    /**
+     * Autres naissances de la même portée (pour les naissances multiples)
+     */
+    public function autresNaissancesPortee()
+    {
+        if (!$this->numero_portee) {
+            return collect();
+        }
+
+        return Naissance::where('numero_portee', $this->numero_portee)
+            ->where('id', '!=', $this->id)
+            ->get();
     }
 }

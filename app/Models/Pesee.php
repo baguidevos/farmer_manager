@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pesee extends Model
 {
-
-
     protected $table = 'pesees';
     public $timestamps = false;
     const CREATED_AT = 'created_at';

@@ -24,6 +24,7 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
+use stdClass;
 
 class ViewAnimalDetail extends ViewRecord
 {
@@ -313,7 +314,8 @@ class ViewAnimalDetail extends ViewRecord
                 'description' => "{$d->quantite_kg} kg - {$d->lotAliment?->formule?->nom}",
                 'icon' => 'heroicon-o-circle-stack',
                 'color' => 'primary',
-            ]);
+            ])
+            ->all();
 
         // Événements santé
         $sante = EvenementSante::where('animal_id', $animal->id)
@@ -334,7 +336,8 @@ class ViewAnimalDetail extends ViewRecord
                 'description' => $e->description,
                 'icon' => 'heroicon-o-heart',
                 'color' => 'danger',
-            ]);
+            ])
+            ->all();
 
         // Pesées
         $pesees = Pesee::where('animal_id', $animal->id)
@@ -348,36 +351,40 @@ class ViewAnimalDetail extends ViewRecord
                 'description' => "{$p->poids_kg} kg" . ($p->note_gmq ? " (GMQ: {$p->note_gmq} kg/j)" : ""),
                 'icon' => 'heroicon-o-scale',
                 'color' => 'success',
-            ]);
+            ])
+            ->all();
 
         // Fusionner et trier par date
-        $all = $distributions->merge($sante)->merge($pesees);
+        $all = array_merge($distributions, $sante, $pesees);
 
         // Ajouter acquisition
         if ($animal->date_acquisition) {
-            $all->push([
+            $all[] = [
                 'date' => $animal->date_acquisition,
                 'type' => 'acquisition',
                 'label' => 'Acquisition',
                 'description' => "Arrivé de {$animal->origine}" . ($animal->prix_acquisition_eur ? " - Prix: {$animal->prix_acquisition_eur} €" : ""),
                 'icon' => 'heroicon-o-truck',
                 'color' => 'info',
-            ]);
+            ];
         }
 
         // Ajouter naissance
         if ($animal->date_naissance) {
-            $all->push([
+            $all[] = [
                 'date' => $animal->date_naissance,
                 'type' => 'naissance',
                 'label' => 'Naissance',
                 'description' => "Né(e) dans l'exploitation",
                 'icon' => 'heroicon-o-heart',
                 'color' => 'pink',
-            ]);
+            ];
         }
 
-        return $all->sortByDesc('date')->take($limit)->values()->toArray();
+        // Trier par date et limiter
+        usort($all, fn($a, $b) => $b['date'] <=> $a['date']);
+
+        return array_values(array_slice($all, 0, $limit));
     }
 
     protected function getEvolutionPoids(Animal $animal): array

@@ -6,16 +6,19 @@ use App\Models\Concerns\{HasUuid, BelongsToExploitation};
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 use Illuminate\Database\Eloquent\Builder;
+use Str;
 
 class Animal extends Model
 {
 
+    use HasUuid;
 
     protected $table = 'animaux';
 
     protected $fillable = [
         'exploitation_id',
         'lot_id',
+        'numero_identification_uuid',
         'numero_identification',
         'numero_officiel',
         'nom',
@@ -54,6 +57,14 @@ class Animal extends Model
     public function exploitation(): BelongsTo
     {
         return $this->belongsTo(Exploitation::class);
+    }
+
+
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->numero_identification_uuid = (string) Str::uuid();
+        });
     }
 
     public function lot(): BelongsTo

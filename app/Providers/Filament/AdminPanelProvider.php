@@ -56,6 +56,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->maxContentWidth(Width::Full)
+            ->viteTheme('resources/css/filament/app/theme.css')
             ->favicon(asset('favicon.svg'))
             ->brandLogo(asset('logo.png'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
