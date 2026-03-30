@@ -5,87 +5,123 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - 2026-03-30
 
 ### Added
-- **Page de détail des traitements** (2026-03-30)
-  - Vue personnalisée avec 4 tabs : Résumé, Suivis, Délais d'attente, Événement
-  - Affichage de la progression du traitement (% et barre de progression)
-  - Grille visuelle des administrations (J1, J2, J3...) avec statut
-  - Délais d'attente viande/lait avec alertes et compte à rebours
-  - Informations sur l'animal traité avec lien vers sa fiche
-  - Lien vers l'événement de santé associé
-  - Statut dynamique (en cours, terminé, incomplet)
-  - Jours restants avant fin de traitement
-  - Fichiers : `ViewTraitement.php`, `view-traitement.blade.php`
-
-- **Page de détail des événements de santé** (2026-03-30)
-  - Vue personnalisée avec 4 tabs : Résumé, Traitements, Suivis, Vaccinations
-  - Affichage des informations cliniques (symptômes, diagnostic, description)
-  - Grille visuelle de suivi des administrations (J1, J2, J3...)
-  - Tableau des vaccinations avec gestion des rappels
-  - Calcul automatique du coût total de l'événement
-  - Badges de statut dynamiques (ouvert, en_cours, resolu, chronique)
-  - Icônes dynamiques selon le type d'événement
-  - Alertes pour les délais d'attente viande/lait actifs
-  - Documentation complète dans `docs/sante_animale.md`
+- **Module Alimentation - Vues enrichies** (2026-03-30)
+  - **Lot Aliment** :
+    - Widget `LotAlimentStatsWidget` avec 4 statistiques (quantité préparée, restante, consommation, distributions)
+    - Page `ViewLotAliment` avec actions : Distribuer, Dupliquer, Historique
+    - Infolist avec 7 sections : Informations, Quantités, Composition, Coûts, Distributions, Mouvements, Gestion
+    - Taux de consommation calculé et affiché avec code couleur
+    - Liens vers formule, distributions, mouvements de stock
   
-- **Gestion des naissances multiples** (2026-03-29)
-  - Champ `numero_portee` pour regrouper les petits d'une même portée
-  - `Repeater` dans le formulaire pour ajouter dynamiquement 1 à 10 petits
-  - Création automatique des fiches animaux pour tous les petits de la portée
-  - Colonnes "Portée" et "Fratrie" dans le tableau des naissances
-  - Filtres "Naissances multiples" et "Numéro de portée"
-  - Affichage des informations de la mère (âge, espèce, nombre de mises-bas, dernière naissance)
-  - Validation du poids de naissance selon l'espèce (bovin, caprin, ovin, porcin, volaille)
-  - Détection de consanguinité (parents communs)
-  - Type de mise-bas mis à jour automatiquement selon le nombre de petits
+  - **Distribution** :
+    - Widget `DistributionStatsWidget` avec 4 statistiques (quantité distribuée, par animal, stock restant, type)
+    - Page `ViewDistribution` avec actions : Modifier, Voir lot aliment, Voir destinataire
+    - Infolist avec 6 sections : Informations, Quantités, Notes, Détails lot, Contexte
+    - Calcul automatique du stock après distribution
+    - Liens vers animal ou lot destinataire
+  
+  - **Matière Première** :
+    - Widget `MatierePremiereStatsWidget` avec 4 statistiques (stock, seuil, jours, CMP)
+    - Page `ViewMatierePremiere` avec actions : Entrée/Sortie stock, Historique
+    - Infolist avec 6 sections : Général, Stock, Économique, Fournisseur, Gestion, Mouvements
+    - Calcul des jours de stock restants (basé sur moyenne 30 jours)
+    - Historique des 10 derniers mouvements avec liens
+  
+  - **Formule Alimentaire** :
+    - Widget `FormuleStatsWidget` avec 4 statistiques (ingrédients, coût/kg, lots produits, statut)
+    - Page `ViewFormule` avec actions : Produire un lot, Dupliquer, Historique
+    - Infolist avec 10 sections : Général, Espèce, Nutrition, Minéraux, Ingrédients, Coûts, Historique
+    - Vérification automatique total = 100 kg
+    - Calcul automatique du coût basé sur les ingrédients
+  
+  - **Mouvement de Stock** :
+    - Widget `MouvementStockStatsWidget` avec 4 statistiques (type, quantité, coût, date)
+    - Page `ViewMouvementStock` avec actions : Modifier, Voir matière, Voir lot
+    - Infolist avec 4 sections : Informations, Contexte, Impact Stock, Audit
+    - Calcul automatique stock avant/après mouvement
+    - État du stock dynamique (OK/Alerte/Critique)
 
-- **Multi-tenancy Exploitation** (2026-03-28)
-  - Created `BelongsToExploitation` trait to handle multi-tenancy scoping
-  - Added `current_exploitation_id` to `User` model for active farm tracking
-  - Created `SyncCurrentExploitation` middleware to synchronize active exploitation with user profile
-  - Added `2026_01_01_000032_add_circular_foreign_keys.php` to handle deferred circular constraints
-  - Created `ExploitationMember` model and migration for many-to-many relationship between Users and Exploitations
+- **Documentation Alimentation** (2026-03-30)
+  - `docs/alimentation_mapping.md` : Mapping technique complet du module
+  - `docs/alimentation_dco.md` : Dossier de Conception Détaillée
+  - 6 entités documentées avec attributs, relations, règles métier
+  - 5 algorithmes de traitements détaillés
+  - Workflows métier : création formule, production lot, distribution, gestion stock
 
-- **UI/UX Improvements** (2026-03-27)
-  - Nouvelle page de détail animal avec tabs (Identité, Santé, Poids, Alimentation, Reproduction, Historique)
-  - Design amélioré avec en-tête dégradé et cartes avec ombres
-  - Timeline horizontale pour l'historique complet
-  - Graphique d'évolution du poids avec Chart.js
-  - Placeholders dynamiques selon le sexe dans les formulaires
+- **Gestion automatique des références** (2026-03-30)
+  - Génération auto des références Lot Aliment (LA-YYYYMMDD-NNN)
+  - Incrémentation automatique du numéro séquentiel
+  - Référence unique par exploitation et par jour
+
+- **Gestion automatique des stocks** (2026-03-30)
+  - Décrémentation automatique des matières premières lors de la production
+  - Création des mouvements de stock associés
+  - Transactions DB pour garantir l'intégrité des données
+  - Calcul du CMP (Coût Moyen Pondéré) à chaque entrée
+
+- **Champs calculés automatiquement** (2026-03-30)
+  - `pourcentage` dans formules_ingredients (basé sur quantite_kg)
+  - `cout_kg_calcule` dans formules (basé sur ingrédients × CMP)
+  - `cout_total_eur` dans lots_aliment (quantité × coût/kg)
+  - `quantite_restante_kg` initialisé à `quantite_preparee_kg`
 
 ### Changed
-- **NaissanceForm** : Formulaire refactorisé avec sections dynamiques pour naissances multiples (2026-03-29)
-- **CreateNaissance** : Gestion de création multiple avec transaction et notifications (2026-03-29)
-- **NaissancesTable** : Action `creerAnimal` mise à jour pour créer tous les petits d'une portée (2026-03-29)
-- **Architectural Migration**: Refactored the entire multi-tenancy system from `Tenant` to `Exploitation` (2026-03-28)
-  - Renamed all `tenant_id` columns to `exploitation_id` across 31+ database migrations
-  - Updated all domain models (Animal, Lot, Vaccination, etc.) to use `BelongsToExploitation`
-  - Refactored Filament Admin Panel to use `Exploitation` as the tenant model
-  - Renamed `sessions` table to `jwt_sessions` to avoid conflicts with Laravel defaults
-  - Updated `Session` model and `SessionObserver` to support the new `Exploitation` architecture
-  - Consolidated `Tenant` attributes into the `Exploitation` model
-- Updated TailwindCSS from v4.0.0 to v4.2.2 (2026-03-27)
-- Added Vite theme configuration for Filament (`resources/css/filament/app/theme.css`) (2026-03-27)
-- Auto-génération du `numero_identification` pour les animaux (BOV-2026-0001, CAP-2026-0001, etc.) (2026-03-27)
+- **FormuleForm** : Calcul automatique du pourcentage et du coût (2026-03-30)
+  - `mutateRelationshipDataBeforeCreateUsing` pour calculer pourcentage
+  - `mutateRelationshipDataBeforeSaveUsing` pour mise à jour
+  - Validation visuelle : total doit égaler 100 kg
+  - Placeholder avec code couleur (✅/⚠️)
 
-### Removed
-- Deleted the `Tenant` model and its associated migrations (2026-03-28)
-- Purged all legacy `tenant_id` and `Tenant` references from the codebase (2026-03-28)
+- **CreateFormule & EditFormule** : Calcul du coût automatique (2026-03-30)
+  - `mutateFormDataBeforeCreate/Save` pour calculer `cout_kg_calcule`
+  - Formule : Σ(quantité × CMP matière) / 100
+
+- **CreateLotAliment** : Production avec gestion de stock (2026-03-30)
+  - `handleRecordCreation` avec transaction DB
+  - Création des mouvements de sortie pour chaque ingrédient
+  - Décrémentation du stock des matières premières
+  - Calcul automatique du coût total
+
+- **MatierePremiereInfolist** : Refonte complète (2026-03-30)
+  - Remplacement des Stat par TextEntry formatés
+  - Utilisation de `lastMouvements` accessor
+  - Sections organisées avec icônes et couleurs
+
+- **LotAlimentInfolist** : Refonte complète (2026-03-30)
+  - 7 sections thématiques avec icônes
+  - RepeatableEntry pour ingrédients et distributions
+  - Calcul du taux de consommation
+  - Liens vers toutes les ressources liées
+
+- **DistributionInfolist** : Refonte complète (2026-03-30)
+  - 6 sections avec informations contextuelles
+  - Calcul du stock après distribution
+  - Formatage personnalisé des quantités
+
+- **FormuleInfolist** : Refonte complète (2026-03-30)
+  - 10 sections détaillées
+  - Composition complète avec totaux
+  - Historique des lots produits
+  - Coût pour 100 kg calculé
 
 ### Fixed
-- **Scope global sur TraitementResource** (2026-03-30)
-  - Correction du filtre `exploitation_id` dans `getEloquentQuery()`
-  - Les traitements étaient filtrés mais pas visibles dans la table
-  - Fichier modifié : `TraitementResource.php`
-- **animal_id et dates calculées pour traitements/vaccinations** (2026-03-30)
-  - Correction de l'erreur SQL `Field 'animal_id' doesn't have a default value`
-  - Ajout de `mutateRelationshipDataBeforeCreateUsing` sur le Repeater des traitements
-  - Ajout de `mutateRelationshipDataBeforeSaveUsing` sur le Repeater des traitements
-  - Ajout de `mutateRelationshipDataBeforeCreateUsing` sur le Repeater des vaccinations
-  - Ajout de `mutateRelationshipDataBeforeSaveUsing` sur le Repeater des vaccinations
-  - Calcul automatique de `date_fin` (date_debut + duree_jours)
-  - Calcul automatique de `fin_attente_viande` et `fin_attente_lait`
-  - Calcul automatique de `fin_attente` pour les vaccinations
-  - Propagation automatique de `animal_id` depuis le formulaire parent
-  - Fichiers modifiés : `EvenementSanteForm.php`, `CreateEvenementSante.php`, `EditEvenementSante.php`
-- Correction de la méthode `getHistoriqueComplet()` (utilisation de `array_merge()` au lieu de `merge()` sur Collection) (2026-03-30)
-- Fix `Heroicon` typo in `TraitementsRelationManager` (`HeroIcon::Bold` → `Heroicon::Bold`) (2026-03-27)
+- **Field 'pourcentage' doesn't have a default value** (2026-03-30)
+  - Migration modifiée : ajout de `->default(0)` sur `pourcentage`
+  - Formulaire : `dehydrated(true)` au lieu de `false`
+  - Calcul automatique avant sauvegarde
+
+- **Field 'quantite_restante_kg' doesn't have a default value** (2026-03-30)
+  - Migration créée : valeur par défaut à 0
+  - `CreateLotAliment` : initialisation à `quantite_preparee_kg`
+
+- **Référence Lot Aliment non générée** (2026-03-30)
+  - `mutateFormDataBeforeCreate` : appel de `LotAliment::generateReference()`
+  - Méthode corrigée pour utiliser `created_at` au lieu de `date_preparation`
+
+### Removed
+- Champs `dehydrated(false)` inutiles dans les formulaires (2026-03-30)
+- Calculs côté client remplacés par des calculs serveur
+
+---
+
+## [3.2.0] - 2026-03-29

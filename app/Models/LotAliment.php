@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class LotAliment extends Model
 {
+    use BelongsToExploitation;
 
 
     protected $table = 'lots_aliment';
@@ -93,9 +94,10 @@ class LotAliment extends Model
     public static function generateReference(string $exploitationId): string
     {
         $date = now()->format('Ymd');
-        $seq = static::withoutGlobalScope('exploitation')
-            ->where('exploitation_id', $exploitationId)
-            ->whereDate('date_preparation', now()->toDateString())
+
+        // Compter les lots créés aujourd'hui pour cette exploitation
+        $seq = static::where('exploitation_id', $exploitationId)
+            ->whereDate('created_at', now()->toDateString())
             ->count() + 1;
 
         return "LA-{$date}-" . str_pad($seq, 3, '0', STR_PAD_LEFT);

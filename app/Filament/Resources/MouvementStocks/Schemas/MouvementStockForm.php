@@ -27,6 +27,7 @@ class MouvementStockForm
                     ->components([
                         Select::make('matiere_id')
                             ->label('Matière première')
+                            ->default(fn() => request()->input('matiere_id') ?? null)
                             ->relationship('matiere', 'nom')
                             ->searchable()
                             ->preload()
@@ -47,7 +48,15 @@ class MouvementStockForm
                                 'ajustement' => '🔧 Ajustement (inventaire)',
                                 'perte' => '⚠️ Perte (avarie, périmé)',
                             ])
-                            ->default('entree')
+                            ->default(
+                                match (request()->input('type')) {
+                                    'entree' => 'entree',
+                                    'sortie' => 'sortie',
+                                    'ajustement' => 'ajustement',
+                                    'perte' => 'perte',
+                                    default => 'entree',
+                                }
+                            )
                             ->live(),
 
                         DateTimePicker::make('date_mouvement')

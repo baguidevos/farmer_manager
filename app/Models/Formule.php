@@ -24,6 +24,7 @@ class Formule extends Model
         'calcium_g',
         'phosphore_g',
         'cout_kg_calcule',
+        'cout_kg_manuel',
         'statut',
         'version',
         'formule_parent_id',
@@ -39,6 +40,7 @@ class Formule extends Model
             'calcium_g' => 'decimal:2',
             'phosphore_g' => 'decimal:2',
             'cout_kg_calcule' => 'decimal:4',
+            'cout_kg_manuel' => 'decimal:4',
         ];
     }
 

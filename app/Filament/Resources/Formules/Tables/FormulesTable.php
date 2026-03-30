@@ -68,7 +68,7 @@ class FormulesTable
 
                 TextColumn::make('cout_kg_calcule')
                     ->label('Coût/kg')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(),
 

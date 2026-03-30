@@ -66,13 +66,13 @@ class MouvementStocksTable
 
                 TextColumn::make('cout_unitaire_eur')
                     ->label('Coût unitaire')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('cout_total_eur')
                     ->label('Coût total')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(),
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Distributions\Schemas;
 
+use App\Models\Lot;
 use App\Models\LotAliment;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Placeholder;
@@ -25,6 +26,7 @@ class DistributionForm
                     ->schema([
                         Select::make('lot_aliment_id')
                             ->label('Lot d\'aliment')
+                            ->default(fn() => request()->input('lot_aliment_id') ?? null)
                             ->relationship('lotAliment', 'reference', fn ($query) => 
                                 $query->where('quantite_restante_kg', '>', 0)
                             )
@@ -54,6 +56,10 @@ class DistributionForm
                             ->label('Lot d\'animaux')
                             ->relationship('lot', 'nom')
                             ->searchable()
+                            ->afterStateUpdated(fn (Set $set, ?string $state) => 
+                                $set('nombre_animaux', Lot::find($state)?->animaux()->count())
+                            )
+                            ->live()
                             ->preload()
                             ->visible(fn (Get $get) => $get('destinataire_type') === 'lot')
                             ->required(fn (Get $get) => $get('destinataire_type') === 'lot'),
@@ -96,8 +102,7 @@ class DistributionForm
                             ->numeric()
                             ->minValue(1)
                             ->maxValue(10000)
-                            ->visible(fn (Get $get) => $get('destinataire_type') === 'lot')
-                            ->live(),
+                            ->visible(fn (Get $get) => $get('destinataire_type') === 'lot'),
 
                         TextInput::make('quantite_par_animal_kg')
                             ->label('Quantité par animal')

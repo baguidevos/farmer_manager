@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 class MatierePremiere extends Model
 {
 
+    use BelongsToExploitation;
+
 
     protected $table = 'matieres_premieres';
 
@@ -59,6 +61,15 @@ class MatierePremiere extends Model
     public function formulesIngredients(): HasMany
     {
         return $this->hasMany(FormuleIngredient::class, 'matiere_id');
+    }
+
+    // Accessors
+    public function getLastMouvementsAttribute()
+    {
+        return $this->mouvements()
+            ->orderBy('date_mouvement', 'desc')
+            ->limit(10)
+            ->get();
     }
 
     // Scopes

@@ -13,7 +13,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Forms; 
+use Filament\Forms;
 use Filament\Tables;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -37,8 +37,8 @@ class LotAlimentsTable
                     ->label('Formule')
                     ->searchable()
                     ->sortable()
-                    ->description(fn ($record) => $record->formule?->espece_cible)
-                    ->url(fn ($record) => FormuleResource::getUrl('view', ['record' => $record->formule])),
+                    ->description(fn($record) => $record->formule?->espece_cible)
+                    ->url(fn($record) => FormuleResource::getUrl('view', ['record' => $record->formule])),
 
                 Tables\Columns\TextColumn::make('quantite_preparee_kg')
                     ->label('Préparé')
@@ -51,16 +51,18 @@ class LotAlimentsTable
                     ->numeric()
                     ->suffix(' kg')
                     ->sortable()
-                    ->color(fn ($record) => 
+                    ->color(
+                        fn($record) =>
                         $record->quantite_restante_kg < 50 ? 'danger' : 'success'
                     ),
 
                 Tables\Columns\TextColumn::make('taux_consommation')
                     ->label('Consommation')
-                    ->getStateUsing(fn ($record) => 
-                        $record->quantite_preparee_kg > 0 
-                            ? round((($record->quantite_preparee_kg - $record->quantite_restante_kg) / $record->quantite_preparee_kg) * 100, 1) . '%' 
-                            : '0%'
+                    ->getStateUsing(
+                        fn($record) =>
+                        $record->quantite_preparee_kg > 0
+                        ? round((($record->quantite_preparee_kg - $record->quantite_restante_kg) / $record->quantite_preparee_kg) * 100, 1) . '%'
+                        : '0%'
                     )
                     ->toggleable(),
 
@@ -79,7 +81,7 @@ class LotAlimentsTable
 
                 Tables\Columns\TextColumn::make('cout_total_eur')
                     ->label('Coût total')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
@@ -126,14 +128,14 @@ class LotAlimentsTable
 
                 EditAction::make()
                     ->tooltip('Modifier')
-                    ->visible(fn ($record) => $record->quantite_restante_kg == $record->quantite_preparee_kg),
+                    ->visible(fn($record) => $record->quantite_restante_kg == $record->quantite_preparee_kg),
 
                 Action::make('distribuer')
                     ->label('Distribuer')
                     ->icon('heroicon-o-truck')
                     ->color('success')
-                    ->visible(fn ($record) => $record->quantite_restante_kg > 0)
-                    ->url(fn ($record) => DistributionResource::getUrl('create', ['lot_aliment_id' => $record->id])),
+                    ->visible(fn($record) => $record->quantite_restante_kg > 0)
+                    ->url(fn($record) => DistributionResource::getUrl('create', ['lot_aliment_id' => $record->id])),
 
                 Action::make('ajuster_stock')
                     ->label('Ajuster stock')
@@ -152,12 +154,12 @@ class LotAlimentsTable
                             ->rows(2)
                             ->required(),
                     ])
-                    ->action(fn ($record, $data) => self::ajusterStock($record, $data)),
+                    ->action(fn($record, $data) => self::ajusterStock($record, $data)),
 
                 DeleteAction::make()
                     ->label('Supprimer')
                     ->color('danger')
-                    ->visible(fn ($record) => $record->quantite_restante_kg == $record->quantite_preparee_kg)
+                    ->visible(fn($record) => $record->quantite_restante_kg == $record->quantite_preparee_kg)
                     ->requiresConfirmation(),
             ])
             ->bulkActions([
@@ -182,7 +184,7 @@ class LotAlimentsTable
             ]);
     }
 
-  protected static function ajusterStock($record, $data): void
+    protected static function ajusterStock($record, $data): void
     {
         $ancienStock = $record->quantite_restante_kg;
         $nouveauStock = $data['quantite_restante_kg'];
@@ -201,5 +203,5 @@ class LotAlimentsTable
             'enregistre_par' => auth()->id(),
         ]);
     }
-    
+
 }

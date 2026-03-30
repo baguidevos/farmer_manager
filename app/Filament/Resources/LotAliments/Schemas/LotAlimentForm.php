@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Request;
 
 class LotAlimentForm
 {
@@ -32,6 +33,7 @@ class LotAlimentForm
                                 fn($query) =>
                                 $query->where('statut', 'active')
                             )
+                            ->default(fn() => request()->input('formule_id'))
                             ->searchable()
                             ->preload()
                             ->required()
@@ -60,7 +62,8 @@ class LotAlimentForm
                             ->maxLength(30)
                             ->placeholder('LA-20260320-001')
                             ->disabled()
-                            ->dehydrated(false),
+                            ->dehydrated(true)
+                            ->hiddenOn('create'),
 
                         Select::make('emplacement')
                             ->label('Emplacement de stockage')

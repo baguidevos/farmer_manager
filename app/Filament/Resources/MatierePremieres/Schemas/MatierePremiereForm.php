@@ -77,7 +77,7 @@ class MatierePremiereForm
                             ->label('Seuil d\'alerte (quantité)')
                             ->numeric()
                             ->minValue(0)
-                            ->maxValue(99999.999)
+                            ->maxValue(999999.999)
                             ->suffix(fn ($record) => $record?->unite_mesure ?? 'kg')
                             ->helperText('Alerte quand le stock descend en dessous'),
 
@@ -97,8 +97,8 @@ class MatierePremiereForm
                             ->label('Coût unitaire')
                             ->numeric()
                             ->minValue(0)
-                            ->maxValue(9999.9999)
-                            ->prefix('€')
+                            ->maxValue(999999.9999)
+                            ->prefix('FCFA')
                             ->suffix('/kg')
                             ->step(0.0001),
 
@@ -106,8 +106,9 @@ class MatierePremiereForm
                             ->label('Coût moyen pondéré')
                             ->numeric()
                             ->minValue(0)
-                            ->maxValue(9999.9999)
-                            ->prefix('€')
+                            ->maxValue(999999.9999)
+                            ->prefix('FCFA')
+                            ->prefixIconColor('primary')
                             ->suffix('/kg')
                             ->disabled()
                             ->helperText('Calculé automatiquement'),
