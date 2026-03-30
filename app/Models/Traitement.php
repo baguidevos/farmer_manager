@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 
 class Traitement extends Model
 {
+    use BelongsToExploitation;
 
 
     protected $table = 'traitements';

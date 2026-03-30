@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Vaccination extends Model
 {
+    use BelongsToExploitation;
 
 
     protected $table = 'vaccinations';

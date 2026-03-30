@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\EvenementSantes\Schemas;
 
 use App\Models\Animal;
+use App\Models\EvenementSante;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -17,6 +18,8 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class EvenementSanteForm
 {
@@ -234,7 +237,45 @@ class EvenementSanteForm
                                             ])
                                             ->columns(3)
                                             ->addActionLabel('Ajouter un traitement')
-                                            ->collapsible(),
+                                            ->collapsible()
+                                            ->mutateRelationshipDataBeforeCreateUsing(function (array $data, $livewire): array {
+                                                // Récupérer l'animal_id depuis le formulaire parent
+                                                $animalId = $livewire->data['animal_id'] ?? null;
+
+                                                // Calculer date_fin automatiquement
+                                                $dateDebut = $data['date_debut'] ?? now();
+                                                $dureeJours = $data['duree_jours'] ?? 0;
+                                                $delaiAttenteViande = $data['delai_attente_viande_jours'] ?? 0;
+                                                $delaiAttenteLait = $data['delai_attente_lait_jours'] ?? 0;
+
+                                                $dateFin = Carbon::parse($dateDebut)->addDays($dureeJours);
+                                                $finAttenteViande = $dateFin->copy()->addDays($delaiAttenteViande);
+                                                $finAttenteLait = $dateFin->copy()->addDays($delaiAttenteLait);
+
+                                                return array_merge($data, [
+                                                    'animal_id' => $animalId,
+                                                    'date_fin' => $dateFin,
+                                                    'fin_attente_viande' => $finAttenteViande,
+                                                    'fin_attente_lait' => $finAttenteLait,
+                                                ]);
+                                            })
+                                            ->mutateRelationshipDataBeforeSaveUsing(function (array $data, $livewire): array {
+                                                // Calculer date_fin automatiquement lors de la modification
+                                                $dateDebut = $data['date_debut'] ?? now();
+                                                $dureeJours = $data['duree_jours'] ?? 0;
+                                                $delaiAttenteViande = $data['delai_attente_viande_jours'] ?? 0;
+                                                $delaiAttenteLait = $data['delai_attente_lait_jours'] ?? 0;
+
+                                                $dateFin = Carbon::parse($dateDebut)->addDays($dureeJours);
+                                                $finAttenteViande = $dateFin->copy()->addDays($delaiAttenteViande);
+                                                $finAttenteLait = $dateFin->copy()->addDays($delaiAttenteLait);
+
+                                                return array_merge($data, [
+                                                    'date_fin' => $dateFin,
+                                                    'fin_attente_viande' => $finAttenteViande,
+                                                    'fin_attente_lait' => $finAttenteLait,
+                                                ]);
+                                            }),
                                     ]),
                             ]),
 
@@ -314,7 +355,31 @@ class EvenementSanteForm
                                             ])
                                             ->columns(3)
                                             ->addActionLabel('Ajouter une vaccination')
-                                            ->collapsible(),
+                                            ->collapsible()
+                                            ->mutateRelationshipDataBeforeCreateUsing(function (array $data, $livewire): array {
+                                                // Récupérer l'animal_id depuis le formulaire parent
+                                                $animalId = $livewire->data['animal_id'] ?? null;
+
+                                                // Calculer fin_attente automatiquement
+                                                $dateVaccination = $data['date_vaccination'] ?? now();
+                                                $delaiAttente = $data['delai_attente_jours'] ?? 0;
+                                                $finAttente = Carbon::parse($dateVaccination)->addDays($delaiAttente);
+
+                                                return array_merge($data, [
+                                                    'animal_id' => $animalId,
+                                                    'fin_attente' => $finAttente,
+                                                ]);
+                                            })
+                                            ->mutateRelationshipDataBeforeSaveUsing(function (array $data, $livewire): array {
+                                                // Calculer fin_attente automatiquement lors de la modification
+                                                $dateVaccination = $data['date_vaccination'] ?? now();
+                                                $delaiAttente = $data['delai_attente_jours'] ?? 0;
+                                                $finAttente = Carbon::parse($dateVaccination)->addDays($delaiAttente);
+
+                                                return array_merge($data, [
+                                                    'fin_attente' => $finAttente,
+                                                ]);
+                                            }),
                                     ]),
                             ]),
                     ]),
@@ -329,8 +394,9 @@ class EvenementSanteForm
 
     protected static function loadAnimalInfo(Set $set, ?string $animalId): void
     {
-        if (!$animalId) return;
-        
+        if (!$animalId)
+            return;
+
         $animal = Animal::find($animalId);
         if ($animal) {
             // Pré-remplir certaines informations si nécessaire
