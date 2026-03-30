@@ -61,5 +61,16 @@ All notable changes to this project will be documented in this file.
 - Purged all legacy `tenant_id` and `Tenant` references from the codebase (2026-03-28)
 
 ### Fixed
+- **animal_id et dates calculées pour traitements/vaccinations** (2026-03-30)
+  - Correction de l'erreur SQL `Field 'animal_id' doesn't have a default value`
+  - Ajout de `mutateRelationshipDataBeforeCreateUsing` sur le Repeater des traitements
+  - Ajout de `mutateRelationshipDataBeforeSaveUsing` sur le Repeater des traitements
+  - Ajout de `mutateRelationshipDataBeforeCreateUsing` sur le Repeater des vaccinations
+  - Ajout de `mutateRelationshipDataBeforeSaveUsing` sur le Repeater des vaccinations
+  - Calcul automatique de `date_fin` (date_debut + duree_jours)
+  - Calcul automatique de `fin_attente_viande` et `fin_attente_lait`
+  - Calcul automatique de `fin_attente` pour les vaccinations
+  - Propagation automatique de `animal_id` depuis le formulaire parent
+  - Fichiers modifiés : `EvenementSanteForm.php`, `CreateEvenementSante.php`, `EditEvenementSante.php`
 - Correction de la méthode `getHistoriqueComplet()` (utilisation de `array_merge()` au lieu de `merge()` sur Collection) (2026-03-30)
 - Fix `Heroicon` typo in `TraitementsRelationManager` (`HeroIcon::Bold` → `Heroicon::Bold`) (2026-03-27)
