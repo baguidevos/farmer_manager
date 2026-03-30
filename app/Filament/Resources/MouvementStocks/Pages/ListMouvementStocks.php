@@ -3,13 +3,24 @@
 namespace App\Filament\Resources\MouvementStocks\Pages;
 
 use App\Filament\Resources\MouvementStocks\MouvementStockResource;
+use App\Filament\Resources\MouvementStocks\Widgets\MouvementStockStatsWidget;
 use Filament\Actions\CreateAction;
 use Filament\Actions\Action;
+use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
 class ListMouvementStocks extends ListRecords
 {
+    use ExposesTableToWidgets;
+
     protected static string $resource = MouvementStockResource::class;
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            MouvementStockStatsWidget::class,
+        ];
+    }
 
     protected function getHeaderActions(): array
     {

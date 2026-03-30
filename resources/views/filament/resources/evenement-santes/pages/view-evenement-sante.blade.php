@@ -61,7 +61,7 @@
                     <div
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-success-500/20 text-success-100 backdrop-blur-sm text-sm font-medium">
                         <x-heroicon-o-currency-euro class="w-4 h-4" />
-                        {{ number_format($this->coutTotal, 2) }} €
+                        {{ \App\Helpers\CurrencyHelper::formatFCFA($this->coutTotal) }}
                     </div>
                 </div>
             </div>
@@ -255,7 +255,7 @@
                             class="flex justify-between items-center py-2">
                             <dt class="text-gray-500 dark:text-gray-400 text-sm">Coût total</dt>
                             <dd class="text-lg font-bold text-success-600 dark:text-success-400">
-                                {{ number_format($this->coutTotal, 2) }} €
+                                {{ \App\Helpers\CurrencyHelper::formatFCFA($this->coutTotal) }}
                             </dd>
                         </div>
                     </dl>
@@ -470,7 +470,7 @@
                                             @endif
                                         </td>
                                         <td class="py-3 px-3 font-medium text-gray-900 dark:text-white">
-                                            {{ $traitement->cout_eur ? number_format($traitement->cout_eur, 2) . ' €' : '—' }}
+                                            {{ $traitement->cout_eur ? \App\Helpers\CurrencyHelper::formatFCFA($traitement->cout_eur) : '—' }}
                                         </td>
                                     </tr>
                                 @endforeach

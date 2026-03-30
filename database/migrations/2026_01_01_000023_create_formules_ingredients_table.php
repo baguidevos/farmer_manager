@@ -12,7 +12,7 @@ return new class extends Migration {
             $table->foreignId('formule_id')->constrained('formules')->cascadeOnDelete();
             $table->foreignId('matiere_id')->constrained('matieres_premieres')->restrictOnDelete();
             $table->decimal('quantite_kg', 10, 3)->comment('Quantité pour 100 kg de formule produite');
-            $table->decimal('pourcentage', 5, 2)->comment('Calculé automatiquement : quantite_kg / somme_totale * 100');
+            $table->decimal('pourcentage', 5, 2)->default(0)->comment('Calculé automatiquement : quantite_kg / somme_totale * 100');
             $table->unsignedSmallInteger('ordre')->default(1)->comment('Ordre d\'ajout lors de la préparation');
 
             // Une matière première ne peut apparaître qu'une fois par formule

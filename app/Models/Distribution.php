@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Distribution extends Model
 {
 
+    use BelongsToExploitation;
 
     protected $table = 'distributions';
     public $timestamps = false;

@@ -280,7 +280,7 @@ class VaccinationsResource extends Resource
 
                 Tables\Columns\TextColumn::make('cout_eur')
                     ->label('Coût')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 

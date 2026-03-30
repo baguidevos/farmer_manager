@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Builder;
 class EvenementsSanteRelationManager extends RelationManager
 {
     protected static string $relationship = 'evenementsSante';
-     protected static ?string $title = 'Historique de Santé';
+    protected static ?string $title = 'Historique de Santé';
 
     protected static \BackedEnum|string|null $icon = 'heroicon-o-heart';
 
@@ -106,18 +106,18 @@ class EvenementsSanteRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-        ->recordTitleAttribute('type')
+            ->recordTitleAttribute('type')
             ->columns([
-               TextColumn::make('date_evenement')
+                TextColumn::make('date_evenement')
                     ->label('Date')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->searchable(),
 
-               TextColumn::make('type')
+                TextColumn::make('type')
                     ->label('Type')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'maladie' => 'danger',
                         'soin_curatif' => 'warning',
                         'soin_preventif' => 'primary',
@@ -127,7 +127,7 @@ class EvenementsSanteRelationManager extends RelationManager
                         'controle' => 'gray',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'maladie' => '🏥 Maladie',
                         'soin_curatif' => '💉 Soin',
                         'soin_preventif' => '🛡️ Préventif',
@@ -139,17 +139,17 @@ class EvenementsSanteRelationManager extends RelationManager
                     })
                     ->sortable(),
 
-               TextColumn::make('statut')
+                TextColumn::make('statut')
                     ->label('Statut')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'ouvert' => 'danger',
                         'en_cours' => 'warning',
                         'resolu' => 'success',
                         'chronique' => 'gray',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'ouvert' => '🔴 Ouvert',
                         'en_cours' => '🟡 En cours',
                         'resolu' => '🟢 Résolu',
@@ -158,18 +158,18 @@ class EvenementsSanteRelationManager extends RelationManager
                     })
                     ->sortable(),
 
-               TextColumn::make('veterinaire')
+                TextColumn::make('veterinaire')
                     ->label('Vétérinaire')
                     ->searchable()
                     ->toggleable(),
 
-               TextColumn::make('cout_eur')
+                TextColumn::make('cout_eur')
                     ->label('Coût')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(),
 
-               TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label('Créé le')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
@@ -204,8 +204,8 @@ class EvenementsSanteRelationManager extends RelationManager
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query
-                            ->when($data['from'], fn ($q, $date) => $q->whereDate('date_evenement', '>=', $date))
-                            ->when($data['until'], fn ($q, $date) => $q->whereDate('date_evenement', '<=', $date));
+                            ->when($data['from'], fn($q, $date) => $q->whereDate('date_evenement', '>=', $date))
+                            ->when($data['until'], fn($q, $date) => $q->whereDate('date_evenement', '<=', $date));
                     }),
             ])
             ->filtersFormColumns(2)

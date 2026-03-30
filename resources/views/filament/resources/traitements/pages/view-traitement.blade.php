@@ -39,15 +39,12 @@
                     @php
                         $statut = $this->statut;
                     @endphp
-                    <x-filament::badge
-                        :color="match($statut) {
-                            'en_cours' => 'warning',
-                            'termine' => 'success',
-                            'incomplete' => 'danger',
-                            default => 'gray',
-                        }"
-                        size="lg"
-                        class="font-semibold">
+                    <x-filament::badge :color="match ($statut) {
+                        'en_cours' => 'warning',
+                        'termine' => 'success',
+                        'incomplete' => 'danger',
+                        default => 'gray',
+                    }" size="lg" class="font-semibold">
                         @if ($statut === 'en_cours')
                             ⏳ En cours
                         @elseif($statut === 'termine')
@@ -157,7 +154,17 @@
                                 <div>
                                     <dt class="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">
                                         {{-- <x-heroicon-o-pill  /> --}}
-                                        <svg fill="#000000" class="w-4 h-4 inline mr-1" viewBox="0 0 256 256" id="Flat" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M210.82861,45.17139a49.25561,49.25561,0,0,0-69.65722,0l-96,96a49.25509,49.25509,0,0,0,69.65722,69.65722l96-96A49.31171,49.31171,0,0,0,210.82861,45.17139Zm-101.65722,160a41.25458,41.25458,0,0,1-58.34278-58.34278L96,101.657,154.34277,160Zm96-96L160,154.343,101.65723,96l45.17138-45.17139a41.25458,41.25458,0,0,1,58.34278,58.34278ZM187.3623,85.70654a3.99987,3.99987,0,0,1-.09814,5.65576l-24.41553,23.584a4.00017,4.00017,0,0,1-5.55859-5.75391l24.416-23.584A3.99914,3.99914,0,0,1,187.3623,85.70654Z"></path> </g></svg>
+                                        <svg fill="#000000" class="w-4 h-4 inline mr-1" viewBox="0 0 256 256"
+                                            id="Flat" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round"
+                                                stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path
+                                                    d="M210.82861,45.17139a49.25561,49.25561,0,0,0-69.65722,0l-96,96a49.25509,49.25509,0,0,0,69.65722,69.65722l96-96A49.31171,49.31171,0,0,0,210.82861,45.17139Zm-101.65722,160a41.25458,41.25458,0,0,1-58.34278-58.34278L96,101.657,154.34277,160Zm96-96L160,154.343,101.65723,96l45.17138-45.17139a41.25458,41.25458,0,0,1,58.34278,58.34278ZM187.3623,85.70654a3.99987,3.99987,0,0,1-.09814,5.65576l-24.41553,23.584a4.00017,4.00017,0,0,1-5.55859-5.75391l24.416-23.584A3.99914,3.99914,0,0,1,187.3623,85.70654Z">
+                                                </path>
+                                            </g>
+                                        </svg>
                                         Substance active
                                     </dt>
                                     <dd class="text-gray-900 dark:text-white font-medium">
@@ -241,7 +248,8 @@
                                             <x-heroicon-o-exclamation-triangle class="w-4 h-4 inline mr-1" />
                                             Expiration
                                         </dt>
-                                        <dd class="text-gray-900 dark:text-white font-medium {{ $record->date_expiration_medicament < now() ? 'text-danger-600' : '' }}">
+                                        <dd
+                                            class="text-gray-900 dark:text-white font-medium {{ $record->date_expiration_medicament < now() ? 'text-danger-600' : '' }}">
                                             {{ $record->date_expiration_medicament?->format('d/m/Y') ?? '—' }}
                                         </dd>
                                     </div>
@@ -315,7 +323,8 @@
                                     <img src="{{ $this->animal->photo_url }}" alt="{{ $this->animal->nom }}"
                                         class="w-full h-full rounded-xl object-cover">
                                 @else
-                                    <x-heroicon-o-identification class="w-8 h-8 text-primary-600 dark:text-primary-400" />
+                                    <x-heroicon-o-identification
+                                        class="w-8 h-8 text-primary-600 dark:text-primary-400" />
                                 @endif
                             </div>
                             <div class="flex-1">
@@ -357,7 +366,7 @@
 
                     <div class="text-center py-4">
                         <p class="text-3xl font-bold text-success-600 dark:text-success-400">
-                            {{ $record->cout_eur ? number_format($record->cout_eur, 0, ',', ' ') . ' FCFA' : '—' }}
+                            {{ \App\Helpers\CurrencyHelper::formatFCFA($record->cout_eur, 0) }}
                         </p>
                         @if ($record->cout_eur)
                             <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
@@ -408,8 +417,7 @@
                                                 class="w-6 h-6 text-danger-600 dark:text-danger-400 mx-auto mt-1" />
                                         @endif
                                     @else
-                                        <x-heroicon-o-minus-circle
-                                            class="w-6 h-6 text-gray-400 mx-auto mt-1" />
+                                        <x-heroicon-o-minus-circle class="w-6 h-6 text-gray-400 mx-auto mt-1" />
                                     @endif
                                     @if ($suivi && $suivi->note)
                                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 italic px-1">
@@ -429,7 +437,8 @@
                             <div class="flex items-center gap-2">
                                 <div
                                     class="w-8 h-8 rounded-lg bg-success-100 dark:bg-success-900/30 border-2 border-success-500 flex items-center justify-center">
-                                    <x-heroicon-o-check-circle class="w-5 h-5 text-success-600 dark:text-success-400" />
+                                    <x-heroicon-o-check-circle
+                                        class="w-5 h-5 text-success-600 dark:text-success-400" />
                                 </div>
                                 <span class="text-gray-700 dark:text-gray-300">Administré</span>
                             </div>
@@ -604,7 +613,8 @@
                                 </h5>
                                 <p class="text-sm text-danger-700 dark:text-danger-400">
                                     @if ($this->attenteViandeActive && $this->attenteLaitActive)
-                                        La consommation de la viande et du lait de cet animal est <strong>interdite</strong>
+                                        La consommation de la viande et du lait de cet animal est
+                                        <strong>interdite</strong>
                                         jusqu'à la fin des délais d'attente.
                                     @elseif($this->attenteViandeActive)
                                         La consommation de la viande de cet animal est <strong>interdite</strong>
@@ -637,7 +647,8 @@
 
                 @if ($this->evenement)
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between p-4 bg-primary-50 dark:bg-primary-900/20 rounded-xl border border-primary-200 dark:border-primary-800">
+                        <div
+                            class="flex items-center justify-between p-4 bg-primary-50 dark:bg-primary-900/20 rounded-xl border border-primary-200 dark:border-primary-800">
                             <div class="flex items-center gap-4">
                                 <div
                                     class="w-14 h-14 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
@@ -653,7 +664,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <x-filament::badge :color="match($this->evenement->statut) {
+                            <x-filament::badge :color="match ($this->evenement->statut) {
                                 'ouvert' => 'info',
                                 'en_cours' => 'warning',
                                 'resolu' => 'success',

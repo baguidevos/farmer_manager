@@ -23,7 +23,7 @@ class DecesTable
     {
         return $table
             ->columns([
-                 TextColumn::make('date_deces')
+                TextColumn::make('date_deces')
                     ->label('Date du décès')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
@@ -33,13 +33,13 @@ class DecesTable
                     ->label('Animal')
                     ->searchable()
                     ->sortable()
-                    ->description(fn ($record) => $record->animal?->nom)
-                    ->url(fn ($record) => AnimalResource::getUrl('view', ['record' => $record->animal])),
+                    ->description(fn($record) => $record->animal?->nom)
+                    ->url(fn($record) => AnimalResource::getUrl('view', ['record' => $record->animal])),
 
                 TextColumn::make('cause')
                     ->label('Cause')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'maladie_infectieuse' => 'danger',
                         'digestif' => 'warning',
                         'respiratoire' => 'warning',
@@ -49,7 +49,7 @@ class DecesTable
                         'autre' => 'gray',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'maladie_infectieuse' => '🦠 Maladie infectieuse',
                         'digestif' => '🤢 Digestif',
                         'respiratoire' => '🫁 Respiratoire',
@@ -69,7 +69,7 @@ class DecesTable
 
                 TextColumn::make('cout_eur')
                     ->label('Coût vétérinaire')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(),
 
@@ -118,8 +118,8 @@ class DecesTable
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query
-                            ->when($data['from'], fn ($q, $date) => $q->whereDate('date_deces', '>=', $date))
-                            ->when($data['until'], fn ($q, $date) => $q->whereDate('date_deces', '<=', $date));
+                            ->when($data['from'], fn($q, $date) => $q->whereDate('date_deces', '>=', $date))
+                            ->when($data['until'], fn($q, $date) => $q->whereDate('date_deces', '<=', $date));
                     }),
             ])
             ->filtersFormColumns(2)
@@ -130,7 +130,7 @@ class DecesTable
 
                 EditAction::make()
                     ->tooltip('Modifier')
-                    ->visible(fn ($record) => $record->created_at->diffInHours() < 24),
+                    ->visible(fn($record) => $record->created_at->diffInHours() < 24),
 
                 DeleteAction::make()
                     ->label('Supprimer')

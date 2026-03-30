@@ -102,7 +102,7 @@ class VaccinationsTable
 
                 TextColumn::make('cout_eur')
                     ->label('Coût')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
@@ -194,7 +194,7 @@ class VaccinationsTable
                     ->icon('heroicon-o-document-text')
                     ->color('primary')
                     ->url(fn($record) => route('vaccinations.certificate', $record))
-                    ,
+                ,
 
                 DeleteBulkAction::make()
                     ->label('Supprimer')

@@ -2,50 +2,59 @@
 
 namespace App\Filament\Resources\Formules\Widgets;
 
+use App\Filament\Resources\Formules\Pages\ListFormules;
 use App\Models\Formule;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Widgets\Concerns\InteractsWithPageTable;
 
 class FormuleStatsWidget extends BaseWidget
 {
-    public ?Formule $record = null;
+    use InteractsWithPageTable;
+
+    // protected static ?string $pollingInterval = null;
+
+
+      protected function getTablePage(): string
+    {
+        return ListFormules::class;
+    }
 
     protected function getStats(): array
     {
-        if (!$this->record) {
-            return [];
-        }
+        $query = $this->getPageTableQuery();
 
-        $totalIngredients = $this->record->ingredients()->count();
-        $totalQuantite = $this->record->ingredients()->sum('quantite_kg');
-        $lotsProduits = $this->record->lotsAliment()->count();
+        $totalFormules = $query->count();
+        $formulesActives = $query->where('statut', 'active')->count();
+        $totalIngredients = $query->with('ingredients')->get()->sum(fn($f) => $f->ingredients->count());
+        $coutMoyen = $query->whereNotNull('cout_kg_calcule')->avg('cout_kg_calcule') ?? 0;
 
         return [
-            Stat::make('Ingrédients', $totalIngredients)
-                ->description(number_format($totalQuantite, 1) . ' kg / 100 kg')
-                ->color($totalQuantite == 100 ? Color::Green : Color::Orange)
-                ->icon($totalQuantite == 100 ? Heroicon::CheckCircle : Heroicon::ExclamationTriangle),
-
-            Stat::make('Coût/kg', number_format($this->record->cout_kg_calcule ?? 0, 2) . ' FCFA')
-                ->description('Coût de production')
+            Stat::make('Total Formules', $totalFormules)
+                ->description('Recettes créées')
                 ->color(Color::Blue)
-                ->icon(Heroicon::Banknotes),
+                ->icon(Heroicon::Beaker),
 
-            Stat::make('Lots produits', $lotsProduits)
-                ->description('Historique de production')
-                ->color(Color::Purple)
+            Stat::make('Formules Actives', $formulesActives)
+                ->description('Utilisables')
+                ->color($formulesActives > 0 ? Color::Green : Color::Gray)
+                ->icon($formulesActives > 0 ? Heroicon::CheckCircle : Heroicon::XCircle),
+
+            Stat::make('Total Ingrédients', $totalIngredients)
+                ->description('Dans toutes les formules')
+                ->color(Color::Orange)
                 ->icon(Heroicon::CircleStack),
 
-            Stat::make('Statut', ucfirst($this->record->statut))
-                ->description($this->record->statut === 'active' ? 'Utilisable' : 'Non utilisable')
-                ->color($this->record->statut === 'active' ? Color::Green : Color::Gray)
-                ->icon($this->record->statut === 'active' ? Heroicon::CheckCircle : Heroicon::ArchiveBox),
+            Stat::make('Coût Moyen', number_format($coutMoyen, 2) . ' FCFA/kg')
+                ->description('Coût de production moyen')
+                ->color(Color::Purple)
+                ->icon(Heroicon::Banknotes),
         ];
     }
 
-    protected function getColumns(): int | array
+    protected function getColumns(): int|array
     {
         return [
             'md' => 2,

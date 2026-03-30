@@ -289,14 +289,14 @@
                             class="flex justify-between items-center py-2.5 border-b border-gray-100 dark:border-gray-700">
                             <dt class="text-gray-500 dark:text-gray-400 text-sm">Valeur estimée</dt>
                             <dd class="text-xl font-bold text-success-600 dark:text-success-400">
-                                {{ $record->valeur_estimee_eur ? number_format($record->valeur_estimee_eur, 2) . ' €' : '—' }}
+                                {{ $record->valeur_estimee_eur ? \App\Helpers\CurrencyHelper::formatFCFA($record->valeur_estimee_eur) : '—' }}
                             </dd>
                         </div>
                         <div
                             class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
                             <dt class="text-gray-500 dark:text-gray-400 text-sm">Coût d'élevage</dt>
                             <dd class="font-medium text-gray-900 dark:text-white">
-                                {{ $record->prix_acquisition_eur ? number_format($record->prix_acquisition_eur, 2) . ' €' : '—' }}
+                                {{ $record->prix_acquisition_eur ? \App\Helpers\CurrencyHelper::formatFCFA($record->prix_acquisition_eur) : '—' }}
                             </dd>
                         </div>
                         @if ($record->valeur_estimee_eur && $record->prix_acquisition_eur)
@@ -306,8 +306,7 @@
                                         potentielle</dt>
                                     <dd
                                         class="font-bold text-sm px-2 py-1 rounded-md {{ $record->valeur_estimee_eur - $record->prix_acquisition_eur >= 0 ? 'bg-success-100 dark:bg-success-900/30 text-success-600 dark:text-success-400' : 'bg-danger-100 dark:bg-danger-900/30 text-danger-600 dark:text-danger-400' }}">
-                                        {{ number_format($record->valeur_estimee_eur - $record->prix_acquisition_eur, 2) }}
-                                        €
+                                        {{ \App\Helpers\CurrencyHelper::formatFCFA($record->valeur_estimee_eur - $record->prix_acquisition_eur) }}
                                     </dd>
                                 </div>
                             </div>
@@ -464,7 +463,7 @@
                                                     <span
                                                         class="inline-flex items-center gap-1 px-2 py-1 bg-white dark:bg-gray-800 rounded-md text-gray-600 dark:text-gray-400">
                                                         <x-heroicon-o-currency-euro class="w-3 h-3" />
-                                                        {{ number_format($event->cout_eur, 2) }} €
+                                                        {{ \App\Helpers\CurrencyHelper::formatFCFA($event->cout_eur, 0) }}
                                                     </span>
                                                 @endif
                                             </div>

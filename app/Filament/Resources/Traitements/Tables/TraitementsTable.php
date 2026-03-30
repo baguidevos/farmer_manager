@@ -24,6 +24,10 @@ class TraitementsTable
                     ->searchable()
                     ->sortable()
                     ->label('Animal'),
+                TextColumn::make('animal.numero_identification_uuid')
+                    ->searchable()
+                    ->sortable()
+                    ->label('Identification'),
 
                 TextColumn::make('medicament')
                     ->searchable()
@@ -48,7 +52,7 @@ class TraitementsTable
                     ->tooltip('Délai d\'attente en cours'),
 
                 TextColumn::make('cout_eur')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->label('Coût'),
             ])
             ->filters([

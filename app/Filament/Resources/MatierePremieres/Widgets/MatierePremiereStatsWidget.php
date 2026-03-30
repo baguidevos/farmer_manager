@@ -2,121 +2,68 @@
 
 namespace App\Filament\Resources\MatierePremieres\Widgets;
 
+use App\Filament\Resources\MatierePremieres\Pages\ListMatierePremieres;
 use App\Models\MatierePremiere;
-use App\Models\MouvementStock;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Widgets\Concerns\InteractsWithPageTable;
+use Illuminate\Support\Facades\DB;
 
 class MatierePremiereStatsWidget extends BaseWidget
 {
-    public ?MatierePremiere $record = null;
+    use InteractsWithPageTable;
+
+    // protected static ?string $pollingInterval = null;
+
+
+     protected function getTablePage(): string
+    {
+        return ListMatierePremieres::class;
+    }
 
     protected function getStats(): array
     {
-        if (!$this->record) {
-            return [];
-        }
+        $query = $this->getPageTableQuery();
+
+        $totalStock = $query->sum('quantite_actuelle');
+        $matieresEnAlerte = $query->whereNotNull('seuil_alerte_quantite')
+            ->whereColumn('quantite_actuelle', '<=', 'seuil_alerte_quantite')
+            ->count();
+        $matieresCritiques = $query->whereNotNull('seuil_alerte_quantite')
+            ->whereColumn('quantite_actuelle', '<=', DB::raw('seuil_alerte_quantite * 0.5'))
+            ->count();
+        $valeurStock = $query->get()->sum(fn($mp) => $mp->quantite_actuelle * ($mp->cout_moyen_pondere ?? 0));
 
         return [
-            Stat::make('Stock Actuel', number_format($this->record->quantite_actuelle ?? 0, 2))
-                ->description($this->record->unite_mesure ?? 'kg')
-                ->color($this->getStockColor())
-                ->icon($this->getStockIcon()),
-
-            Stat::make('Seuil d\'Alerte', $this->record->seuil_alerte_quantite ?? '—')
-                ->description($this->record->unite_mesure ?? 'kg')
-                ->color(Color::Orange)
-                ->icon(Heroicon::ExclamationTriangle),
-
-            Stat::make('Jours de Stock', $this->getJoursStock())
-                ->description('Estimation')
-                ->color($this->getJoursStockColor())
-                ->icon(Heroicon::CalendarDays),
-
-            Stat::make('CMP', $this->getCMP())
-                ->description('Coût Moyen Pondéré')
+            Stat::make('Stock Total', number_format($totalStock, 1) . ' kg')
+                ->description('Toutes matières confondues')
                 ->color(Color::Blue)
+                ->icon(Heroicon::CircleStack),
+
+            Stat::make('En Alerte', $matieresEnAlerte)
+                ->description($matieresCritiques > 0 ? "{$matieresCritiques} critiques" : "Stock suffisant")
+                ->color($matieresEnAlerte > 0 ? Color::Orange : Color::Green)
+                ->icon($matieresEnAlerte > 0 ? Heroicon::ExclamationTriangle : Heroicon::CheckCircle),
+
+            Stat::make('Valeur Stock', number_format($valeurStock, 0) . ' FCFA')
+                ->description('Valorisation totale')
+                ->color(Color::Green)
                 ->icon(Heroicon::Banknotes),
+
+            Stat::make('Matières', $query->count())
+                ->description('Référencées')
+                ->color(Color::Purple)
+                ->icon(Heroicon::Tag),
         ];
     }
 
-    protected function getColumns(): int | array
+    protected function getColumns(): int|array
     {
         return [
             'md' => 2,
             'xl' => 4,
         ];
-    }
-
-    private function getStockColor(): array
-    {
-        if ($this->record->isCritique()) {
-            return Color::Red;
-        }
-        if ($this->record->isEnAlerte()) {
-            return Color::Orange;
-        }
-        return Color::Green;
-    }
-
-    private function getStockIcon(): Heroicon
-    {
-        if ($this->record->isCritique()) {
-            return Heroicon::ExclamationCircle;
-        }
-        if ($this->record->isEnAlerte()) {
-            return Heroicon::ExclamationTriangle;
-        }
-        return Heroicon::CheckCircle;
-    }
-
-    private function getJoursStock(): string
-    {
-        if (!$this->record->seuil_alerte_jours || $this->record->quantite_actuelle <= 0) {
-            return '—';
-        }
-
-        $moyenneConso = $this->getMoyenneConsommationJournaliere();
-        if ($moyenneConso <= 0) {
-            return '∞';
-        }
-
-        $jours = floor($this->record->quantite_actuelle / $moyenneConso);
-        return (string) $jours;
-    }
-
-    private function getJoursStockColor(): array
-    {
-        $jours = (int) $this->getJoursStock();
-        if ($jours === 0 || $jours === PHP_INT_MAX) {
-            return Color::Gray;
-        }
-        if ($jours <= 7) {
-            return Color::Red;
-        }
-        if ($jours <= 15) {
-            return Color::Orange;
-        }
-        return Color::Green;
-    }
-
-    private function getCMP(): string
-    {
-        if (!$this->record->cout_moyen_pondere) {
-            return '—';
-        }
-        return number_format($this->record->cout_moyen_pondere, 2) . ' FCFA';
-    }
-
-    private function getMoyenneConsommationJournaliere(): float
-    {
-        $moyenne = MouvementStock::where('matiere_id', $this->record->id)
-            ->where('type', 'sortie')
-            ->where('date_mouvement', '>=', now()->subDays(30))
-            ->sum('quantite') / 30;
-
-        return (float) $moyenne;
     }
 }

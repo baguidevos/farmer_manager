@@ -86,7 +86,7 @@ class VaccinationInfolist
 
                         TextEntry::make('cout_eur')
                             ->label('Coût')
-                            ->money('EUR'),
+                            ->money('XOF'),
 
                         TextEntry::make('administrePar.prenom')
                             ->label('Administré par')

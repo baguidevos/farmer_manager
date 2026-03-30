@@ -145,7 +145,7 @@ class LotsTable
                     ->label('Voir les animaux')
                     ->icon(Heroicon::HandThumbUp)
                     ->color('primary')
-                    ->url(fn($record) => AnimalResource::getUrl('index', ['tableFilters' => ['lot_id' => $record->id]])),
+                    ->url(fn($record) => AnimalResource::getUrl('index', ['filters' => ['lot_id' => $record->id]])),
 
                 DeleteAction::make()
                     ->tooltip('Archiver le lot')

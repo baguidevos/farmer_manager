@@ -2,49 +2,59 @@
 
 namespace App\Filament\Resources\Distributions\Widgets;
 
+use App\Filament\Resources\Distributions\Pages\ListDistributions;
 use App\Models\Distribution;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Widgets\Concerns\InteractsWithPageTable;
 
 class DistributionStatsWidget extends BaseWidget
 {
-    public ?Distribution $record = null;
+    use InteractsWithPageTable;
+
+    // protected static ?string $pollingInterval = null;
+
+    protected function getTablePage(): string
+    {
+        return ListDistributions::class;
+    }
 
     protected function getStats(): array
     {
-        if (!$this->record) {
-            return [];
-        }
+        $query = $this->getPageTableQuery();
 
-        $stockRestant = $this->record->lotAliment?->quantite_restante_kg ?? 0;
-        $quantiteParAnimal = $this->record->quantite_par_animal_kg ?? $this->record->quantite_kg;
+        $totalDistributions = $query->count();
+        $totalQuantite = $query->sum('quantite_kg');
+        $distributionsParAnimal = $query->where('destinataire_type', 'animal')->count();
+        $distributionsParLot = $query->where('destinataire_type', 'lot')->count();
+        $moyenneQuantite = $totalDistributions > 0 ? $totalQuantite / $totalDistributions : 0;
 
         return [
-            Stat::make('Quantité Distribuée', number_format($this->record->quantite_kg, 2) . ' kg')
-                ->description('Total distribué')
-                ->color(Color::Orange)
+            Stat::make('Total Distributions', $totalDistributions)
+                ->description('Historique complet')
+                ->color(Color::Blue)
                 ->icon(Heroicon::Truck),
 
-            Stat::make('Quantité par Animal', number_format($quantiteParAnimal, 3) . ' kg')
-                ->description($this->record->destinataire_type === 'lot' ? 'Par tête' : 'Animal individuel')
-                ->color(Color::Blue)
-                ->icon(Heroicon::Scale),
+            Stat::make('Quantité Distribuée', number_format($totalQuantite, 1) . ' kg')
+                ->description('Total distribué')
+                ->color(Color::Orange)
+                ->icon(Heroicon::ArrowTrendingUp),
 
-            Stat::make('Stock Restant (Lot)', number_format($stockRestant, 2) . ' kg')
-                ->description('Après distribution')
-                ->color($stockRestant > 0 ? Color::Green : Color::Gray)
-                ->icon($stockRestant > 0 ? Heroicon::CheckCircle : Heroicon::XCircle),
+            Stat::make('Par Animal', $distributionsParAnimal)
+                ->description('Distributions individuelles')
+                ->color(Color::Purple)
+                ->icon(Heroicon::Heart),
 
-            Stat::make('Type', $this->record->destinataire_type === 'animal' ? '🐮 Animal' : '🐄 Lot')
-                ->description('Destinataire')
-                ->color($this->record->destinataire_type === 'animal' ? Color::Blue : Color::Purple)
-                ->icon($this->record->destinataire_type === 'animal' ? Heroicon::Heart : Heroicon::CircleStack),
+            Stat::make('Par Lot', $distributionsParLot)
+                ->description('Distributions collectives')
+                ->color(Color::Green)
+                ->icon(Heroicon::CircleStack),
         ];
     }
 
-    protected function getColumns(): int | array
+    protected function getColumns(): int|array
     {
         return [
             'md' => 2,

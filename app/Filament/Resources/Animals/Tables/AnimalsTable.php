@@ -31,25 +31,26 @@ class AnimalsTable
     {
         return $table
             ->columns([
-              TextColumn::make('numero_identification')
+                TextColumn::make('numero_identification')
                     ->label('ID')
                     ->searchable()
                     ->sortable()
                     ->copyable()
                     ->copyMessage('ID copié'),
 
-               TextColumn::make('nom')
+                TextColumn::make('nom')
                     ->label('Nom')
                     ->searchable()
                     ->sortable()
-                    ->formatStateUsing(fn ($record) => 
+                    ->formatStateUsing(
+                        fn($record) =>
                         $record->nom ? "📛 {$record->nom}" : '—'
                     ),
 
-               TextColumn::make('espece')
+                TextColumn::make('espece')
                     ->label('Espèce')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'bovin' => 'primary',
                         'caprin' => 'success',
                         'ovin' => 'warning',
@@ -57,7 +58,7 @@ class AnimalsTable
                         'porcin' => 'danger',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'bovin' => '🐄 Bovin',
                         'caprin' => '🐐 Caprin',
                         'ovin' => '🐑 Ovin',
@@ -67,32 +68,32 @@ class AnimalsTable
                     })
                     ->sortable(),
 
-               TextColumn::make('race')
+                TextColumn::make('race')
                     ->label('Race')
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-               TextColumn::make('sexe')
+                TextColumn::make('sexe')
                     ->label('Sexe')
                     ->badge()
-                    ->color(fn (string $state): string => $state === 'M' ? 'blue' : 'pink')
-                    ->formatStateUsing(fn (string $state): string => $state === 'M' ? '♂️ M' : '♀️ F')
+                    ->color(fn(string $state): string => $state === 'M' ? 'blue' : 'pink')
+                    ->formatStateUsing(fn(string $state): string => $state === 'M' ? '♂️ M' : '♀️ F')
                     ->sortable(),
 
-               TextColumn::make('lot.nom')
+                TextColumn::make('lot.nom')
                     ->label('Lot')
                     ->searchable()
                     ->sortable()
                     ->badge()
                     ->color('primary')
-                    ->url(fn ($record) => $record->lot ? LotResource::getUrl('edit', ['record' => $record->lot]) : null)
+                    ->url(fn($record) => $record->lot ? LotResource::getUrl('edit', ['record' => $record->lot]) : null)
                     ->openUrlInNewTab(false),
 
-               TextColumn::make('etat_sante')
+                TextColumn::make('etat_sante')
                     ->label('Santé')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'bon' => 'success',
                         'correct' => 'primary',
                         'faible' => 'warning',
@@ -100,7 +101,7 @@ class AnimalsTable
                         'critique' => 'danger',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'bon' => '✅ Bon',
                         'correct' => '👌 Correct',
                         'faible' => '⚠️ Faible',
@@ -110,10 +111,10 @@ class AnimalsTable
                     })
                     ->sortable(),
 
-               TextColumn::make('statut')
+                TextColumn::make('statut')
                     ->label('Statut')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'actif' => 'success',
                         'vendu' => 'warning',
                         'abattu' => 'gray',
@@ -121,7 +122,7 @@ class AnimalsTable
                         'reforme' => 'gray',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'actif' => '✅ Actif',
                         'vendu' => '💰 Vendu',
                         'abattu' => '🔪 Abattu',
@@ -131,38 +132,40 @@ class AnimalsTable
                     })
                     ->sortable(),
 
-               TextColumn::make('poids_actuel_kg')
+                TextColumn::make('poids_actuel_kg')
                     ->label('Poids')
                     ->numeric()
                     ->suffix(' kg')
                     ->sortable()
                     ->toggleable(),
 
-               TextColumn::make('date_naissance')
+                TextColumn::make('date_naissance')
                     ->label('Naissance')
                     ->date('d/m/Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-               TextColumn::make('age')
+                TextColumn::make('age')
                     ->label('Âge')
-                    ->getStateUsing(fn ($record) => 
-                        $record->date_naissance 
-                            ? now()->diff($record->date_naissance)->format('%y ans %m mois') 
-                            : '—'
+                    ->getStateUsing(
+                        fn($record) =>
+                        $record->date_naissance
+                        ? now()->diff($record->date_naissance)->format('%y ans %m mois')
+                        : '—'
                     )
-                    ->sortable(query: fn ($query, string $direction) => 
+                    ->sortable(
+                        query: fn($query, string $direction) =>
                         $query->orderBy('date_naissance', $direction)
                     )
                     ->toggleable(),
 
-               TextColumn::make('valeur_estimee_eur')
+                TextColumn::make('valeur_estimee_eur')
                     ->label('Valeur')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-               TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label('Créé le')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
@@ -225,8 +228,8 @@ class AnimalsTable
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query
-                            ->when($data['from'], fn ($q, $date) => $q->whereDate('date_naissance', '>=', $date))
-                            ->when($data['until'], fn ($q, $date) => $q->whereDate('date_naissance', '<=', $date));
+                            ->when($data['from'], fn($q, $date) => $q->whereDate('date_naissance', '>=', $date))
+                            ->when($data['until'], fn($q, $date) => $q->whereDate('date_naissance', '<=', $date));
                     }),
 
                 TernaryFilter::make('archived_at')
@@ -248,13 +251,13 @@ class AnimalsTable
                     ->label('Soin')
                     ->icon('heroicon-o-heart')
                     ->color('danger')
-                    ->url(fn ($record) => EvenementSanteResource::getUrl('create', ['animal_id' => $record->id])),
+                    ->url(fn($record) => EvenementSanteResource::getUrl('create', ['animal_id' => $record->id])),
 
                 Action::make('pesee')
                     ->label('Pesée')
                     ->icon('heroicon-o-scale')
                     ->color('primary')
-                    ->url(fn ($record) => PeseeResource::getUrl('create', ['animal_id' => $record->id])),
+                    ->url(fn($record) => PeseeResource::getUrl('create', ['animal_id' => $record->id])),
 
                 Action::make('transfert')
                     ->label('Transférer')
@@ -272,7 +275,7 @@ class AnimalsTable
                             ->label('Motif du transfert')
                             ->rows(2),
                     ])
-                    ->action(fn ($record, $data) => self::transfertAnimal($record, $data)),
+                    ->action(fn($record, $data) => self::transfertAnimal($record, $data)),
 
                 DeleteAction::make()
                     ->tooltip('Archiver l\'animal')
@@ -300,7 +303,7 @@ class AnimalsTable
                                 ->preload()
                                 ->required(),
                         ])
-                        ->action(fn ($records, $data) => self::transfertMassif($records, $data)),
+                        ->action(fn($records, $data) => self::transfertMassif($records, $data)),
                 ]),
             ])
             ->emptyStateHeading('Aucun animal')
@@ -356,6 +359,6 @@ class AnimalsTable
         foreach ($records as $record) {
             $record->lot_id = $data['lot_id'];
             $record->save();
-        }   
+        }
     }
 }

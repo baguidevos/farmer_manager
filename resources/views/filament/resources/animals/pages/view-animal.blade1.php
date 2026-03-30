@@ -242,13 +242,13 @@
                     <div class="flex justify-between items-center">
                         <dt class="text-gray-500 dark:text-gray-400">Valeur estimée</dt>
                         <dd class="text-lg font-bold text-success-600 dark:text-success-400">
-                            {{ $record->valeur_estimee_eur ? number_format($record->valeur_estimee_eur, 2) . ' €' : '—' }}
+                            {{ $record->valeur_estimee_eur ? \App\Helpers\CurrencyHelper::formatFCFA($record->valeur_estimee_eur) : '—' }}
                         </dd>
                     </div>
                     <div class="flex justify-between">
                         <dt class="text-gray-500 dark:text-gray-400">Coût d'élevage</dt>
                         <dd class="font-medium text-gray-900 dark:text-white">
-                            {{ $record->prixé_acquisition_eur ? number_format($record->prix_acquisition_eur, 2) . ' €' : '—' }}
+                            {{ $record->prixé_acquisition_eur ? \App\Helpers\CurrencyHelper::formatFCFA($record->prix_acquisition_eur) : '—' }}
                         </dd>
                     </div>
                     @if ($record->valeur_estimee_eur && $record->prix_acquisition_eur)
@@ -257,8 +257,7 @@
                                 <dt class="text-gray-500 dark:text-gray-400 text-xs">Marge potentielle</dt>
                                 <dd
                                     class="font-bold text-xs {{ $record->valeur_estimee_eur - $record->prix_acquisition_eur >= 0 ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400' }}">
-                                    {{ number_format($record->valeur_estimee_eur - $record->prix_acquisition_eur, 2) }}
-                                    €
+                                    {{ \App\Helpers\CurrencyHelper::formatFCFA($record->valeur_estimee_eur - $record->prix_acquisition_eur) }}
                                 </dd>
                             </div>
                         </div>
@@ -338,7 +337,7 @@
                                                     <span>👨‍⚕️ {{ $event->veterinaire }}</span>
                                                 @endif
                                                 @if ($event->cout_eur)
-                                                    <span>💰 {{ number_format($event->cout_eur, 2) }} €</span>
+                                                    <span>💰 {{ \App\Helpers\CurrencyHelper::formatFCFA($event->cout_eur) }}</span>
                                                 @endif
                                             </div>
                                         @endif

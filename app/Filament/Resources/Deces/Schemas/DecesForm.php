@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Deces\Schemas;
 
+use App\Helpers\CurrencyHelper;
 use App\Models\Animal;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\DateTimePicker;
@@ -134,7 +135,7 @@ class DecesForm
                             ->label('Valeur estimée')
                             ->content(fn ($record) => 
                                 $record?->animal?->valeur_estimee_eur 
-                                    ? number_format($record->animal->valeur_estimee_eur, 2) . ' FCFA' 
+                                    ? CurrencyHelper::formatFCFA($record->animal->valeur_estimee_eur) 
                                     : '—'
                             ),
                     ]),

@@ -169,7 +169,7 @@ class TraitementResource extends Resource
                     ->tooltip('Délai d\'attente en cours'),
                 
                 Tables\Columns\TextColumn::make('cout_eur')
-                    ->money('EUR')
+                    ->money('XOF')
                     ->label('Coût'),
             ])
             ->filters([
