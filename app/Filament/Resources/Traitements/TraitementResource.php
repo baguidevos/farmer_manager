@@ -64,6 +64,6 @@ class TraitementResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
-            ->where('exploitation_id', auth()->user()->exploitation_id);
+            ->where('exploitation_id', auth()->user()->current_exploitation_id);
     }
 }

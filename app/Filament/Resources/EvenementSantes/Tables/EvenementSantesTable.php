@@ -88,7 +88,7 @@ class EvenementSantesTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('cout_fcfa')
+                TextColumn::make('cout_eur')
                     ->label('Coût')
                     ->money('XOF')
                     ->sortable()

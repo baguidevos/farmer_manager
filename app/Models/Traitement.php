@@ -12,7 +12,7 @@ class Traitement extends Model
 
 
     protected $table = 'traitements';
-    public $timestamps = false;
+    // public $timestamps = false;
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
