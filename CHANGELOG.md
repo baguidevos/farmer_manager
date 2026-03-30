@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - 2026-03-30
 
 ### Added
+- **Page de détail des traitements** (2026-03-30)
+  - Vue personnalisée avec 4 tabs : Résumé, Suivis, Délais d'attente, Événement
+  - Affichage de la progression du traitement (% et barre de progression)
+  - Grille visuelle des administrations (J1, J2, J3...) avec statut
+  - Délais d'attente viande/lait avec alertes et compte à rebours
+  - Informations sur l'animal traité avec lien vers sa fiche
+  - Lien vers l'événement de santé associé
+  - Statut dynamique (en cours, terminé, incomplet)
+  - Jours restants avant fin de traitement
+  - Fichiers : `ViewTraitement.php`, `view-traitement.blade.php`
+
 - **Page de détail des événements de santé** (2026-03-30)
   - Vue personnalisée avec 4 tabs : Résumé, Traitements, Suivis, Vaccinations
   - Affichage des informations cliniques (symptômes, diagnostic, description)
@@ -61,6 +72,10 @@ All notable changes to this project will be documented in this file.
 - Purged all legacy `tenant_id` and `Tenant` references from the codebase (2026-03-28)
 
 ### Fixed
+- **Scope global sur TraitementResource** (2026-03-30)
+  - Correction du filtre `exploitation_id` dans `getEloquentQuery()`
+  - Les traitements étaient filtrés mais pas visibles dans la table
+  - Fichier modifié : `TraitementResource.php`
 - **animal_id et dates calculées pour traitements/vaccinations** (2026-03-30)
   - Correction de l'erreur SQL `Field 'animal_id' doesn't have a default value`
   - Ajout de `mutateRelationshipDataBeforeCreateUsing` sur le Repeater des traitements
