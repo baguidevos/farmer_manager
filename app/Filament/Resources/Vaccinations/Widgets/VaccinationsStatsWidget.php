@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Vaccinations\Widgets;
 
+use App\Filament\Resources\Vaccinations\Pages\ListVaccinations;
 use App\Models\Vaccination;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
@@ -13,7 +14,12 @@ class VaccinationsStatsWidget extends BaseWidget
 {
     use InteractsWithPageTable;
 
-    protected static ?string $pollingInterval = null;
+    // protected static ?string $pollingInterval = null;
+
+       protected function getTablePage(): string
+    {
+        return ListVaccinations::class;
+    }
 
     protected function getStats(): array
     {
@@ -30,7 +36,7 @@ class VaccinationsStatsWidget extends BaseWidget
             Stat::make('Total Vaccinations', $totalVaccinations)
                 ->description('Historique complet')
                 ->color(Color::Blue)
-                ->icon(Heroicon::Syringe),
+                ->icon(Heroicon::EyeDropper),
 
             Stat::make('Rappels Effectués', $rappelsEffectues)
                 ->description('Rappels faits')

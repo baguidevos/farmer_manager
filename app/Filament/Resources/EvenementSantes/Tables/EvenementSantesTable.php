@@ -194,7 +194,7 @@ class EvenementSantesTable
             ])
             ->headerActions([
                 CreateAction::make()
-                    ->label('Nouveau Soin')
+                    ->label('Nouvel événement')
                     ->icon('heroicon-o-plus'),
             ]);
     }

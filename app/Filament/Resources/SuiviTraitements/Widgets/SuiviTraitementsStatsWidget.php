@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SuiviTraitements\Widgets;
 
+use App\Filament\Resources\SuiviTraitements\Pages\ListSuiviTraitements;
 use App\Models\SuiviTraitement;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
@@ -13,7 +14,12 @@ class SuiviTraitementsStatsWidget extends BaseWidget
 {
     use InteractsWithPageTable;
 
-    protected static ?string $pollingInterval = null;
+    // protected static ?string $pollingInterval = null;
+
+    protected function getTablePage(): string
+    {
+        return ListSuiviTraitements::class;
+    }
 
     protected function getStats(): array
     {

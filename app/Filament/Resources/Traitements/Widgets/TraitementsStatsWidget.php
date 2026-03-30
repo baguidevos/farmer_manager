@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Traitements\Widgets;
 
+use App\Filament\Resources\Traitements\Pages\ListTraitements;
 use App\Models\Traitement;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
@@ -13,7 +14,13 @@ class TraitementsStatsWidget extends BaseWidget
 {
     use InteractsWithPageTable;
 
-    protected static ?string $pollingInterval = null;
+    // protected static ?string $pollingInterval = null;
+
+
+       protected function getTablePage(): string
+    {
+        return ListTraitements::class;
+    }
 
     protected function getStats(): array
     {

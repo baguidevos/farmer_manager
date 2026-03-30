@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Vaccinations\Schemas;
 
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class VaccinationInfolist
@@ -18,7 +18,7 @@ class VaccinationInfolist
                     ->components([
                         TextEntry::make('animal.numero_identification')
                             ->label('Animal')
-                            ->description(fn($record) => $record->animal?->nom),
+                            ->formatStateUsing(fn($record) => $record->animal?->nom),
 
                         TextEntry::make('maladie_ciblee')
                             ->label('Maladie ciblée')
@@ -27,7 +27,7 @@ class VaccinationInfolist
 
                         TextEntry::make('vaccin')
                             ->label('Vaccin')
-                            ->description(fn($record) => $record->lot_vaccin ? "Lot: {$record->lot_vaccin}" : null),
+                            ->formatStateUsing(fn($record) => $record->lot_vaccin ? "Lot: {$record->lot_vaccin}" : null),
 
                         TextEntry::make('date_vaccination')
                             ->label('Date de vaccination')

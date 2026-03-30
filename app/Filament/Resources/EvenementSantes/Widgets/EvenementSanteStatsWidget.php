@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\EvenementSantes\Widgets;
 
+use App\Filament\Resources\EvenementSantes\Pages\ListEvenementSantes;
 use App\Models\EvenementSante;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
@@ -13,7 +14,13 @@ class EvenementSanteStatsWidget extends BaseWidget
 {
     use InteractsWithPageTable;
 
-    protected static ?string $pollingInterval = null;
+    // protected static ?string $pollingInterval = null;
+
+
+       protected function getTablePage(): string
+    {
+        return ListEvenementSantes::class;
+    }
 
     protected function getStats(): array
     {

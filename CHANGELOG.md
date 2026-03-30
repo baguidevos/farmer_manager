@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - 2026-03-30
 
 ### Added
+- **Widgets sur les pages de listing - Module Alimentation** (2026-03-30)
+  - `ListLotAliments` : LotAlimentStatsWidget (lots produits, quantité préparée/restante, consommation)
+  - `ListFormules` : FormuleStatsWidget (total formules, actives, ingrédients, coût moyen)
+  - `ListMatierePremieres` : MatierePremiereStatsWidget (stock total, alertes, valeur, nombre matières)
+  - `ListDistributions` : DistributionStatsWidget (total distributions, quantité, par animal/lot)
+  - `ListMouvementStocks` : MouvementStockStatsWidget (total mouvements, entrées, sorties, balance)
+  - Tous les widgets utilisent `InteractsWithPageTable` et réagissent aux filtres du tableau
+
+- **Widgets sur les pages de listing - Module Santé Animale** (2026-03-30)
+  - `ListEvenementSantes` : EvenementSanteStatsWidget (événements, en cours, résolus, coût)
+  - `ListTraitements` : TraitementsStatsWidget (traitements, en cours, attentes actives, coût)
+  - `ListVaccinations` : VaccinationsStatsWidget (vaccinations, rappels effectués/à faire, coût)
+  - `ListSuiviTraitements` : SuiviTraitementsStatsWidget (suivis, administrés, en attente, taux)
+
+- **Template exploitation_name.blade.php** (2026-03-30)
+  - Affichage du nom de l'exploitation avec logo (si disponible)
+  - Informations optionnelles : SIRET, adresse, téléphone, email
+  - Styles Tailwind intégrés
+  - Gestion du cas "aucune exploitation sélectionnée"
+  - Utilisable via `@include('exploitation_name')` ou avec paramètre
+
 - **Module Alimentation - Vues enrichies** (2026-03-30)
   - **Lot Aliment** :
     - Widget `LotAlimentStatsWidget` avec 4 statistiques (quantité préparée, restante, consommation, distributions)

@@ -193,7 +193,7 @@ class VaccinationsTable
                     ->label('Certificat')
                     ->icon('heroicon-o-document-text')
                     ->color('primary')
-                    ->url(fn($record) => route('vaccinations.certificate', $record))
+                    // ->url(fn($record) => route('vaccinations.certificate', $record))
                 ,
 
                 DeleteBulkAction::make()
@@ -232,7 +232,7 @@ class VaccinationsTable
                     ->label('Planning Rappels')
                     ->icon('heroicon-o-calendar')
                     ->color('warning')
-                    ->url(VaccinationResource::getUrl('index', ['tableFilters' => ['rappel_a_faire' => '1']])),
+                    ->url(VaccinationResource::getUrl('index', ['filters' => ['rappel_a_faire' => '1']])),
             ]);
     }
 
