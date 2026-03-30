@@ -3,14 +3,25 @@
 namespace App\Filament\Resources\SuiviTraitements\Pages;
 
 use App\Filament\Resources\SuiviTraitements\SuiviTraitementResource;
+use App\Filament\Resources\SuiviTraitements\Widgets\SuiviTraitementsStatsWidget;
 use App\Models\SuiviTraitement;
 use App\Models\Traitement;
 use Filament\Actions\Action;
+use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
 class ListSuiviTraitements extends ListRecords
 {
+    use ExposesTableToWidgets;
+
     protected static string $resource = SuiviTraitementResource::class;
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            SuiviTraitementsStatsWidget::class,
+        ];
+    }
 
     protected function getHeaderActions(): array
     {
