@@ -180,7 +180,7 @@ class VaccinationsTable
 
                 Action::make('rappel')
                     ->label('Effectuer rappel')
-                    ->icon('heroicon-o-syringe')
+                    ->icon('heroicon-o-slash')
                     ->color('success')
                     ->visible(
                         fn($record) =>

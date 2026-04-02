@@ -4,6 +4,8 @@ namespace App\Filament\Resources\AnimauxResource\Pages;
 
 use App\Filament\Resources\Animals\AnimalResource;
 use App\Filament\Resources\AnimauxResource;
+use App\Filament\Resources\EvenementSantes\EvenementSanteResource;
+use App\Filament\Resources\EvenementSantes\Schemas\EvenementSanteForm;
 use App\Models\Animal;
 use App\Models\EvenementSante;
 use App\Models\Pesee;
@@ -23,6 +25,8 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
@@ -47,6 +51,9 @@ class ViewAnimalDetail extends ViewRecord
                 ->color('danger')
                 ->model(EvenementSante::class)
                 ->form([
+                    Grid::make(2)
+                    ->schema([
+                        
                     Select::make('type')
                         ->label('Type de soin')
                         ->required()
@@ -77,6 +84,7 @@ class ViewAnimalDetail extends ViewRecord
                         ->label('Coût (€)')
                         ->numeric()
                         ->prefix('€'),
+                    ])
                 ])
                 ->mutateFormDataUsing(fn(array $data): array => [
                     ...$data,
@@ -90,7 +98,8 @@ class ViewAnimalDetail extends ViewRecord
                         ->title('Soin enregistré')
                         ->success()
                         ->send();
-                }),
+                })
+                ,
 
             Actions\EditAction::make('modifier')
                 ->label('Modifier')

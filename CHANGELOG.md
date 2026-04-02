@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 2026-04-02
+
+### Added
+- **Migration Santé Animale** (2026-04-02)
+  - Ajout du timestamp `updated_at` à la table `traitements` pour un meilleur suivi temporel.
+
+### Changed
+- **Page d'accueil (Rebranding)** (2026-04-02)
+  - Remplacement du logo SVG par `logo.png`.
+  - Mise à jour des liens "Connexion" et "Essai gratuit" vers les routes Filament (`login` / `register`).
+- **Module Santé Animale - UX/UI** (2026-04-02)
+  - `ViewAnimalDetail` : Refonte du formulaire "Ajouter un soin" avec une grille à 2 colonnes pour une meilleure ergonomie.
+  - `VaccinationsTable` : Changement de l'icône de l'action "rappel" (`heroicon-o-slash`).
+  - `SuiviTraitementInfolist` : Personnalisation des labels Animal et Médicament pour inclure directement le nom et le dosage.
+- **Scoping Exploitation (Multi-tenancy)** (2026-04-02)
+  - `TransfertLot` : Utilisation du trait `BelongsToExploitation` pour assurer le cloisonnement des données par exploitation.
+
 ## [Unreleased] - 2026-03-30
 
 ### Added

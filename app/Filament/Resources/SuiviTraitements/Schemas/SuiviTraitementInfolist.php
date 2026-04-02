@@ -17,12 +17,10 @@ class SuiviTraitementInfolist
                     ->columns(2)
                     ->components([
                         TextEntry::make('traitement.animal.numero_identification')
-                            ->label('Animal')
-                            ->description(fn($record) => $record->traitement?->animal?->nom),
+                            ->label(fn($record) => $record->traitement?->animal?->nom . ' : ' . 'Animal'),
 
                         TextEntry::make('traitement.medicament')
-                            ->label('Médicament')
-                            ->description(fn($record) => $record->traitement?->dosage),
+                            ->label(fn($record) => 'Médicament : ' . $record->traitement?->dosage ),
 
                         TextEntry::make('date_suivi')
                             ->label('Date du suivi')

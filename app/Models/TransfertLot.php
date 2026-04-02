@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TransfertLot extends Model
 {
 
+    use BelongsToExploitation;
 
     protected $table = 'transferts_lots';
     public $timestamps = false;
